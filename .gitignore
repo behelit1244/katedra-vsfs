@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+app/node_modules/
+app/dist/
+
+# Environment variables & local secrets
+.env
+.env.*
+app/.env
+app/.env.*
+
+# Raw copyrighted university PDFs/slides & temporary extractions (kept local only)
+материалы/
+extracted/
+screenshots/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

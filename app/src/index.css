@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F7F5F0;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EFECE4;
+  --border-subtle: #E3DEC9;
+  --text-primary: #1A1917;
+  --text-secondary: #5B574E;
+  --text-tertiary: #8B8579;
+  --law-soft: #FAF0F1;
+  --accounting-soft: #EDF7F3;
+  --economics-soft: #EFF4FF;
+}
+
+.dark {
+  --bg-canvas: #111317;
+  --bg-surface: #181B22;
+  --bg-elevated: #222631;
+  --border-subtle: #2B3140;
+  --text-primary: #F3F1EB;
+  --text-secondary: #A1A8B6;
+  --text-tertiary: #707888;
+  --law-soft: rgba(139, 38, 53, 0.2);
+  --accounting-soft: rgba(20, 108, 83, 0.22);
+  --economics-soft: rgba(29, 78, 216, 0.22);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, Cambria, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile clickable inline glossary term (zero iOS text-selection conflict) */
+.glossary-chip {
+  display: inline;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0 1px;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(139, 38, 53, 0.55);
+  border-radius: 3px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.dark .glossary-chip {
+  text-decoration-color: rgba(245, 182, 102, 0.65);
+}
+
+.glossary-chip:hover,
+.glossary-chip:focus-visible {
+  background-color: rgba(180, 130, 50, 0.16);
+  outline: none;
+}
+
+.glossary-chip-saved {
+  text-decoration-style: solid;
+  text-decoration-color: #146C53;
+}
+
+/* Smooth bottom-sheet animation on mobile */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-scale {
+  animation: fadeInScale 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Safe area padding for mobile bottom bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Clean A4 Print / Save-as-PDF layout for Personal Cheat Sheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body.printing-cheatsheet {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  body.printing-cheatsheet #root {
+    display: none !important;
+  }
+
+  body.printing-cheatsheet .cheat-sheet-portal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.printing-cheatsheet .cheat-sheet-sheet {
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

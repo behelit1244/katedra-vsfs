@@ -1,0 +1,4409 @@
+[
+  {
+    "id": "ec-001-v1",
+    "subject": "economics",
+    "topicNumber": 1,
+    "topic": "What Economics Is",
+    "conceptId": "ec-t1-opportunity-cost-net",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 1,
+    "sourceRef": "REAL_ROPOT_MIDTERM_SAMPLES.md, Q9 (EN Midterm); VSFS-micro-BC.pptx, Slides 32–33",
+    "stem": "Jack has three job offers paying 1,000 CZK, 300 CZK, or 200 CZK per month. What is his opportunity cost if he chooses the 1,000 CZK job?",
+    "stemTranslationRu": "У Джека есть три предложения работы с оплатой 1 000, 300 или 200 крон в месяц. Каковы его альтернативные издержки, если он выберет работу за 1 000 крон?",
+    "options": [
+      {
+        "id": "a",
+        "text": "500 CZK per month",
+        "translationRu": "500 крон в месяц",
+        "isCorrect": false,
+        "whyWrong": "Do not add up all rejected offers (300 + 200). Jack can only do one other job at a time, so only the single best foregone option counts."
+      },
+      {
+        "id": "b",
+        "text": "300 CZK per month",
+        "translationRu": "300 крон в месяц",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "200 CZK per month",
+        "translationRu": "200 крон в месяц",
+        "isCorrect": false,
+        "whyWrong": "200 CZK is the worst-paying offer, not the best alternative Jack gives up."
+      },
+      {
+        "id": "d",
+        "text": "1,000 CZK per month",
+        "translationRu": "1 000 крон в месяц",
+        "isCorrect": false,
+        "whyWrong": "1,000 CZK is the salary of the chosen job, not the value of the foregone alternative."
+      }
+    ],
+    "explanation": "Opportunity cost is the value of the single best foregone alternative. When Jack chooses the 1,000 CZK job, the best option he gives up is the 300 CZK job (not 300 + 200 = 500 CZK).",
+    "numericAnswer": 300,
+    "numericTolerance": 0.01,
+    "numericUnit": "CZK/month",
+    "inputPrompt": "Opportunity cost",
+    "workedSteps": [
+      {
+        "stepTitle": "Rank all job offers from highest to lowest",
+        "prompt": "Order Jack's three monthly offers by pay.",
+        "solution": "1st: 1,000 CZK; 2nd: 300 CZK; 3rd: 200 CZK."
+      },
+      {
+        "stepTitle": "Pick the single best foregone alternative",
+        "prompt": "Remove the chosen 1,000 CZK job and take the highest remaining offer.",
+        "solution": "The best rejected option is 300 CZK per month."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "opportunity cost",
+        "translationRu": "альтернативные издержки (упущенная выгода)",
+        "note": "Экономическая оценка выбора через лучшую отвергнутую альтернативу."
+      },
+      {
+        "term": "job offers",
+        "translationRu": "предложения о работе",
+        "note": "Доступные варианты занятости, между которыми выбирает работник."
+      }
+    ]
+  },
+  {
+    "id": "ec-001-v2",
+    "subject": "economics",
+    "topicNumber": 1,
+    "topic": "What Economics Is",
+    "conceptId": "ec-t1-opportunity-cost-net",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 1 (David's Opera Example); VSFS-micro-BC.pptx, Slides 35–36",
+    "stem": "David gets a free non-resellable opera ticket (face value 2,000 CZK) that gives him 0 CZK of personal benefit. His only alternative is gaming at home (1,000 CZK benefit minus 100 CZK electricity). What is his opportunity cost of going?",
+    "stemTranslationRu": "Дэвид получает бесплатный непередаваемый билет в оперу (номиналом 2 000 крон), который приносит ему 0 крон личной выгоды. Единственная альтернатива — играть дома, получая удовольствие на 1 000 крон при расходах 100 крон на электричество. Каковы его альтернативные издержки похода в оперу?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 CZK",
+        "translationRu": "0 крон",
+        "isCorrect": false,
+        "whyWrong": "Although the ticket is free, spending the evening at the opera forces David to give up 900 CZK of net gaming enjoyment."
+      },
+      {
+        "id": "b",
+        "text": "900 CZK",
+        "translationRu": "900 крон",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "1,000 CZK",
+        "translationRu": "1 000 крон",
+        "isCorrect": false,
+        "whyWrong": "1,000 CZK is the gross benefit of gaming; you must subtract the 100 CZK electricity cost that David saves."
+      },
+      {
+        "id": "d",
+        "text": "2,000 CZK",
+        "translationRu": "2 000 крон",
+        "isCorrect": false,
+        "whyWrong": "Because the ticket was free and cannot be resold, its 2,000 CZK face value is irrelevant to David's cost."
+      }
+    ],
+    "explanation": "Opportunity cost equals the net benefit of the best foregone alternative. By going to the opera, David gives up 1,000 CZK of gaming enjoyment minus 100 CZK of saved electricity cost, which equals 900 CZK.",
+    "numericAnswer": 900,
+    "numericTolerance": 0.01,
+    "numericUnit": "CZK",
+    "inputPrompt": "Opportunity cost",
+    "workedSteps": [
+      {
+        "stepTitle": "Find the net benefit of gaming at home",
+        "prompt": "Subtract the electricity cost from David's gross gaming enjoyment.",
+        "solution": "Net benefit = 1,000 − 100 = 900 CZK."
+      },
+      {
+        "stepTitle": "Identify what David gives up by attending the opera",
+        "prompt": "Does the printed 2,000 CZK ticket price count as David's cost?",
+        "solution": "No. David pays 0 CZK for the ticket and gives up 900 CZK of net gaming benefit."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "opportunity cost",
+        "translationRu": "альтернативные издержки",
+        "note": "Чистая ценность наилучшего упущенного варианта использования времени или ресурсов."
+      },
+      {
+        "term": "personal benefit",
+        "translationRu": "личная выгода",
+        "note": "Субъективная полезность блага для конкретного потребителя, выраженная в деньгах."
+      }
+    ]
+  },
+  {
+    "id": "ec-002-v1",
+    "subject": "economics",
+    "topicNumber": 1,
+    "topic": "What Economics Is",
+    "conceptId": "ec-t1-sunk-cost",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 1,
+    "sourceRef": "REAL_ROPOT_MIDTERM_SAMPLES.md, Q6 (IS VŠFS ROPOT); VSFS-micro-BC.pptx, Slide 38",
+    "stem": "In economics, sunk costs are defined as costs that:",
+    "stemTranslationRu": "В экономике невозвратные издержки (sunk costs) определяются как издержки, которые:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Are saved and never have to be paid by anyone",
+        "translationRu": "Были сэкономлены и никогда не подлежат оплате",
+        "isCorrect": false,
+        "whyWrong": "Sunk costs were already spent or committed, not saved."
+      },
+      {
+        "id": "b",
+        "text": "Were incurred in the past or cannot be avoided now",
+        "translationRu": "Были понесены в прошлом или уже не могут быть предотвращены",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "Are left out of standard financial accounting statements",
+        "translationRu": "Не отражаются в стандартной бухгалтерской отчётности",
+        "isCorrect": false,
+        "whyWrong": "Implicit opportunity costs are omitted from accounting, whereas historical sunk expenditures are recorded in accounting."
+      },
+      {
+        "id": "d",
+        "text": "Equal the net value of the best foregone alternative",
+        "translationRu": "Равны чистой ценности наилучшей отвергнутой альтернативы",
+        "isCorrect": false,
+        "whyWrong": "This is the definition of opportunity cost, not sunk costs."
+      }
+    ],
+    "explanation": "Sunk costs are costs incurred in the past or unavoidable regardless of your current decision. Because no current choice can change them, rational decision-makers ignore sunk costs.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "sunk costs",
+        "translationRu": "невозвратные издержки",
+        "note": "Категория прошлых или неизбежных затрат в теории рационального выбора."
+      },
+      {
+        "term": "foregone alternative",
+        "translationRu": "упущенная (отвергнутая) альтернатива",
+        "note": "Вариант действий, от которого пришлось отказаться при выборе."
+      }
+    ]
+  },
+  {
+    "id": "ec-002-v2",
+    "subject": "economics",
+    "topicNumber": 1,
+    "topic": "What Economics Is",
+    "conceptId": "ec-t1-sunk-cost",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slide 38 (Lottery & Train Sunk Cost Case)",
+    "stem": "To collect a 1,000 CZK lottery prize before 5:00 p.m., you already spent 400 CZK on a non-refundable train ticket. Your train arrived late, so only a 650 CZK taxi can get you there in time. What is the rational choice?",
+    "stemTranslationRu": "Чтобы забрать выигрыш 1 000 крон до 17:00, вы уже потратили 400 крон на невозвратный билет на поезд. Поезд опоздал, и успеть вовремя можно только на такси за 650 крон. Каков рациональный выбор?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Take the taxi mainly to justify the 400 CZK already spent",
+        "translationRu": "Взять такси главным образом ради оправдания уже потраченных 400 крон",
+        "isCorrect": false,
+        "whyWrong": "Trying to 'justify' past spending is the sunk cost fallacy; only future benefits (1,000) vs future costs (650) matter."
+      },
+      {
+        "id": "b",
+        "text": "Skip the taxi because ending at −50 CZK is still a net loss",
+        "translationRu": "Отказаться от такси, так как итог −50 крон всё равно убыточен",
+        "isCorrect": false,
+        "whyWrong": "Ending at −50 CZK is 350 CZK better than going home empty-handed at −400 CZK."
+      },
+      {
+        "id": "c",
+        "text": "Take the taxi because the 1,000 CZK gain beats the 650 CZK fare",
+        "translationRu": "Взять такси, так как выигрыш 1 000 крон выше платы 650 крон",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "Skip the taxi because total costs of 1,050 CZK exceed 1,000 CZK",
+        "translationRu": "Отказаться от такси, так как общие затраты 1 050 крон выше 1 000 крон",
+        "isCorrect": false,
+        "whyWrong": "The 400 CZK train ticket is a sunk cost and is lost either way; adding it to the 650 CZK taxi fare is a mistake."
+      }
+    ],
+    "explanation": "The 400 CZK train fare is a sunk cost. Looking forward, taking the taxi brings +1,000 CZK for a marginal cost of 650 CZK (+350 CZK net gain, ending at −50 CZK instead of −400 CZK).",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "non-refundable",
+        "translationRu": "невозвратный",
+        "note": "Оплата, которую нельзя вернуть независимо от последующего решения."
+      },
+      {
+        "term": "rational choice",
+        "translationRu": "рациональный выбор",
+        "note": "Выбор варианта с наибольшей чистой выгодой при сравнении будущих выгод и затрат."
+      }
+    ]
+  },
+  {
+    "id": "ec-003-v1",
+    "subject": "economics",
+    "topicNumber": 1,
+    "topic": "What Economics Is",
+    "conceptId": "ec-t1-economic-goods-scarcity",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "mcq",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 1,
+    "sourceRef": "BC-textbook.docx, Ch. 1 (Scarcity & Goods); VSFS-micro-BC.pptx, Slides 11, 13, 18",
+    "stem": "Why is ordinary outdoor air NOT an economic good, whereas mushrooms picked in a forest ARE an economic good?",
+    "stemTranslationRu": "Почему обычный атмосферный воздух НЕ является экономическим благом, а собранные в лесу грибы ЯВЛЯЮТСЯ экономическим благом?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Economic goods must carry an official store price tag",
+        "translationRu": "Экономические блага обязаны иметь официальный магазинный ценник",
+        "isCorrect": false,
+        "whyWrong": "A good does not need a store price tag to be an economic good if obtaining it requires scarce time and effort."
+      },
+      {
+        "id": "b",
+        "text": "Economic goods must be solid objects rather than gases",
+        "translationRu": "Экономические блага должны быть твёрдыми предметами, а не газами",
+        "isCorrect": false,
+        "whyWrong": "Intangible services and compressed oxygen tanks are economic goods whenever they are useful and scarce."
+      },
+      {
+        "id": "c",
+        "text": "Outdoor air gives zero utility, while forest mushrooms give utility",
+        "translationRu": "Воздух приносит нулевую полезность, а лесные грибы приносят полезность",
+        "isCorrect": false,
+        "whyWrong": "Air is vital and gives huge utility; it is not an economic good only because it is not scarce."
+      },
+      {
+        "id": "d",
+        "text": "Economic goods are both useful and scarce, like forest mushrooms",
+        "translationRu": "Экономические блага одновременно полезны и редки, как лесные грибы",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "An economic good must be both useful and scarce. Outdoor air is useful but abundant, whereas forest mushrooms require scarce time and effort to find, making them an economic good.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "economic good",
+        "translationRu": "экономическое благо",
+        "note": "Благо, отличающееся от свободных (неэкономических) благ."
+      },
+      {
+        "term": "scarce",
+        "translationRu": "редкий (ограниченный)",
+        "note": "Доступный в меньшем объёме, чем требуется для полного удовлетворения потребностей."
+      },
+      {
+        "term": "utility",
+        "translationRu": "полезность",
+        "note": "Способность блага приносить удовлетворение потребителю."
+      }
+    ]
+  },
+  {
+    "id": "ec-004-v1",
+    "subject": "economics",
+    "topicNumber": 1,
+    "topic": "What Economics Is",
+    "conceptId": "ec-t1-invisible-hand-bastiat",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 1 (Frédéric Bastiat — What Is Seen and What Is Not Seen)",
+    "stem": "In Frédéric Bastiat's 'Broken Window' story, onlookers claim that breaking a shop window helps the economy because the glazier earns six francs. What mistake does Bastiat point out?",
+    "stemTranslationRu": "В притче Фредерика Бастиа о «разбитом окне» прохожие считают, что разбитая витрина полезна экономике, так как стекольщик получит шесть франков. На какую ошибку указывает Бастиа?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They ignore the trade-off of goods the shopkeeper gives up",
+        "translationRu": "Они игнорируют компромисс: товары, от которых лавочник вынужден отказаться",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "The glazier will save all six francs and cause deflation",
+        "translationRu": "Стекольщик сбережёт все шесть франков и вызовет дефляцию",
+        "isCorrect": false,
+        "whyWrong": "Bastiat's argument is about destroyed wealth and foregone spending by the shopkeeper, not deflation."
+      },
+      {
+        "id": "c",
+        "text": "Repair services like glazing never count toward national output",
+        "translationRu": "Ремонтные услуги вроде работы стекольщика не входят в национальный продукт",
+        "isCorrect": false,
+        "whyWrong": "Repair work is paid output, but replacing a broken window only restores lost wealth instead of adding new goods."
+      },
+      {
+        "id": "d",
+        "text": "The invisible hand works only if government sets glass prices",
+        "translationRu": "«Невидимая рука» работает только при госрегулировании цен на стекло",
+        "isCorrect": false,
+        "whyWrong": "Bastiat defended free market prices and argued that property destruction reduces society's wealth."
+      }
+    ],
+    "explanation": "Good economics looks at both 'what is seen' (the glazier's 6 francs) and 'what is not seen' (the new shoes or books the shopkeeper had to give up). Destroying property never makes society richer.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "trade-off",
+        "translationRu": "компромисс (выбор между альтернативами)",
+        "note": "Ситуация, когда использование ресурса на одну цель исключает другую цель."
+      },
+      {
+        "term": "invisible hand",
+        "translationRu": "«невидимая рука» рынка",
+        "note": "Метафора Адама Смита о саморегуляции рыночного обмена."
+      }
+    ]
+  },
+  {
+    "id": "ec-005-v1",
+    "subject": "economics",
+    "topicNumber": 2,
+    "topic": "Ownership",
+    "conceptId": "ec-t2-externalities",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-price-controls",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 2 (Externalities); Ownership.pptx, Slide 13; Annex 1 Q1",
+    "stem": "A beekeeper places hives next to a neighbour's apple orchard. The bees pollinate the apple trees and raise the harvest without any contract or payment. How does economics classify this?",
+    "stemTranslationRu": "Пчеловод ставит ульи рядом с яблоневым садом соседа. Пчёлы опыляют яблони и повышают урожай без какого-либо договора или оплаты. Как экономика классифицирует это явление?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Asymmetry of information between the two neighbouring landowners",
+        "translationRu": "Асимметрия информации между двумя соседними землевладельцами",
+        "isCorrect": false,
+        "whyWrong": "Asymmetry of information occurs when one trading party knows more about a good on sale than the other party."
+      },
+      {
+        "id": "b",
+        "text": "A positive externality giving a neighbour an uncontracted benefit",
+        "translationRu": "Положительный внешний эффект, приносящий соседу выгоду вне договора",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "A negative externality caused by bees crossing private property borders",
+        "translationRu": "Отрицательный внешний эффект из-за пересечения пчёлами частных границ",
+        "isCorrect": false,
+        "whyWrong": "It would be a negative externality only if the bees harmed the neighbour (for example, stinging swimmers next door)."
+      },
+      {
+        "id": "d",
+        "text": "Moral hazard from using someone else's bees free of charge",
+        "translationRu": "Моральный риск от бесплатного использования чужих пчёл",
+        "isCorrect": false,
+        "whyWrong": "Moral hazard means carelessly overusing another person's property because you do not pay for its wear."
+      }
+    ],
+    "explanation": "An externality is a cost or benefit from using one's property that spills over to someone else without consent. Extra fruit pollination is a textbook positive externality.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "positive externality",
+        "translationRu": "положительный внешний эффект (экстерналия)",
+        "note": "Разновидность внешнего эффекта в теории прав собственности."
+      },
+      {
+        "term": "Asymmetry of information",
+        "translationRu": "асимметрия информации",
+        "note": "Неравная информированность покупателя и продавца о качествах товара."
+      },
+      {
+        "term": "Moral hazard",
+        "translationRu": "моральный риск",
+        "note": "Поведенческая проблема при разделении владения и пользования имуществом."
+      }
+    ]
+  },
+  {
+    "id": "ec-005-v2",
+    "subject": "economics",
+    "topicNumber": 2,
+    "topic": "Ownership",
+    "conceptId": "ec-t2-externalities",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-price-controls",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 2 (Externalities); VSFS-micro-BC.pptx, Slides 59–63",
+    "stem": "A loud server room in your neighbour's flat heats up your apartment in summer and makes constant noise. How is this classified, and how can people deal with it?",
+    "stemTranslationRu": "Шумная серверная в соседней квартире нагревает вашу квартиру летом и создаёт постоянный гул. Как это классифицируется и как люди могут решить проблему?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Not an externality because heat and noise pass through concrete walls",
+        "translationRu": "Не внешний эффект, так как тепло и шум проходят сквозь бетонные стены",
+        "isCorrect": false,
+        "whyWrong": "Noise, heat, light, and smells crossing property lines through walls are classic examples of externalities."
+      },
+      {
+        "id": "b",
+        "text": "A positive externality because extra heat is always beneficial",
+        "translationRu": "Положительный внешний эффект, так как лишнее тепло всегда полезно",
+        "isCorrect": false,
+        "whyWrong": "Unwanted heat in summer lowers your comfort and utility, so it is an external cost."
+      },
+      {
+        "id": "c",
+        "text": "A negative externality solvable by bargaining, norms, or courts",
+        "translationRu": "Отрицательный внешний эффект, решаемый переговорами, нормами или судом",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "A negative externality solvable only by state ownership of housing",
+        "translationRu": "Отрицательный внешний эффект, решаемый только огосударствлением жилья",
+        "isCorrect": false,
+        "whyWrong": "Private bargaining, neighbourly norms, legal rules, and soundproofing routinely address local externalities without nationalization."
+      }
+    ],
+    "explanation": "Unwanted noise and summer heat spilling across flats are a negative externality (external cost). Typical remedies include polite norms, negotiation, legal limits or courts, clearer property rights, and private insulation.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "negative externality",
+        "translationRu": "отрицательный внешний эффект",
+        "note": "Разновидность внешнего эффекта в экономике прав собственности."
+      },
+      {
+        "term": "bargaining",
+        "translationRu": "переговоры (торг)",
+        "note": "Добровольное соглашение сторон об устранении или компенсации ущерба."
+      }
+    ]
+  },
+  {
+    "id": "ec-006-v1",
+    "subject": "economics",
+    "topicNumber": 2,
+    "topic": "Ownership",
+    "conceptId": "ec-t2-pareto-exchange",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-price-controls",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 69–75 (Miracle of Exchange & Pareto Improvement)",
+    "stem": "A hunter values his meat at 200 and fruit at 400. A gatherer values his fruit at 150 and meat at 300. If they swap goods, what is the total increase in combined utility?",
+    "stemTranslationRu": "Охотник оценивает своё мясо в 200, а фрукты — в 400. Собиратель оценивает свои фрукты в 150, а мясо — в 300. Если они обменяются товарами, каков общий прирост суммарной полезности?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 utility units",
+        "translationRu": "0 единиц полезности",
+        "isCorrect": false,
+        "whyWrong": "Even though physical amounts stay the same, voluntary exchange moves each good to someone who values it more."
+      },
+      {
+        "id": "b",
+        "text": "50 utility units",
+        "translationRu": "50 единиц полезности",
+        "isCorrect": false,
+        "whyWrong": "Both parties gain: the hunter gains +200 and the gatherer gains +150, which adds up to +350, not +50."
+      },
+      {
+        "id": "c",
+        "text": "700 utility units",
+        "translationRu": "700 единиц полезности",
+        "isCorrect": false,
+        "whyWrong": "700 is the post-trade total (400 + 300) before subtracting their initial utilities (200 + 150 = 350)."
+      },
+      {
+        "id": "d",
+        "text": "350 utility units",
+        "translationRu": "350 единиц полезности",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "The hunter gains 400 − 200 = +200, and the gatherer gains 300 − 150 = +150. Combined utility rises by 200 + 150 = 350, making voluntary trade a positive-sum game and a Pareto improvement.",
+    "numericAnswer": 350,
+    "numericTolerance": 0.01,
+    "numericUnit": "utility units",
+    "inputPrompt": "Total utility gain",
+    "workedSteps": [
+      {
+        "stepTitle": "Compute each person's net utility gain",
+        "prompt": "Subtract given-up utility from received utility for both traders.",
+        "solution": "Hunter: 400 − 200 = +200. Gatherer: 300 − 150 = +150."
+      },
+      {
+        "stepTitle": "Add both individual gains together",
+        "prompt": "Sum +200 and +150.",
+        "solution": "Total utility increase = 200 + 150 = 350 utility units."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "combined utility",
+        "translationRu": "суммарная полезность",
+        "note": "Сумма индивидуальных полезностей участников обмена."
+      },
+      {
+        "term": "swap",
+        "translationRu": "обмен (бартер)",
+        "note": "Добровольная передача одного блага взамен на другое."
+      }
+    ]
+  },
+  {
+    "id": "ec-006-v2",
+    "subject": "economics",
+    "topicNumber": 2,
+    "topic": "Ownership",
+    "conceptId": "ec-t2-pareto-exchange",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-price-controls",
+    "difficulty": 2,
+    "sourceRef": "REAL_ROPOT_MIDTERM_SAMPLES.md, Q5 (IS VŠFS ROPOT); VSFS-micro-BC.pptx, Slides 74–75",
+    "stem": "In economics, a Pareto improvement is defined as:",
+    "stemTranslationRu": "В экономике Парето-улучшение (Pareto improvement) определяется как:",
+    "options": [
+      {
+        "id": "a",
+        "text": "A change where more people become better off than worse off",
+        "translationRu": "Изменение, при котором выигравших людей больше, чем проигравших",
+        "isCorrect": false,
+        "whyWrong": "If even one person becomes worse off, the change is NOT a Pareto improvement regardless of majority gains."
+      },
+      {
+        "id": "b",
+        "text": "A state where someone's utility can rise without hurting anyone else",
+        "translationRu": "Состояние, в котором чью-то полезность можно повысить без ущерба другим",
+        "isCorrect": false,
+        "whyWrong": "Watch the word 'state' vs 'change': a state with room for gain is a Pareto-inefficient state, whereas a Pareto improvement is the change itself."
+      },
+      {
+        "id": "c",
+        "text": "A change making at least one person better off and nobody worse off",
+        "translationRu": "Изменение, улучшающее положение хотя бы одного и не ухудшающее ничьего",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "A state where nobody can become better off without hurting someone else",
+        "translationRu": "Состояние, где никто не может выиграть без ухудшения положения другого",
+        "isCorrect": false,
+        "whyWrong": "That 'state' is Pareto efficiency (Pareto optimum), not a Pareto improvement."
+      }
+    ],
+    "explanation": "A Pareto improvement is a CHANGE in allocation where at least one person becomes better off without anyone becoming worse off. By contrast, Pareto efficiency is a STATE where no further Pareto improvements are possible.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "Pareto improvement",
+        "translationRu": "Парето-улучшение",
+        "note": "Понятие оценки изменений благосостояния (Вильфредо Парето)."
+      },
+      {
+        "term": "utility",
+        "translationRu": "полезность",
+        "note": "Уровень удовлетворения индивида от доступных ему благ."
+      }
+    ]
+  },
+  {
+    "id": "ec-007-v1",
+    "subject": "economics",
+    "topicNumber": 2,
+    "topic": "Ownership",
+    "conceptId": "ec-t2-moral-hazard-asymmetry",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "mcq",
+    "confusionGroup": "ec-price-controls",
+    "difficulty": 1,
+    "sourceRef": "BC-textbook.docx, Ch. 2 (Moral Hazard); Ownership.pptx, Slide 9; VSFS-micro-BC.pptx, Slides 51–55",
+    "stem": "Drivers usually treat their own car gently, yet brake and shift much more roughly in a flat-rate rental car. Which economic concept explains this behaviour?",
+    "stemTranslationRu": "Водители обычно берегут собственную машину, но гораздо грубее тормозят и переключают передачи на арендованном авто по фиксированному тарифу. Какое экономическое понятие объясняет это?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Division of labour according to comparative advantage",
+        "translationRu": "Разделение труда в соответствии со сравнительным преимуществом",
+        "isCorrect": false,
+        "whyWrong": "Division of labour explains specialization and trade, not careless treatment of rented property."
+      },
+      {
+        "id": "b",
+        "text": "Moral hazard when users do not bear wear-and-tear costs",
+        "translationRu": "Моральный риск, когда пользователь не несёт издержек износа",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "Creative destruction replacing older firms with new ones",
+        "translationRu": "Созидательное разрушение, вытесняющее старые фирмы новыми",
+        "isCorrect": false,
+        "whyWrong": "Creative destruction (Schumpeter) describes market innovation, not neglect of non-owned property."
+      },
+      {
+        "id": "d",
+        "text": "Pareto efficiency in competitive resource allocation",
+        "translationRu": "Парето-эффективность при конкурентном распределении ресурсов",
+        "isCorrect": false,
+        "whyWrong": "Pareto efficiency describes an optimal allocation, whereas abusing rented property wastes value."
+      }
+    ],
+    "explanation": "Moral hazard occurs when someone uses another person's property less carefully because they do not bear the full cost of wear or damage. Private ownership solves this by aligning costs and benefits.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "Moral hazard",
+        "translationRu": "моральный риск",
+        "note": "Ключевой термин экономики прав собственности и страхования (тема 2)."
+      },
+      {
+        "term": "Creative destruction",
+        "translationRu": "созидательное разрушение",
+        "note": "Термин Й. Шумпетера для описания конкурентного обновления экономики."
+      },
+      {
+        "term": "Pareto efficiency",
+        "translationRu": "Парето-эффективность",
+        "note": "Критерий оптимальности распределения ресурсов в микроэкономике."
+      }
+    ]
+  },
+  {
+    "id": "ec-008-v1",
+    "subject": "economics",
+    "topicNumber": 3,
+    "topic": "Comparative Advantage",
+    "conceptId": "ec-t3-comp-vs-abs-output",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 2,
+    "sourceRef": "REAL_ROPOT_MIDTERM_SAMPLES.md, Q3 (IS VŠFS ROPOT); VSFS-micro-BC.pptx, Slides 100–102",
+    "stem": "In 1 hour, Adam can catch 2 deer or 8 fish, while Ben can catch 1 deer or 5 fish. What will their total catch be in 8 hours if they specialize according to comparative advantage?",
+    "stemTranslationRu": "За 1 час Адам может добыть 2 оленей или 8 рыб, а Бен — 1 оленя или 5 рыб. Каким будет их общий улов за 8 часов при специализации по сравнительному преимуществу?",
+    "options": [
+      {
+        "id": "a",
+        "text": "16 deer and 40 fish",
+        "translationRu": "16 оленей и 40 рыб",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "16 deer and 64 fish",
+        "translationRu": "16 оленей и 64 рыбы",
+        "isCorrect": false,
+        "whyWrong": "Adam only has 8 hours total, so he cannot spend 8 hours hunting deer AND 8 hours catching 64 fish."
+      },
+      {
+        "id": "c",
+        "text": "8 deer and 64 fish",
+        "translationRu": "8 оленей и 64 рыбы",
+        "isCorrect": false,
+        "whyWrong": "This assigns Ben to deer (OC = 5 fish) and Adam to fish, which is the opposite of their comparative advantages."
+      },
+      {
+        "id": "d",
+        "text": "8 deer and 40 fish",
+        "translationRu": "8 оленей и 40 рыб",
+        "isCorrect": false,
+        "whyWrong": "Adam catches 2 deer per hour, so in 8 hours he catches 8 × 2 = 16 deer, not 8."
+      }
+    ],
+    "explanation": "Adam's opportunity cost of 1 deer is 8/2 = 4 fish, while Ben's is 5/1 = 5 fish. Adam has comparative advantage in deer (8 × 2 = 16 deer), and Ben has comparative advantage in fish (8 × 5 = 40 fish).",
+    "workedSteps": [
+      {
+        "stepTitle": "Compare opportunity cost of 1 deer",
+        "prompt": "Divide hourly fish by hourly deer for Adam and Ben.",
+        "solution": "Adam: 8/2 = 4 fish per deer. Ben: 5/1 = 5 fish per deer. Adam has lower OC in deer."
+      },
+      {
+        "stepTitle": "Assign specialization and multiply by 8 hours",
+        "prompt": "Have Adam hunt deer for 8 hours and Ben fish for 8 hours.",
+        "solution": "Adam: 8 × 2 = 16 deer. Ben: 8 × 5 = 40 fish."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "comparative advantage",
+        "translationRu": "сравнительное преимущество",
+        "note": "Способность производить благо с меньшими альтернативными издержками."
+      },
+      {
+        "term": "specialize",
+        "translationRu": "специализироваться",
+        "note": "Сосредоточивать ресурсы на выпуске того блага, где альтернативные издержки ниже."
+      }
+    ]
+  },
+  {
+    "id": "ec-008-v2",
+    "subject": "economics",
+    "topicNumber": 3,
+    "topic": "Comparative Advantage",
+    "conceptId": "ec-t3-comp-vs-abs-output",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 104–108; BC-textbook.docx, Ch. 3 (Annie & Betty)",
+    "stem": "In 1 hour, Annie can knit 4 sweaters or bake 8 cakes, while Betty can knit 2 sweaters or bake 2 cakes. What is their total output in 6 hours if they specialize according to comparative advantage?",
+    "stemTranslationRu": "За 1 час Энни может связать 4 свитера или испечь 8 тортов, а Бетти — 2 свитера или 2 торта. Каков их общий выпуск за 6 часов при специализации по сравнительному преимуществу?",
+    "options": [
+      {
+        "id": "a",
+        "text": "24 sweaters and 12 cakes",
+        "translationRu": "24 свитера и 12 тортов",
+        "isCorrect": false,
+        "whyWrong": "This assigns Annie to sweaters (OC = 2 cakes) and Betty to cakes, reversing their comparative advantages."
+      },
+      {
+        "id": "b",
+        "text": "24 sweaters and 48 cakes",
+        "translationRu": "24 свитера и 48 тортов",
+        "isCorrect": false,
+        "whyWrong": "Annie cannot spend 6 hours knitting 24 sweaters and simultaneously spend 6 hours baking 48 cakes."
+      },
+      {
+        "id": "c",
+        "text": "12 sweaters and 24 cakes",
+        "translationRu": "12 свитеров и 24 торта",
+        "isCorrect": false,
+        "whyWrong": "Annie bakes 8 cakes per hour, so in 6 hours she bakes 6 × 8 = 48 cakes, not 24."
+      },
+      {
+        "id": "d",
+        "text": "12 sweaters and 48 cakes",
+        "translationRu": "12 свитеров и 48 тортов",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Opportunity cost of 1 sweater is 8/4 = 2 cakes for Annie vs. 2/2 = 1 cake for Betty. Even though Annie has absolute advantage in both, Betty specializes in sweaters (6 × 2 = 12) and Annie in cakes (6 × 8 = 48).",
+    "workedSteps": [
+      {
+        "stepTitle": "Find opportunity cost of 1 sweater for each person",
+        "prompt": "Divide hourly cakes by hourly sweaters.",
+        "solution": "Annie: 8/4 = 2 cakes. Betty: 2/2 = 1 cake. Betty has lower OC in sweaters."
+      },
+      {
+        "stepTitle": "Compute 6-hour specialized output",
+        "prompt": "Multiply Betty's hourly sweaters by 6 and Annie's hourly cakes by 6.",
+        "solution": "Betty: 6 × 2 = 12 sweaters. Annie: 6 × 8 = 48 cakes."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "comparative advantage",
+        "translationRu": "сравнительное преимущество",
+        "note": "Основа взаимовыгодного разделения труда по Давиду Рикардо."
+      },
+      {
+        "term": "total output",
+        "translationRu": "общий (совокупный) выпуск",
+        "note": "Суммарное количество произведённых благ всеми участниками."
+      }
+    ]
+  },
+  {
+    "id": "ec-009-v1",
+    "subject": "economics",
+    "topicNumber": 3,
+    "topic": "Comparative Advantage",
+    "conceptId": "ec-t3-comp-adv-time-input",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 3,
+    "sourceRef": "BC-textbook.docx, Annex 1 (Final Exam Bc Microeconomics Version A, Q2)",
+    "stem": "Adam needs 60 seconds to make 1 hamburger or 50 seconds to serve 1 customer. Boris needs 50 seconds for 1 hamburger or 40 seconds for 1 customer. What is Adam's opportunity cost of 1 hamburger in customers?",
+    "stemTranslationRu": "Адаму нужно 60 секунд на 1 гамбургер или 50 секунд на 1 клиента. Борису нужно 50 секунд на 1 гамбургер или 40 секунд на 1 клиента. Каковы альтернативные издержки 1 гамбургера для Адама (в клиентах)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1.20 customers",
+        "translationRu": "1,20 клиента",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "0.83 customers",
+        "translationRu": "0,83 клиента",
+        "isCorrect": false,
+        "whyWrong": "0.83 (50/60) is Adam's opportunity cost of serving 1 customer in hamburgers, not 1 hamburger in customers."
+      },
+      {
+        "id": "c",
+        "text": "1.25 customers",
+        "translationRu": "1,25 клиента",
+        "isCorrect": false,
+        "whyWrong": "1.25 (50/40) is Boris's opportunity cost of 1 hamburger, not Adam's."
+      },
+      {
+        "id": "d",
+        "text": "10 customers",
+        "translationRu": "10 клиентов",
+        "isCorrect": false,
+        "whyWrong": "10 is the raw difference in seconds (60 − 50); opportunity cost is the time ratio 60 / 50 = 1.20."
+      }
+    ],
+    "explanation": "In time-per-unit problems, OC(hamburger) = time per hamburger / time per customer. In 60 seconds, Adam gives up 60 / 50 = 1.20 customers (less than Boris's 50 / 40 = 1.25, giving Adam comparative advantage in hamburgers).",
+    "numericAnswer": 1.2,
+    "numericTolerance": 0.01,
+    "numericUnit": "customers",
+    "inputPrompt": "Adam's opportunity cost",
+    "workedSteps": [
+      {
+        "stepTitle": "Use the input-time opportunity cost ratio",
+        "prompt": "Divide the seconds Adam needs for 1 hamburger by the seconds he needs per customer.",
+        "solution": "OC(1 hamburger) = 60 / 50 = 1.20 customers."
+      },
+      {
+        "stepTitle": "Compare with Boris to confirm specialization",
+        "prompt": "Check Boris's ratio 50 / 40.",
+        "solution": "Boris gives up 1.25 customers > 1.20, so Adam has comparative advantage in hamburgers."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "opportunity cost",
+        "translationRu": "альтернативные издержки",
+        "note": "В задачах на затраты времени вычисляются делением времени выбранной операции на время альтернативной."
+      },
+      {
+        "term": "serve",
+        "translationRu": "обслужить (клиента)",
+        "note": "Альтернативная трудовая операция в задаче о разделении труда в кафетерии."
+      }
+    ]
+  },
+  {
+    "id": "ec-009-v2",
+    "subject": "economics",
+    "topicNumber": 3,
+    "topic": "Comparative Advantage",
+    "conceptId": "ec-t3-comp-adv-time-input",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 3,
+    "sourceRef": "BC-textbook.docx, Ch. 3 (David Ricardo — Wine & Cloth); VSFS-micro-BC.pptx, Slide 112",
+    "stem": "England needs 120 labour-hours for 1 wine and 100 for 1 cloth. Portugal needs 80 labour-hours for 1 wine and 90 for 1 cloth. According to comparative advantage, how should they trade?",
+    "stemTranslationRu": "Англии нужно 120 человеко-часов на 1 вино и 100 на 1 сукно. Португалии нужно 80 человеко-часов на 1 вино и 90 на 1 сукно. Как им следует торговать по сравнительному преимуществу?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trade works only if England subsidizes its wine producers",
+        "translationRu": "Торговля возможна только при субсидировании виноделов Англии",
+        "isCorrect": false,
+        "whyWrong": "Free trade benefits both countries through comparative advantage without any subsidies."
+      },
+      {
+        "id": "b",
+        "text": "Portugal exports wine and England exports cloth to mutual benefit",
+        "translationRu": "Португалия экспортирует вино, а Англия экспортирует сукно к общей выгоде",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "Portugal should not trade because it has absolute advantage in both",
+        "translationRu": "Португалии не стоит торговать, так как у неё абсолютное преимущество в обоих",
+        "isCorrect": false,
+        "whyWrong": "Portugal still saves labour by trading wine for English cloth, since its domestic OC of cloth is 90/80 = 1.125 wine."
+      },
+      {
+        "id": "d",
+        "text": "England exports wine and Portugal exports cloth to mutual benefit",
+        "translationRu": "Англия экспортирует вино, а Португалия экспортирует сукно к общей выгоде",
+        "isCorrect": false,
+        "whyWrong": "England's OC of wine is 120/100 = 1.20 cloth, higher than Portugal's 80/90 = 0.89 cloth."
+      }
+    ],
+    "explanation": "OC of 1 wine is 80/90 ≈ 0.89 cloth in Portugal vs. 120/100 = 1.20 cloth in England, so Portugal exports wine. OC of 1 cloth is 100/120 ≈ 0.83 wine in England vs. 90/80 = 1.125 wine in Portugal, so England exports cloth.",
+    "workedSteps": [
+      {
+        "stepTitle": "Calculate OC of 1 wine in each country",
+        "prompt": "Divide wine labour-hours by cloth labour-hours.",
+        "solution": "Portugal: 80/90 ≈ 0.89 cloth. England: 120/100 = 1.20 cloth → Portugal exports wine."
+      },
+      {
+        "stepTitle": "Calculate OC of 1 cloth in each country",
+        "prompt": "Divide cloth labour-hours by wine labour-hours.",
+        "solution": "England: 100/120 ≈ 0.83 wine. Portugal: 90/80 = 1.125 wine → England exports cloth."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "labour-hours",
+        "translationRu": "человеко-часы",
+        "note": "Количество часов труда, затрачиваемых на производство единицы товара."
+      },
+      {
+        "term": "comparative advantage",
+        "translationRu": "сравнительное преимущество",
+        "note": "Принцип международной специализации Давида Рикардо."
+      },
+      {
+        "term": "absolute advantage",
+        "translationRu": "абсолютное преимущество",
+        "note": "Производство блага с меньшими абсолютными затратами ресурсов."
+      }
+    ]
+  },
+  {
+    "id": "ec-010-v1",
+    "subject": "economics",
+    "topicNumber": 3,
+    "topic": "Comparative Advantage",
+    "conceptId": "ec-t3-comp-adv-principles",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "true_false_justify",
+    "confusionGroup": "ec-comp-vs-abs-advantage",
+    "difficulty": 1,
+    "sourceRef": "COMPARATIVE_ADVANTAGE.pptx, Slides 9, 13–15; BC-textbook.docx, Ch. 3",
+    "stem": "True or False: Someone with NO absolute advantage in any task cannot have a comparative advantage, so specialization and trade cannot be Pareto efficient.",
+    "stemTranslationRu": "Верно или неверно: человек БЕЗ абсолютного преимущества ни в одном деле не может иметь сравнительного преимущества, поэтому специализация и обмен не могут быть Парето-эффективными.",
+    "options": [
+      {
+        "id": "a",
+        "text": "False — everyone has a comparative advantage if opportunity costs differ, making trade Pareto efficient",
+        "translationRu": "Неверно — при разных альтернативных издержках сравнительное преимущество есть у каждого, и обмен Парето-эффективен",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "True — lacking absolute advantage causes higher opportunity costs in every good, blocking gains from trade",
+        "translationRu": "Верно — отсутствие абсолютного преимущества повышает альтернативные издержки во всех благах, исключая выгоду",
+        "isCorrect": false,
+        "whyWrong": "Opportunity cost is a relative ratio; being slower in both tasks still gives a lower opportunity cost where your disadvantage is smaller."
+      }
+    ],
+    "explanation": "Even if one party is less productive in everything (no absolute advantage), they still have a comparative advantage wherever their relative disadvantage is smallest. Specializing and trading is Pareto efficient.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "absolute advantage",
+        "translationRu": "абсолютное преимущество",
+        "note": "Превосходство по абсолютному объёму выпуска в единицу времени."
+      },
+      {
+        "term": "Pareto efficient",
+        "translationRu": "Парето-эффективный",
+        "note": "Реализующий все возможные взаимовыгодные улучшения."
+      }
+    ]
+  },
+  {
+    "id": "ec-011-v1",
+    "subject": "economics",
+    "topicNumber": 4,
+    "topic": "Utility",
+    "conceptId": "ec-t4-tu-mu-maximization",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "REAL_ROPOT_MIDTERM_SAMPLES.md, Q7 (Real EN Midterm); VSFS-micro-BC.pptx, Slide 149",
+    "stem": "Given total utility TU = 10Q − 0.25Q², at what quantity Q does marginal utility equal MU = 5?",
+    "stemTranslationRu": "Дана функция общей полезности TU = 10Q − 0,25Q². При каком количестве Q предельная полезность равна MU = 5?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10 units",
+        "translationRu": "10 единиц",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "12 units",
+        "translationRu": "12 единиц",
+        "isCorrect": false,
+        "whyWrong": "At Q = 12, MU = 10 − 0.5(12) = 4, not 5."
+      },
+      {
+        "id": "c",
+        "text": "15 units",
+        "translationRu": "15 единиц",
+        "isCorrect": false,
+        "whyWrong": "At Q = 15, MU = 10 − 0.5(15) = 2.5, not 5."
+      },
+      {
+        "id": "d",
+        "text": "20 units",
+        "translationRu": "20 единиц",
+        "isCorrect": false,
+        "whyWrong": "Q = 20 forgets to multiply 0.25 by the exponent 2 when differentiating (MU = 10 − 0.5Q, so at Q = 20, MU = 0)."
+      }
+    ],
+    "explanation": "Marginal utility is the derivative of total utility: MU = dTU/dQ = 10 − 0.5Q. Setting 10 − 0.5Q = 5 gives 0.5Q = 5, so Q = 10 units.",
+    "numericAnswer": 10,
+    "numericTolerance": 0.01,
+    "numericUnit": "units",
+    "inputPrompt": "Quantity Q",
+    "workedSteps": [
+      {
+        "stepTitle": "Differentiate TU to get MU",
+        "prompt": "Differentiate TU = 10Q − 0.25Q² with respect to Q.",
+        "solution": "MU = dTU/dQ = 10 − 2(0.25)Q = 10 − 0.5Q."
+      },
+      {
+        "stepTitle": "Set MU = 5 and solve for Q",
+        "prompt": "Solve 10 − 0.5Q = 5.",
+        "solution": "0.5Q = 5 → Q = 5 / 0.5 = 10 units."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "total utility",
+        "translationRu": "общая (совокупная) полезность (TU)",
+        "note": "Суммарное удовлетворение от всего потреблённого объёма блага."
+      },
+      {
+        "term": "marginal utility",
+        "translationRu": "предельная полезность (MU)",
+        "note": "Прирост общей полезности от потребления дополнительной единицы блага (dTU/dQ)."
+      }
+    ]
+  },
+  {
+    "id": "ec-011-v2",
+    "subject": "economics",
+    "topicNumber": 4,
+    "topic": "Utility",
+    "conceptId": "ec-t4-tu-mu-maximization",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 141–147 (Carl's Coffee — Utility Maximization with Cost)",
+    "stem": "Carl's total utility from coffee (in CZK) is TU = 30Q − 5Q². If one cup costs 10 CZK, how many cups Q maximize his net utility (TU − TC)?",
+    "stemTranslationRu": "Общая полезность Карла от кофе (в кронах) равна TU = 30Q − 5Q². Если чашка стоит 10 крон, сколько чашек Q максимизируют его чистую полезность (TU − TC)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3 cups",
+        "translationRu": "3 чашки",
+        "isCorrect": false,
+        "whyWrong": "Q = 3 sets MU = 0, which is optimal only if coffee is free; the 3rd cup adds less utility than its 10 CZK price."
+      },
+      {
+        "id": "b",
+        "text": "4 cups",
+        "translationRu": "4 чашки",
+        "isCorrect": false,
+        "whyWrong": "At Q = 4, MU = −10 and net utility drops to 0 CZK."
+      },
+      {
+        "id": "c",
+        "text": "1 cup",
+        "translationRu": "1 чашка",
+        "isCorrect": false,
+        "whyWrong": "At Q = 1, MU = 20 > 10 CZK, so buying a second cup raises net utility further."
+      },
+      {
+        "id": "d",
+        "text": "2 cups",
+        "translationRu": "2 чашки",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "For a costly good, net utility (TU − TC) peaks where MU = P. Differentiating TU gives MU = 30 − 10Q. Setting 30 − 10Q = 10 yields 10Q = 20, so Q = 2 cups (net utility = 40 − 20 = 20 CZK).",
+    "numericAnswer": 2,
+    "numericTolerance": 0.01,
+    "numericUnit": "cups",
+    "inputPrompt": "Optimal cups Q",
+    "workedSteps": [
+      {
+        "stepTitle": "Find marginal utility MU",
+        "prompt": "Differentiate TU = 30Q − 5Q².",
+        "solution": "MU = dTU/dQ = 30 − 10Q."
+      },
+      {
+        "stepTitle": "Equate MU to the price per cup (P = 10)",
+        "prompt": "Solve 30 − 10Q = 10.",
+        "solution": "10Q = 20 → Q = 2 cups."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "total utility",
+        "translationRu": "общая полезность (TU)",
+        "note": "Денежная оценка суммарного удовлетворения потребителя."
+      },
+      {
+        "term": "net utility",
+        "translationRu": "чистая полезность (TU − TC)",
+        "note": "Разность между общей полезностью и расходами на покупку блага."
+      }
+    ]
+  },
+  {
+    "id": "ec-012-v1",
+    "subject": "economics",
+    "topicNumber": 4,
+    "topic": "Utility",
+    "conceptId": "ec-t4-diminishing-mu-table",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 1,
+    "sourceRef": "REAL_ROPOT_MIDTERM_SAMPLES.md, Q2 (IS VŠFS ROPOT); VSFS-micro-BC.pptx, Slide 135",
+    "stem": "The law of diminishing marginal utility states that:",
+    "stemTranslationRu": "Закон убывающей предельной полезности гласит, что:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Additional units of a good sooner or later bring less utility",
+        "translationRu": "Дополнительные единицы блага рано или поздно приносят меньшую полезность",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "Marginal utility of a good falls whenever its market price rises",
+        "translationRu": "Предельная полезность блага падает всякий раз, когда растёт его цена",
+        "isCorrect": false,
+        "whyWrong": "Marginal utility depends on the quantity consumed, not on the market price."
+      },
+      {
+        "id": "c",
+        "text": "Total utility of a consumer falls whenever the market price rises",
+        "translationRu": "Общая полезность потребителя падает всякий раз, когда растёт цена",
+        "isCorrect": false,
+        "whyWrong": "The law relates marginal utility to quantity consumed, not total utility to price."
+      },
+      {
+        "id": "d",
+        "text": "Total utility falls as soon as the quantity consumed increases",
+        "translationRu": "Общая полезность падает сразу же с ростом потребляемого количества",
+        "isCorrect": false,
+        "whyWrong": "While marginal utility is positive and falling, total utility still rises (until the satiation point)."
+      }
+    ],
+    "explanation": "The law of diminishing marginal utility states that as a consumer consumes more units of a good, additional units will sooner or later bring smaller and smaller additions to utility.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "law of diminishing marginal utility",
+        "translationRu": "закон убывающей предельной полезности",
+        "note": "Первый закон Госсена в теории потребительского поведения (тема 4)."
+      },
+      {
+        "term": "Total utility",
+        "translationRu": "общая полезность",
+        "note": "Продолжает расти до тех пор, пока предельная полезность остаётся положительной."
+      }
+    ]
+  },
+  {
+    "id": "ec-012-v2",
+    "subject": "economics",
+    "topicNumber": 4,
+    "topic": "Utility",
+    "conceptId": "ec-t4-diminishing-mu-table",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 132–137 (Total & Marginal Utility Schedule)",
+    "stem": "Total utility from eating apples is: Q=1 → 9, Q=2 → 16, Q=3 → 21, Q=4 → 24, Q=5 → 25, Q=6 → 24. What is the marginal utility (MU) of the 4th apple?",
+    "stemTranslationRu": "Общая полезность от яблок такова: Q=1 → 9, Q=2 → 16, Q=3 → 21, Q=4 → 24, Q=5 → 25, Q=6 → 24. Чему равна предельная полезность (MU) 4-го яблока?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3 utils",
+        "translationRu": "3 ютила",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "24 utils",
+        "translationRu": "24 ютила",
+        "isCorrect": false,
+        "whyWrong": "24 is the total utility TU(4) of all four apples combined, not the marginal utility of the 4th apple."
+      },
+      {
+        "id": "c",
+        "text": "6 utils",
+        "translationRu": "6 ютилов",
+        "isCorrect": false,
+        "whyWrong": "6 (24 / 4) is average utility per apple, whereas marginal utility is TU(4) − TU(3) = 24 − 21 = 3."
+      },
+      {
+        "id": "d",
+        "text": "5 utils",
+        "translationRu": "5 ютилов",
+        "isCorrect": false,
+        "whyWrong": "5 (21 − 16) is the marginal utility of the 3rd apple, not the 4th apple."
+      }
+    ],
+    "explanation": "For discrete units, MU(Q) = TU(Q) − TU(Q − 1). Thus MU(4) = 24 − 21 = 3 utils. Notice that MU diminishes (9, 7, 5, 3, 1, −1) and satiation occurs at Q = 5 (TU = 25).",
+    "numericAnswer": 3,
+    "numericTolerance": 0.01,
+    "numericUnit": "utils",
+    "inputPrompt": "MU of 4th apple",
+    "workedSteps": [
+      {
+        "stepTitle": "Read TU(4) and TU(3) from the schedule",
+        "prompt": "Find total utility for 4 apples and for 3 apples.",
+        "solution": "TU(4) = 24 and TU(3) = 21."
+      },
+      {
+        "stepTitle": "Subtract TU(3) from TU(4)",
+        "prompt": "Compute MU(4) = TU(4) − TU(3).",
+        "solution": "MU(4) = 24 − 21 = 3 utils."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "Total utility",
+        "translationRu": "общая полезность (TU)",
+        "note": "Накопленная полезность всех потреблённых единиц блага."
+      },
+      {
+        "term": "marginal utility",
+        "translationRu": "предельная полезность (MU)",
+        "note": "В дискретной таблице равна разности TU(Q) − TU(Q − 1)."
+      }
+    ]
+  },
+  {
+    "id": "ec-013-v1",
+    "subject": "economics",
+    "topicNumber": 4,
+    "topic": "Utility",
+    "conceptId": "ec-t4-cardinal-vs-ordinal",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "mcq",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 1,
+    "sourceRef": "VSFS-micro-BC.pptx, Slide 128; BC-textbook.docx, Ch. 4 (Cardinal vs Ordinal Utility)",
+    "stem": "How does ordinal utility differ from cardinal utility in microeconomics?",
+    "stemTranslationRu": "Чем порядковая (ординалистская) полезность отличается от количественной (кардиналистской) в микроэкономике?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ordinal utility claims preferences cannot exist without a utility meter",
+        "translationRu": "Ординалистский подход отрицает предпочтения без прибора измерения полезности",
+        "isCorrect": false,
+        "whyWrong": "Ordinal theory says people rank bundles easily without needing any utility meter."
+      },
+      {
+        "id": "b",
+        "text": "Ordinal utility ranks bundles, while cardinal utility uses numbers",
+        "translationRu": "Ординалистская ранжирует наборы, а кардиналистская использует числа",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "Ordinal utility uses money units, while cardinal utility uses kilograms",
+        "translationRu": "Ординалистская измеряется в деньгах, а кардиналистская — в килограммах",
+        "isCorrect": false,
+        "whyWrong": "Ordinal utility uses no numerical units at all — only preference rankings (better, worse, or indifferent)."
+      },
+      {
+        "id": "d",
+        "text": "Cardinal utility applies to firms, while ordinal utility applies to buyers",
+        "translationRu": "Кардиналистская относится к фирмам, а ординалистская — к покупателям",
+        "isCorrect": false,
+        "whyWrong": "Both describe consumer satisfaction; firms maximize monetary profit, not utility."
+      }
+    ],
+    "explanation": "Cardinal utility assumes satisfaction can be measured in exact numbers (e.g. U = 100 vs. U = 80). Ordinal utility only ranks bundles (bundle A is preferred to bundle B), which is enough to build indifference curves.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "ordinal utility",
+        "translationRu": "порядковая (ординалистская) полезность",
+        "note": "Подход к анализу предпочтений через ранжирование наборов благ."
+      },
+      {
+        "term": "cardinal utility",
+        "translationRu": "количественная (кардиналистская) полезность",
+        "note": "Подход, предполагающий численную измеримость полезности."
+      }
+    ]
+  },
+  {
+    "id": "ec-014-v1",
+    "subject": "economics",
+    "topicNumber": 4,
+    "topic": "Utility",
+    "conceptId": "ec-t4-rationality-heuristics",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "mcq",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 1,
+    "sourceRef": "UTILITY.pptx, Slide 14; BC-textbook.docx, Ch. 4 (The Concept of Rationality)",
+    "stem": "In consumer behaviour, what is a 'heuristic'?",
+    "stemTranslationRu": "Что понимается под «эвристикой» (heuristic) в поведении потребителя?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Continuing consumption even after marginal utility turns negative",
+        "translationRu": "Продолжение потребления даже при отрицательной предельной полезности",
+        "isCorrect": false,
+        "whyWrong": "Consuming past satiation into negative marginal utility is irrational, not a heuristic."
+      },
+      {
+        "id": "b",
+        "text": "A government formula setting optimal consumption for households",
+        "translationRu": "Государственная формула оптимального потребления для домохозяйств",
+        "isCorrect": false,
+        "whyWrong": "Preferences and utility are subjective to each individual, never set by government."
+      },
+      {
+        "id": "c",
+        "text": "A quick mental shortcut like intuition or rules of thumb",
+        "translationRu": "Быстрое ментальное упрощение вроде интуиции или практических правил",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "An exact calculus method using Lagrange multipliers for utility",
+        "translationRu": "Точный математический метод оптимизации через множители Лагранжа",
+        "isCorrect": false,
+        "whyWrong": "Heuristics are informal shortcuts used instead of heavy mathematical optimization."
+      }
+    ],
+    "explanation": "A heuristic is a fast, low-effort mental shortcut (such as intuition, common sense, proverbs, or stereotypes) that saves decision time even if the choice is not strictly optimal.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "heuristic",
+        "translationRu": "эвристика",
+        "note": "Практическое правило принятия решений при ограниченных времени и информации."
+      },
+      {
+        "term": "consumer behaviour",
+        "translationRu": "поведение потребителя",
+        "note": "Принятие решений о выборе и покупке благ."
+      }
+    ]
+  },
+  {
+    "id": "ec-015-v1",
+    "subject": "economics",
+    "topicNumber": 5,
+    "topic": "Consumer Choice",
+    "conceptId": "ec-t5-consumer-optimum-tangency",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 5 (Consumer Optimum, Fig. 5.4); VSFS-micro-BC.pptx, Slides 169–172",
+    "stem": "In the consumer choice diagram for two normal goods X and Y, what holds at the interior consumer optimum?",
+    "stemTranslationRu": "Что выполняется во внутреннем оптимуме потребителя на графике выбора между двумя обычными благами X и Y?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The budget line crosses the lowest indifference curve at two points",
+        "translationRu": "Бюджетная линия пересекает самую низкую кривую безразличия в двух точках",
+        "isCorrect": false,
+        "whyWrong": "Where the budget line crosses an indifference curve, the consumer can still reach a higher curve."
+      },
+      {
+        "id": "b",
+        "text": "The consumer always buys equal physical amounts of X and Y",
+        "translationRu": "Потребитель всегда покупает равные физические объёмы благ X и Y",
+        "isCorrect": false,
+        "whyWrong": "Equal quantities hold only in special cases like 1:1 perfect complements, not in general."
+      },
+      {
+        "id": "c",
+        "text": "Part of the budget stays unspent inside the budget triangle",
+        "translationRu": "Часть бюджета остаётся непотраченной внутри бюджетного треугольника",
+        "isCorrect": false,
+        "whyWrong": "Leaving money unspent keeps the consumer on a lower indifference curve."
+      },
+      {
+        "id": "d",
+        "text": "The budget line is tangent to the highest indifference curve",
+        "translationRu": "Бюджетная линия касается наивысшей кривой безразличия",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "At an interior consumer optimum, the budget line is tangent to the highest affordable indifference curve. Their slopes match: MRS = P_X / P_Y, or equivalently MU_X / P_X = MU_Y / P_Y.",
+    "svgDiagram": {
+      "type": "indifference",
+      "title": "Consumer Choice Diagram (Goods X and Y)",
+      "curveShift": "none",
+      "caption": "Point E is the tangency between the budget line (BL) and the highest reachable indifference curve (IC2)."
+    },
+    "glossaryTerms": [
+      {
+        "term": "consumer optimum",
+        "translationRu": "оптимум потребителя",
+        "note": "Набор благ, максимизирующий полезность при заданном бюджете."
+      },
+      {
+        "term": "budget line",
+        "translationRu": "бюджетная линия",
+        "note": "Линия всех комбинаций двух благ, стоящих ровно величину бюджета."
+      },
+      {
+        "term": "indifference curve",
+        "translationRu": "кривая безразличия",
+        "note": "Кривая наборов двух благ, приносящих одинаковую полезность."
+      }
+    ]
+  },
+  {
+    "id": "ec-015-v2",
+    "subject": "economics",
+    "topicNumber": 5,
+    "topic": "Consumer Choice",
+    "conceptId": "ec-t5-consumer-optimum-tangency",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 6 (Derivation of Demand, Fig. 6.1); VSFS-micro-BC.pptx, Slide 198",
+    "stem": "Good X is on the horizontal axis and good Y is on the vertical axis. If the price of X doubles while income and the price of Y stay constant, how does the budget line move?",
+    "stemTranslationRu": "Благо X отложено по горизонтали, а благо Y — по вертикали. Если цена X удваивается при неизменных доходе и цене Y, как смещается бюджетная линия?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It pivots inward around the Y-intercept to half its X-intercept",
+        "translationRu": "Она поворачивается внутрь вокруг Y-пересечения к половине X-пересечения",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "It shifts parallel inward toward the origin with the same slope",
+        "translationRu": "Она параллельно сдвигается внутрь к началу координат с тем же наклоном",
+        "isCorrect": false,
+        "whyWrong": "A parallel inward shift happens when income falls; here the maximum affordable amount of Y does not change."
+      },
+      {
+        "id": "c",
+        "text": "It pivots outward along the X-axis onto a higher indifference curve",
+        "translationRu": "Она поворачивается наружу вдоль оси X к более высокой кривой безразличия",
+        "isCorrect": false,
+        "whyWrong": "An outward pivot occurs when the price of X falls, not when it doubles."
+      },
+      {
+        "id": "d",
+        "text": "The budget line stays fixed while indifference curves shift inward",
+        "translationRu": "Бюджетная линия неподвижна, а кривые безразличия сдвигаются внутрь",
+        "isCorrect": false,
+        "whyWrong": "Indifference curves represent preferences and never move when market prices change."
+      }
+    ],
+    "explanation": "Doubling P_X halves the maximum affordable X (B / P_X) while leaving the Y-intercept (B / P_Y) unchanged, so the budget line pivots inward. Tracking the optimal X at each P_X derives the individual demand curve.",
+    "svgDiagram": {
+      "type": "indifference",
+      "title": "Two-Good Budget Constraint and Indifference Map",
+      "curveShift": "none",
+      "caption": "Changing P_X pivots the budget line around its Y-intercept and traces out the individual demand curve."
+    },
+    "glossaryTerms": [
+      {
+        "term": "budget line",
+        "translationRu": "бюджетная линия",
+        "note": "Её наклон меняется при изменении соотношения цен P_X / P_Y."
+      },
+      {
+        "term": "indifference curve",
+        "translationRu": "кривая безразличия",
+        "note": "Отражает вкусы потребителя и не зависит от рыночных цен."
+      }
+    ]
+  },
+  {
+    "id": "ec-016-v1",
+    "subject": "economics",
+    "topicNumber": 5,
+    "topic": "Consumer Choice",
+    "conceptId": "ec-t5-perfect-complements-substitutes",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 192–193; BC-textbook.docx, Ch. 5 (Gin & Tonic)",
+    "stem": "For Julia, gin and tonic are perfect complements consumed in a 1:1 ratio. One gin costs 50 CZK, one tonic costs 40 CZK, and her budget is 450 CZK. How many gins does she buy at her optimum?",
+    "stemTranslationRu": "Для Джулии джин и тоник — совершенные комплементы в пропорции 1:1. Джин стоит 50 крон, тоник — 40 крон, а бюджет равен 450 кронам. Сколько порций джина она купит в оптимуме?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4 gins",
+        "translationRu": "4 порции джина",
+        "isCorrect": false,
+        "whyWrong": "4 gins and 4 tonics cost only 360 CZK, leaving 90 CZK unspent (enough for 1 more pair)."
+      },
+      {
+        "id": "b",
+        "text": "5 gins",
+        "translationRu": "5 порций джина",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "11.25 gins",
+        "translationRu": "11,25 порции джина",
+        "isCorrect": false,
+        "whyWrong": "450 / 40 = 11.25 divides by the price of tonic alone and leaves zero money for the matching complement."
+      },
+      {
+        "id": "d",
+        "text": "9 gins",
+        "translationRu": "9 порций джина",
+        "isCorrect": false,
+        "whyWrong": "Spending all 450 CZK on 9 gins leaves 0 tonics, giving zero complete gin-and-tonic drinks."
+      }
+    ],
+    "explanation": "Perfect complements have L-shaped indifference curves with optimal corners at Q_G = Q_T. One 1:1 pair costs 50 + 40 = 90 CZK, so Julia buys 450 / 90 = 5 gins (and 5 tonics).",
+    "numericAnswer": 5,
+    "numericTolerance": 0.01,
+    "numericUnit": "gins",
+    "inputPrompt": "Optimal gins",
+    "workedSteps": [
+      {
+        "stepTitle": "Find the cost of one 1:1 complement pair",
+        "prompt": "Add the price of 1 gin and 1 tonic.",
+        "solution": "Pair cost = 50 + 40 = 90 CZK."
+      },
+      {
+        "stepTitle": "Divide total budget by pair cost",
+        "prompt": "Divide 450 CZK by 90 CZK.",
+        "solution": "Q = 450 / 90 = 5 gins (and 5 tonics)."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "perfect complements",
+        "translationRu": "совершенные комплементы",
+        "note": "Блага, потребляемые строго в фиксированной пропорции (L-образные кривые безразличия)."
+      },
+      {
+        "term": "optimum",
+        "translationRu": "оптимум",
+        "note": "Наилучший доступный потребителю набор благ."
+      }
+    ]
+  },
+  {
+    "id": "ec-016-v2",
+    "subject": "economics",
+    "topicNumber": 5,
+    "topic": "Consumer Choice",
+    "conceptId": "ec-t5-perfect-complements-substitutes",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 186–188; BC-textbook.docx, Ch. 7 (Big Beer vs Small Beer)",
+    "stem": "For John, 1 big beer (0.5 L) and 2 small beers (0.25 L each) are perfect substitutes. A big beer costs 40 CZK, a small beer costs 30 CZK, and his budget is 120 CZK. How many big beers does he buy at his optimum?",
+    "stemTranslationRu": "Для Джона 1 большое пиво (0,5 л) и 2 маленьких (по 0,25 л) — совершенные субституты. Большое стоит 40 крон, маленькое — 30 крон, бюджет — 120 крон. Сколько больших кружек он купит в оптимуме?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1.5 big beers",
+        "translationRu": "1,5 больших пива",
+        "isCorrect": false,
+        "whyWrong": "Splitting the budget buys less total beer than putting all 120 CZK into the cheaper option per litre."
+      },
+      {
+        "id": "b",
+        "text": "2 big beers",
+        "translationRu": "2 больших пива",
+        "isCorrect": false,
+        "whyWrong": "Buying 2 big beers (80 CZK) leaves 40 CZK, which cannot yield more beer than buying 3 big beers."
+      },
+      {
+        "id": "c",
+        "text": "3 big beers",
+        "translationRu": "3 больших пива",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "0 big beers",
+        "translationRu": "0 больших пива",
+        "isCorrect": false,
+        "whyWrong": "Spending all 120 CZK on 4 small beers gives only 1.0 L, whereas 3 big beers give 1.5 L."
+      }
+    ],
+    "explanation": "Perfect substitutes have straight-line indifference curves and lead to a corner solution. Big beer costs 80 CZK per litre vs. 120 CZK per litre for small beer, so John spends all 120 CZK on 120 / 40 = 3 big beers (1.5 L).",
+    "numericAnswer": 3,
+    "numericTolerance": 0.01,
+    "numericUnit": "big beers",
+    "inputPrompt": "Optimal big beers",
+    "workedSteps": [
+      {
+        "stepTitle": "Compare total litres at both corner solutions",
+        "prompt": "Calculate litres if all 120 CZK goes to big beers vs. small beers.",
+        "solution": "Big beers: (120 / 40) × 0.5 L = 3 × 0.5 = 1.5 L. Small beers: (120 / 30) × 0.25 L = 4 × 0.25 = 1.0 L."
+      },
+      {
+        "stepTitle": "Select the higher-utility corner",
+        "prompt": "Pick the corner giving more beer.",
+        "solution": "1.5 L > 1.0 L → John buys 3 big beers (and 0 small beers)."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "perfect substitutes",
+        "translationRu": "совершенные субституты",
+        "note": "Блага с постоянной нормой замещения и прямолинейными кривыми безразличия."
+      },
+      {
+        "term": "budget",
+        "translationRu": "бюджет",
+        "note": "Предельная сумма денег, выделенная потребителем на покупку благ."
+      }
+    ]
+  },
+  {
+    "id": "ec-017-v1",
+    "subject": "economics",
+    "topicNumber": 5,
+    "topic": "Consumer Choice",
+    "conceptId": "ec-t5-budget-line-slope",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "mcq",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 1,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 160–162; CONSUMER_CHOICE.pptx, Slide 9",
+    "stem": "A consumer has 100 CZK for apples (Q_A, horizontal axis, 25 CZK/kg) and bananas (Q_B, vertical axis, 50 CZK/kg). Which budget line description is correct?",
+    "stemTranslationRu": "У потребителя 100 крон на яблоки (Q_A, горизонтальная ось, 25 крон/кг) и бананы (Q_B, вертикальная ось, 50 крон/кг). Какое описание бюджетной линии верно?",
+    "options": [
+      {
+        "id": "a",
+        "text": "50Q_A + 25Q_B = 100; intercepts 2 and 4; slope −2.0",
+        "translationRu": "50Q_A + 25Q_B = 100; пересечения 2 и 4; наклон −2,0",
+        "isCorrect": false,
+        "whyWrong": "This swaps the unit prices of apples (25) and bananas (50)."
+      },
+      {
+        "id": "b",
+        "text": "25Q_A + 50Q_B = 100; intercepts 25 and 50; slope −2.0",
+        "translationRu": "25Q_A + 50Q_B = 100; пересечения 25 и 50; наклон −2,0",
+        "isCorrect": false,
+        "whyWrong": "Axis intercepts equal B / P (4 kg and 2 kg), not the prices 25 and 50."
+      },
+      {
+        "id": "c",
+        "text": "Q_A + Q_B = 100; intercepts 100 and 100; slope −1.0",
+        "translationRu": "Q_A + Q_B = 100; пересечения 100 и 100; наклон −1,0",
+        "isCorrect": false,
+        "whyWrong": "This leaves out the prices of apples and bananas completely."
+      },
+      {
+        "id": "d",
+        "text": "25Q_A + 50Q_B = 100; intercepts 4 and 2; slope −0.5",
+        "translationRu": "25Q_A + 50Q_B = 100; пересечения 4 и 2; наклон −0,5",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "The budget line is 25Q_A + 50Q_B = 100, or Q_B = 2 − 0.5Q_A. The X-intercept is 100/25 = 4 kg, the Y-intercept is 100/50 = 2 kg, and the slope is −P_A / P_B = −0.5.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "budget line",
+        "translationRu": "бюджетная линия",
+        "note": "Уравнение P_X·Q_X + P_Y·Q_Y = B на плоскости двух благ."
+      },
+      {
+        "term": "slope",
+        "translationRu": "наклон (угловой коэффициент)",
+        "note": "Отношение вертикального изменения к горизонтальному вдоль прямой."
+      }
+    ]
+  },
+  {
+    "id": "ec-017-v2",
+    "subject": "economics",
+    "topicNumber": 5,
+    "topic": "Consumer Choice",
+    "conceptId": "ec-t5-budget-line-slope",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 1,
+    "sourceRef": "REAL_ROPOT_MIDTERM_SAMPLES.md, Q8 (Real EN Midterm); VSFS-micro-BC.pptx, Slide 160",
+    "stem": "What do we call the curve showing all combinations of two goods that have the same total cost?",
+    "stemTranslationRu": "Как называется линия, показывающая все комбинации двух благ с одинаковой общей стоимостью?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Budget line",
+        "translationRu": "Бюджетная линия",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "Indifference curve",
+        "translationRu": "Кривая безразличия",
+        "isCorrect": false,
+        "whyWrong": "An indifference curve connects bundles of two goods with the same utility, not the same monetary cost."
+      },
+      {
+        "id": "c",
+        "text": "Production possibility frontier",
+        "translationRu": "Кривая производственных возможностей",
+        "isCorrect": false,
+        "whyWrong": "The PPF shows maximum output combinations of two goods for a whole economy given fixed factor stocks."
+      },
+      {
+        "id": "d",
+        "text": "Market supply curve",
+        "translationRu": "Кривая рыночного предложения",
+        "isCorrect": false,
+        "whyWrong": "A supply curve shows how quantity supplied of one good depends on its price."
+      }
+    ],
+    "explanation": "A budget line connects all combinations of two consumer goods with the exact same total monetary cost (expenditure). For two production inputs (labour and capital), the analogous equal-cost line is an isocost.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "Budget line",
+        "translationRu": "бюджетная линия",
+        "note": "Линия равных расходов потребителя в модели двух благ."
+      },
+      {
+        "term": "Indifference curve",
+        "translationRu": "кривая безразличия",
+        "note": "Линия равного уровня полезности потребителя в модели двух благ."
+      }
+    ]
+  },
+  {
+    "id": "ec-018-v1",
+    "subject": "economics",
+    "topicNumber": 6,
+    "topic": "Demand and Supply",
+    "conceptId": "ec-t6-linear-demand-derivation",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-shift-vs-movement",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 204–205; BC-textbook.docx, Ch. 6 (Vending Machine Demand)",
+    "stem": "A vending machine sells 50 bottles a day at 25 CZK and 60 bottles a day at 20 CZK. In the linear inverse demand function P = a − bQ, what is the vertical intercept a?",
+    "stemTranslationRu": "Торговый автомат продаёт 50 бутылок в день по 25 крон и 60 бутылок по 20 крон. Чему равен свободный член a (пересечение с осью цены) в линейной обратной функции спроса P = a − bQ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "50 CZK",
+        "translationRu": "50 крон",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "100 CZK",
+        "translationRu": "100 крон",
+        "isCorrect": false,
+        "whyWrong": "100 is the quantity intercept of the direct demand function Q = 100 − 2P, not the price intercept a."
+      },
+      {
+        "id": "c",
+        "text": "45 CZK",
+        "translationRu": "45 крон",
+        "isCorrect": false,
+        "whyWrong": "At Q = 50, P = 45 − 0.5(50) gives 20 CZK instead of 25 CZK."
+      },
+      {
+        "id": "d",
+        "text": "30 CZK",
+        "translationRu": "30 крон",
+        "isCorrect": false,
+        "whyWrong": "Cutting Q from 50 down to 0 raises P by 50 × 0.5 = 25 CZK (from 25 to 50 CZK, not 30 CZK)."
+      }
+    ],
+    "explanation": "Slope b = (25 − 20) / (60 − 50) = 5 / 10 = 0.5. Plugging (Q = 50, P = 25) into P = a − 0.5Q gives 25 = a − 25, so a = 50 CZK (inverse demand is P = 50 − 0.5Q).",
+    "numericAnswer": 50,
+    "numericTolerance": 0.01,
+    "numericUnit": "CZK",
+    "inputPrompt": "Price intercept a",
+    "workedSteps": [
+      {
+        "stepTitle": "Compute the slope b = −ΔP / ΔQ",
+        "prompt": "Use points (50, 25) and (60, 20).",
+        "solution": "b = (25 − 20) / (60 − 50) = 5 / 10 = 0.5."
+      },
+      {
+        "stepTitle": "Solve for the vertical intercept a",
+        "prompt": "Substitute Q = 50, P = 25, and b = 0.5 into P = a − bQ.",
+        "solution": "25 = a − 0.5(50) → a = 50 CZK."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "inverse demand function",
+        "translationRu": "обратная функция спроса",
+        "note": "Запись функции спроса в виде зависимости цены от количества P(Q)."
+      },
+      {
+        "term": "vertical intercept",
+        "translationRu": "точка пересечения с вертикальной осью",
+        "note": "Максимальная цена (при Q = 0), при которой спрос падает до нуля."
+      }
+    ]
+  },
+  {
+    "id": "ec-018-v2",
+    "subject": "economics",
+    "topicNumber": 6,
+    "topic": "Demand and Supply",
+    "conceptId": "ec-t6-linear-demand-derivation",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-shift-vs-movement",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Annex 1 (Final Exam Bc Microeconomics Version A, Q6)",
+    "stem": "A hotdog stand sells 100 hotdogs a day at 30 CZK and 120 hotdogs a day at 28 CZK. Which pair gives the linear inverse demand function and direct demand function?",
+    "stemTranslationRu": "Киоск продаёт 100 хот-догов в день по 30 крон и 120 хот-догов по 28 крон. Какая пара задаёт линейную обратную и прямую функции спроса?",
+    "options": [
+      {
+        "id": "a",
+        "text": "P = 30 − 0.1Q and Q = 300 − 10P",
+        "translationRu": "P = 30 − 0,1Q и Q = 300 − 10P",
+        "isCorrect": false,
+        "whyWrong": "30 CZK is the price at Q = 100, whereas at Q = 0 the intercept is 30 + 0.1(100) = 40."
+      },
+      {
+        "id": "b",
+        "text": "P = 40 − 0.1Q and Q = 400 − 10P",
+        "translationRu": "P = 40 − 0,1Q и Q = 400 − 10P",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "P = 40 − 10Q and Q = 4 − 0.1P",
+        "translationRu": "P = 40 − 10Q и Q = 4 − 0,1P",
+        "isCorrect": false,
+        "whyWrong": "−10 is ΔQ / ΔP (the slope of Q(P)), while the slope of P(Q) is ΔP / ΔQ = −2 / 20 = −0.1."
+      },
+      {
+        "id": "d",
+        "text": "P = 50 − 0.2Q and Q = 250 − 5P",
+        "translationRu": "P = 50 − 0,2Q и Q = 250 − 5P",
+        "isCorrect": false,
+        "whyWrong": "At Q = 120, P = 50 − 0.2(120) gives 26 CZK instead of 28 CZK."
+      }
+    ],
+    "explanation": "Slope b = (30 − 28) / (120 − 100) = 2 / 20 = 0.1, and a = 30 + 0.1(100) = 40, giving P = 40 − 0.1Q. Rearranging for Q gives 0.1Q = 40 − P, or Q = 400 − 10P.",
+    "workedSteps": [
+      {
+        "stepTitle": "Find slope b and intercept a of P = a − bQ",
+        "prompt": "Compute b = 2 / 20 and solve 30 = a − b(100).",
+        "solution": "b = 0.1; a = 30 + 10 = 40 → P = 40 − 0.1Q."
+      },
+      {
+        "stepTitle": "Rearrange into direct demand Q = f(P)",
+        "prompt": "Isolate Q on the left-hand side.",
+        "solution": "0.1Q = 40 − P → Q = 400 − 10P."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "inverse demand function",
+        "translationRu": "обратная функция спроса",
+        "note": "Выражает цену как функцию от количества: P = a − bQ."
+      },
+      {
+        "term": "direct demand function",
+        "translationRu": "прямая функция спроса",
+        "note": "Выражает величину спроса как функцию от цены: Q = f(P)."
+      }
+    ]
+  },
+  {
+    "id": "ec-019-v1",
+    "subject": "economics",
+    "topicNumber": 6,
+    "topic": "Demand and Supply",
+    "conceptId": "ec-t6-price-elasticity-calc",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-elasticity-revenue",
+    "difficulty": 3,
+    "sourceRef": "BC-textbook.docx, Ch. 6 (Vending Machine Elasticity); DEMAN_AND_SUPPLY.pptx, Slide 19",
+    "stem": "A seller sells 30 bottles of cola a day at 26 CZK and 70 bottles at 24 CZK. Using the midpoint (arc) formula, what is the price elasticity of demand?",
+    "stemTranslationRu": "Продавец реализует 30 бутылок колы в день по 26 крон и 70 бутылок по 24 кроны. Чему равна ценовая эластичность спроса по формуле средней точки (дуговой)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−20",
+        "translationRu": "−20",
+        "isCorrect": false,
+        "whyWrong": "−20 is the raw ratio ΔQ / ΔP = 40 / (−2), not the ratio of percentage changes."
+      },
+      {
+        "id": "b",
+        "text": "−1",
+        "translationRu": "−1",
+        "isCorrect": false,
+        "whyWrong": "Total revenue jumps from 780 CZK to 1,680 CZK, so demand is strongly elastic, not unit elastic."
+      },
+      {
+        "id": "c",
+        "text": "−10",
+        "translationRu": "−10",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "−0.1",
+        "translationRu": "−0,1",
+        "isCorrect": false,
+        "whyWrong": "−0.1 flips the formula upside down (%ΔP / %ΔQ instead of %ΔQ / %ΔP)."
+      }
+    ],
+    "explanation": "Midpoint Q = (30 + 70)/2 = 50 and midpoint P = (26 + 24)/2 = 25. Thus %ΔQ = 40/50 = +80% and %ΔP = −2/25 = −8%, giving E_d = 80% / (−8%) = −10 (elastic, so total revenue rises from 780 to 1,680 CZK).",
+    "numericAnswer": -10,
+    "numericTolerance": 0.05,
+    "numericUnit": "elasticity",
+    "inputPrompt": "Price elasticity E_d",
+    "workedSteps": [
+      {
+        "stepTitle": "Find midpoint quantity and midpoint price",
+        "prompt": "Average Q1=30, Q2=70 and P1=26, P2=24.",
+        "solution": "Q_avg = 50; P_avg = 25."
+      },
+      {
+        "stepTitle": "Divide %ΔQ by %ΔP",
+        "prompt": "Compute (40 / 50) ÷ (−2 / 25).",
+        "solution": "E_d = 0.80 / (−0.08) = −10."
+      }
+    ],
+    "svgDiagram": {
+      "type": "elasticity",
+      "title": "Demand Curve and Price Elasticity",
+      "curveShift": "none",
+      "caption": "On the elastic segment (|E_d| > 1), a small price cut causes a large percentage jump in quantity and raises total revenue."
+    },
+    "glossaryTerms": [
+      {
+        "term": "price elasticity of demand",
+        "translationRu": "ценовая эластичность спроса",
+        "note": "Отношение процентного изменения величины спроса к процентному изменению цены."
+      },
+      {
+        "term": "midpoint (arc) formula",
+        "translationRu": "дуговая формула (по средней точке)",
+        "note": "Расчёт процентных изменений относительно средних значений цены и количества."
+      }
+    ]
+  },
+  {
+    "id": "ec-019-v2",
+    "subject": "economics",
+    "topicNumber": 6,
+    "topic": "Demand and Supply",
+    "conceptId": "ec-t6-price-elasticity-calc",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-elasticity-revenue",
+    "difficulty": 3,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 207–208, 213–215 (Point Price Elasticity)",
+    "stem": "Given the linear inverse demand function P = 5 − 0.1Q, what is the point price elasticity of demand at price P = 3?",
+    "stemTranslationRu": "Дана линейная обратная функция спроса P = 5 − 0,1Q. Чему равна точечная ценовая эластичность спроса при цене P = 3?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−0.10",
+        "translationRu": "−0,10",
+        "isCorrect": false,
+        "whyWrong": "−0.10 is the slope dP/dQ; point elasticity uses dQ/dP = −10 multiplied by P / Q."
+      },
+      {
+        "id": "b",
+        "text": "−0.67",
+        "translationRu": "−0,67",
+        "isCorrect": false,
+        "whyWrong": "−0.67 is the elasticity at P = 2 (Q = 30), not at P = 3 (Q = 20)."
+      },
+      {
+        "id": "c",
+        "text": "+1.50",
+        "translationRu": "+1,50",
+        "isCorrect": false,
+        "whyWrong": "Because demand slopes downward (dQ/dP = −10 < 0), price elasticity of demand is negative (−1.5)."
+      },
+      {
+        "id": "d",
+        "text": "−1.50",
+        "translationRu": "−1,50",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Rearranging P = 5 − 0.1Q gives Q = 50 − 10P, so dQ/dP = −10 and at P = 3 we have Q = 20. Point elasticity is E_d = (dQ/dP) × (P / Q) = (−10) × (3 / 20) = −1.5.",
+    "numericAnswer": -1.5,
+    "numericTolerance": 0.02,
+    "numericUnit": "elasticity",
+    "inputPrompt": "Point elasticity E_d",
+    "workedSteps": [
+      {
+        "stepTitle": "Find Q(P) and evaluate Q at P = 3",
+        "prompt": "Solve P = 5 − 0.1Q for Q.",
+        "solution": "Q = 50 − 10P → dQ/dP = −10, and at P = 3, Q = 20."
+      },
+      {
+        "stepTitle": "Multiply dQ/dP by P / Q",
+        "prompt": "Compute (−10) × (3 / 20).",
+        "solution": "E_d = −30 / 20 = −1.5."
+      }
+    ],
+    "svgDiagram": {
+      "type": "elasticity",
+      "title": "Linear Demand Curve",
+      "curveShift": "none",
+      "caption": "Above the midpoint (P = 3 > 2.5), linear demand is elastic (|E_d| = 1.5 > 1), so a small price cut raises total revenue."
+    },
+    "glossaryTerms": [
+      {
+        "term": "point price elasticity of demand",
+        "translationRu": "точечная ценовая эластичность спроса",
+        "note": "Формула эластичности в конкретной точке кривой спроса: (dQ/dP)·(P/Q)."
+      },
+      {
+        "term": "inverse demand function",
+        "translationRu": "обратная функция спроса",
+        "note": "Линейное уравнение цены вида P = a − bQ."
+      }
+    ]
+  },
+  {
+    "id": "ec-020-v1",
+    "subject": "economics",
+    "topicNumber": 6,
+    "topic": "Demand and Supply",
+    "conceptId": "ec-t6-income-substitution-effects",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "mcq",
+    "confusionGroup": "ec-shift-vs-movement",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 6 (Substitution & Income Effects); DEMAN_AND_SUPPLY.pptx, Slides 9–14",
+    "stem": "Your monthly income is 10,000 CZK, and restaurant meals rise from 100 CZK to 125 CZK while other prices stay fixed. Which two effects reduce your quantity demanded?",
+    "stemTranslationRu": "Ваш месячный доход равен 10 000 крон, а цена обеда растёт со 100 до 125 крон при неизменных прочих ценах. Какие два эффекта снижают величину вашего спроса?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Real income drops to 80 meals (income effect) and alternatives get cheaper (substitution effect)",
+        "translationRu": "Реальный доход падает до 80 обедов (эффект дохода), а альтернативы дешевеют (эффект замещения)",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "Nominal income drops to 8,000 CZK (income effect) and shifts the entire meal demand curve leftward",
+        "translationRu": "Номинальный доход падает до 8 000 крон (эффект дохода) и сдвигает всю кривую спроса влево",
+        "isCorrect": false,
+        "whyWrong": "Nominal income stays 10,000 CZK, and a change in the meal's own price causes movement along the demand curve, not a shift."
+      },
+      {
+        "id": "c",
+        "text": "Other goods become relatively pricier (substitution effect), pushing you toward more restaurant meals",
+        "translationRu": "Другие товары становятся относительно дороже (эффект замещения), увеличивая покупку обедов",
+        "isCorrect": false,
+        "whyWrong": "When meals rise in price and other prices stay fixed, other goods become relatively cheaper, not pricier."
+      },
+      {
+        "id": "d",
+        "text": "Both nominal income and real income rise by 25%, lowering demand for normal goods",
+        "translationRu": "И номинальный, и реальный доход растут на 25%, снижая спрос на нормальные блага",
+        "isCorrect": false,
+        "whyWrong": "Higher meal prices leave nominal income unchanged and cut real purchasing power from 100 to 80 meals."
+      }
+    ],
+    "explanation": "Two effects drive the downward-sloping demand curve: (1) income effect — 10,000 CZK now buys 80 meals instead of 100, lowering real income; (2) substitution effect — meals become pricier relative to other goods, so buyers switch away.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "Real income",
+        "translationRu": "реальный доход",
+        "note": "Покупательная способность денежного дохода, выраженная в количестве товаров."
+      },
+      {
+        "term": "income effect",
+        "translationRu": "эффект дохода",
+        "note": "Изменение величины спроса из-за изменения реальной покупательной способности."
+      },
+      {
+        "term": "substitution effect",
+        "translationRu": "эффект замещения",
+        "note": "Переключение покупателя на относительно подешевевшие альтернативные товары."
+      }
+    ]
+  },
+  {
+    "id": "ec-040-v1",
+    "subject": "economics",
+    "topicNumber": 6,
+    "topic": "Demand and Supply",
+    "conceptId": "ec-t6-relative-price",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-shift-vs-movement",
+    "difficulty": 2,
+    "sourceRef": "REAL_ROPOT_MIDTERM_SAMPLES.md, Q1 (IS VŠFS ROPOT); DEMAN_AND_SUPPLY.pptx, Slide 10",
+    "stem": "The price of cola rose from 25 CZK to 30 CZK, while the price of coffee stayed at 10 CZK. What is the new relative price of coffee expressed in bottles of cola? (Round to 2 decimal places.)",
+    "stemTranslationRu": "Цена колы выросла с 25 до 30 крон, а цена кофе осталась 10 крон. Какова новая относительная цена кофе, выраженная в бутылках колы? (Округлите до сотых.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "3.00 bottles of cola",
+        "translationRu": "3,00 бутылки колы",
+        "isCorrect": false,
+        "whyWrong": "3.00 (30 / 10) is the relative price of cola expressed in cups of coffee, which is inverted."
+      },
+      {
+        "id": "b",
+        "text": "0.33 bottles of cola",
+        "translationRu": "0,33 бутылки колы",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "0.40 bottles of cola",
+        "translationRu": "0,40 бутылки колы",
+        "isCorrect": false,
+        "whyWrong": "0.40 (10 / 25) was the old relative price of coffee before cola rose to 30 CZK."
+      },
+      {
+        "id": "d",
+        "text": "2.50 bottles of cola",
+        "translationRu": "2,50 бутылки колы",
+        "isCorrect": false,
+        "whyWrong": "2.50 (25 / 10) was the old relative price of cola expressed in cups of coffee."
+      }
+    ],
+    "explanation": "The relative price of coffee in cola is P_coffee / P_cola. Initially it was 10 / 25 = 0.40 bottles of cola; after cola rose to 30 CZK, it fell to 10 / 30 ≈ 0.33 bottles of cola.",
+    "numericAnswer": 0.33,
+    "numericTolerance": 0.02,
+    "numericUnit": "bottles of cola",
+    "inputPrompt": "New relative price",
+    "workedSteps": [
+      {
+        "stepTitle": "Write the relative price formula for coffee in cola",
+        "prompt": "Divide the price of coffee by the price of cola.",
+        "solution": "Relative price = P_coffee / P_cola."
+      },
+      {
+        "stepTitle": "Compute the new ratio after cola rises to 30 CZK",
+        "prompt": "Calculate 10 / 30 (and note the drop from 10 / 25 = 0.40).",
+        "solution": "10 / 30 = 1/3 ≈ 0.33 bottles of cola."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "relative price",
+        "translationRu": "относительная цена",
+        "note": "Цена одного блага, выраженная в количестве другого блага (P_1 / P_2)."
+      },
+      {
+        "term": "expressed in",
+        "translationRu": "выраженная в (единицах другого товара)",
+        "note": "Товар, в единицах которого выражают цену, всегда стоит в знаменателе."
+      }
+    ]
+  },
+  {
+    "id": "ec-040-v2",
+    "subject": "economics",
+    "topicNumber": 6,
+    "topic": "Demand and Supply",
+    "conceptId": "ec-t6-relative-price",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-shift-vs-movement",
+    "difficulty": 2,
+    "sourceRef": "REAL_ROPOT_MIDTERM_SAMPLES.md, Q1 (IS VŠFS ROPOT); BC-textbook.docx, Ch. 6",
+    "stem": "The price of a sandwich rose from 40 CZK to 50 CZK. The price of tea stayed at 20 CZK. How did the relative price of tea expressed in sandwiches change?",
+    "stemTranslationRu": "Цена сэндвича выросла с 40 до 50 крон. Цена чая осталась на уровне 20 крон. Как изменилась относительная цена чая, выраженная в сэндвичах?",
+    "options": [
+      {
+        "id": "a",
+        "text": "From 2.0 sandwiches to 2.5 sandwiches",
+        "translationRu": "С 2,0 сэндвича до 2,5 сэндвича",
+        "isCorrect": false,
+        "whyWrong": "2.0 to 2.5 (40/20 → 50/20) is the relative price of a sandwich expressed in cups of tea."
+      },
+      {
+        "id": "b",
+        "text": "From 0.5 sandwiches to 0.4 sandwiches",
+        "translationRu": "С 0,5 сэндвича до 0,4 сэндвича",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "From 4 sandwiches to 5 sandwiches",
+        "translationRu": "С 4 сэндвичей до 5 сэндвичей",
+        "isCorrect": false,
+        "whyWrong": "You must divide P_tea by P_sandwich: 20/40 = 0.5 and 20/50 = 0.4."
+      },
+      {
+        "id": "d",
+        "text": "From 2.0 cups of tea to 2.5 cups of tea",
+        "translationRu": "С 2,0 чашки чая до 2,5 чашки чая",
+        "isCorrect": false,
+        "whyWrong": "When expressed in sandwiches, the unit is sandwiches and the ratio is P_tea / P_sandwich."
+      }
+    ],
+    "explanation": "Relative price of tea in sandwiches = P_tea / P_sandwich. Before the change: 20 / 40 = 0.5 sandwiches. After the sandwich rose to 50 CZK: 20 / 50 = 0.4 sandwiches (tea became relatively cheaper).",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "relative price",
+        "translationRu": "относительная цена",
+        "note": "Показывает, от какого количества другого товара нужно отказаться ради покупки данного блага."
+      },
+      {
+        "term": "sandwiches",
+        "translationRu": "сэндвичи",
+        "note": "Товар-измеритель (знаменатель дроби при расчёте относительной цены чая)."
+      }
+    ]
+  },
+  {
+    "id": "ec-041-v1",
+    "subject": "economics",
+    "topicNumber": 6,
+    "topic": "Demand and Supply",
+    "conceptId": "ec-t6-demand-curve-definition",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-shift-vs-movement",
+    "difficulty": 1,
+    "sourceRef": "REAL_ROPOT_MIDTERM_SAMPLES.md, Q4 (IS VŠFS ROPOT); DEMAN_AND_SUPPLY.pptx, Slide 2",
+    "stem": "The demand curve shows the relationship between:",
+    "stemTranslationRu": "Кривая спроса показывает зависимость между:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Consumer income and the quantity demanded of a good",
+        "translationRu": "Доходом потребителя и величиной спроса на благо",
+        "isCorrect": false,
+        "whyWrong": "Income vs. quantity demanded is shown by an Engel curve; on a demand curve, income is held constant."
+      },
+      {
+        "id": "b",
+        "text": "Quantities consumed of two different goods at equal utility",
+        "translationRu": "Объёмами потребления двух разных благ при равной полезности",
+        "isCorrect": false,
+        "whyWrong": "Bundles of two goods giving equal utility form an indifference curve, not a demand curve."
+      },
+      {
+        "id": "c",
+        "text": "Total utility and the market price of that good",
+        "translationRu": "Общей полезностью и рыночной ценой данного блага",
+        "isCorrect": false,
+        "whyWrong": "A demand curve plots price against quantity demanded, not total utility."
+      },
+      {
+        "id": "d",
+        "text": "The price of a good and its quantity demanded",
+        "translationRu": "Ценой блага и величиной спроса на это благо",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Holding everything else constant (ceteris paribus), the demand curve shows the relationship between the price of a good and the quantity demanded of that good.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "demand curve",
+        "translationRu": "кривая спроса",
+        "note": "Нисходящий график зависимости величины спроса Q от цены P."
+      },
+      {
+        "term": "quantity demanded",
+        "translationRu": "величина спроса",
+        "note": "Конкретный объём товара, который покупатели готовы купить при данной цене."
+      }
+    ]
+  },
+  {
+    "id": "ec-021-v1",
+    "subject": "economics",
+    "topicNumber": 7,
+    "topic": "Market Equilibrium",
+    "conceptId": "ec-t7-equilibrium-and-controls",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-price-controls",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Annex 1 (Version A Q10) & Ch. 7; MARKET_EQUILIBRIUM.pptx, Slides 2–4",
+    "stem": "Market demand is P = 50 − 2Q and supply is P = 10 + 3Q. If the government sets a binding price ceiling at P = 22, how many units is the resulting shortage?",
+    "stemTranslationRu": "Рыночный спрос равен P = 50 − 2Q, а предложение — P = 10 + 3Q. Если государство вводит потолок цены на уровне P = 22, сколько единиц составит дефицит?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4 units",
+        "translationRu": "4 единицы",
+        "isCorrect": false,
+        "whyWrong": "4 units is the quantity supplied (actual quantity traded) at P = 22, not the shortage."
+      },
+      {
+        "id": "b",
+        "text": "10 units",
+        "translationRu": "10 единиц",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "8 units",
+        "translationRu": "8 единиц",
+        "isCorrect": false,
+        "whyWrong": "8 units is the free-market equilibrium quantity Q* (where P* = 34), not the shortage."
+      },
+      {
+        "id": "d",
+        "text": "14 units",
+        "translationRu": "14 единиц",
+        "isCorrect": false,
+        "whyWrong": "14 units is total quantity demanded at P = 22 before subtracting the 4 units supplied."
+      }
+    ],
+    "explanation": "Equilibrium is 50 − 2Q = 10 + 3Q → Q* = 8, P* = 34. Because the price ceiling P = 22 is below P* = 34, it is binding: Q_d = (50 − 22)/2 = 14 and Q_s = (22 − 10)/3 = 4, creating a shortage of 14 − 4 = 10 units.",
+    "numericAnswer": 10,
+    "numericTolerance": 0.01,
+    "numericUnit": "units",
+    "inputPrompt": "Shortage",
+    "workedSteps": [
+      {
+        "stepTitle": "Find Q_d and Q_s at P = 22",
+        "prompt": "Plug P = 22 into P = 50 − 2Q and P = 10 + 3Q.",
+        "solution": "Q_d = (50 − 22) / 2 = 14; Q_s = (22 − 10) / 3 = 4."
+      },
+      {
+        "stepTitle": "Subtract Q_s from Q_d",
+        "prompt": "Compute Shortage = Q_d − Q_s.",
+        "solution": "Shortage = 14 − 4 = 10 units."
+      }
+    ],
+    "svgDiagram": {
+      "type": "price-ceiling",
+      "title": "Market Supply and Demand with Price Ceiling",
+      "curveShift": "none",
+      "caption": "At P = 22 below P* = 34, quantity demanded (14) exceeds quantity supplied (4) by 10 units."
+    },
+    "glossaryTerms": [
+      {
+        "term": "price ceiling",
+        "translationRu": "потолок цены (максимальная цена)",
+        "note": "Законодательно установленный верхний предел цены."
+      },
+      {
+        "term": "shortage",
+        "translationRu": "дефицит (избыточный спрос)",
+        "note": "Превышение величины спроса над величиной предложения (Q_d − Q_s)."
+      }
+    ]
+  },
+  {
+    "id": "ec-021-v2",
+    "subject": "economics",
+    "topicNumber": 7,
+    "topic": "Market Equilibrium",
+    "conceptId": "ec-t7-equilibrium-and-controls",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-price-controls",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 7 (Excess Supply); VSFS-micro-BC.pptx, Slide 220",
+    "stem": "Market demand is P = 100 − 2Q and supply is P = 20 + 2Q. If the government enforces a binding price floor at P = 80, how many units is the resulting surplus?",
+    "stemTranslationRu": "Рыночный спрос равен P = 100 − 2Q, а предложение — P = 20 + 2Q. Если государство вводит ценовой пол на уровне P = 80, сколько единиц составит избыток предложения?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 units",
+        "translationRu": "0 единиц",
+        "isCorrect": false,
+        "whyWrong": "A price floor above equilibrium P* = 60 IS binding because it stops the price from falling to 60."
+      },
+      {
+        "id": "b",
+        "text": "30 units",
+        "translationRu": "30 единиц",
+        "isCorrect": false,
+        "whyWrong": "30 units is total quantity supplied at P = 80 before subtracting the 10 units bought by consumers."
+      },
+      {
+        "id": "c",
+        "text": "20 units",
+        "translationRu": "20 единиц",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "10 units",
+        "translationRu": "10 единиц",
+        "isCorrect": false,
+        "whyWrong": "10 units is the quantity demanded (and traded) at P = 80, whereas the unsold surplus is 30 − 10 = 20."
+      }
+    ],
+    "explanation": "Equilibrium is 100 − 2Q = 20 + 2Q → Q* = 20, P* = 60. At the binding price floor P = 80 (> 60): Q_d = (100 − 80)/2 = 10 and Q_s = (80 − 20)/2 = 30, leaving an unsold surplus of 30 − 10 = 20 units.",
+    "numericAnswer": 20,
+    "numericTolerance": 0.01,
+    "numericUnit": "units",
+    "inputPrompt": "Surplus",
+    "workedSteps": [
+      {
+        "stepTitle": "Find Q_d and Q_s at P = 80",
+        "prompt": "Plug P = 80 into demand and supply.",
+        "solution": "Q_d = (100 − 80) / 2 = 10; Q_s = (80 − 20) / 2 = 30."
+      },
+      {
+        "stepTitle": "Subtract Q_d from Q_s",
+        "prompt": "Compute Surplus = Q_s − Q_d.",
+        "solution": "Surplus = 30 − 10 = 20 units."
+      }
+    ],
+    "svgDiagram": {
+      "type": "price-floor",
+      "title": "Market Supply and Demand with Price Floor",
+      "curveShift": "none",
+      "caption": "At P = 80 above P* = 60, quantity supplied (30) exceeds quantity demanded (10) by 20 units."
+    },
+    "glossaryTerms": [
+      {
+        "term": "price floor",
+        "translationRu": "ценовой пол (минимальная цена)",
+        "note": "Законодательно установленный нижний предел рыночной цены."
+      },
+      {
+        "term": "surplus",
+        "translationRu": "избыток (излишек предложения)",
+        "note": "Превышение величины предложения над величиной спроса (Q_s − Q_d)."
+      }
+    ]
+  },
+  {
+    "id": "ec-022-v1",
+    "subject": "economics",
+    "topicNumber": 7,
+    "topic": "Market Equilibrium",
+    "conceptId": "ec-t7-demand-shifts-goods",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-shift-vs-movement",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 224–226; BC-textbook.docx, Ch. 7 & Annex 1 (Version B Q3)",
+    "stem": "Coffee and Coca-Cola are substitutes. Suppose frost in Brazil pushes up the price of coffee. What happens in the market for Coca-Cola if everything else stays the same?",
+    "stemTranslationRu": "Кофе и кока-кола — субституты. Заморозки в Бразилии резко повышают цену на кофе. Что произойдёт на рынке кока-колы при прочих равных условиях?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Buyers move down along the fixed demand curve for Coca-Cola",
+        "translationRu": "Покупатели движутся вниз вдоль неизменной кривой спроса на кока-колу",
+        "isCorrect": false,
+        "whyWrong": "A change in the price of a related good (coffee) shifts the entire Coca-Cola demand curve."
+      },
+      {
+        "id": "b",
+        "text": "Demand for Coca-Cola shifts left, lowering both P* and Q*",
+        "translationRu": "Спрос на кока-колу сдвигается влево, снижая P* и Q*",
+        "isCorrect": false,
+        "whyWrong": "Demand shifts left when the price of a complement rises, not when a substitute becomes pricier."
+      },
+      {
+        "id": "c",
+        "text": "Supply of Coca-Cola shifts right due to lower input costs",
+        "translationRu": "Предложение кока-колы сдвигается вправо из-за снижения издержек",
+        "isCorrect": false,
+        "whyWrong": "Higher coffee prices change consumer demand for substitutes, not Coca-Cola's production costs."
+      },
+      {
+        "id": "d",
+        "text": "Demand for Coca-Cola shifts right, raising both P* and Q*",
+        "translationRu": "Спрос на кока-колу сдвигается вправо, повышая P* и Q*",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "When coffee becomes more expensive, consumers substitute toward Coca-Cola at every price. Demand for Coca-Cola shifts right, increasing both equilibrium price P* and equilibrium quantity Q*.",
+    "svgDiagram": {
+      "type": "sd-shift",
+      "title": "Market for Coca-Cola",
+      "curveShift": "demand-right",
+      "caption": "A pricier substitute (coffee) shifts demand for Coca-Cola right (D1 → D2), raising both P* and Q*."
+    },
+    "glossaryTerms": [
+      {
+        "term": "substitutes",
+        "translationRu": "субституты (взаимозаменяемые блага)",
+        "note": "Товары, способные заменять друг друга в потреблении."
+      },
+      {
+        "term": "demand curve",
+        "translationRu": "кривая спроса",
+        "note": "Сдвигается при изменении цен связанных товаров, дохода или вкусов."
+      }
+    ]
+  },
+  {
+    "id": "ec-022-v2",
+    "subject": "economics",
+    "topicNumber": 7,
+    "topic": "Market Equilibrium",
+    "conceptId": "ec-t7-demand-shifts-goods",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-shift-vs-movement",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 224, 228; BC-textbook.docx, Ch. 7 (Inferior Goods)",
+    "stem": "Second-hand clothes and cheap salami are inferior goods. What happens in the market for an inferior good when household incomes rise significantly, if everything else stays the same?",
+    "stemTranslationRu": "Подержанная одежда и дешёвая колбаса — инфериорные блага. Что произойдёт на рынке инфериорного блага при заметном росте доходов, если всё остальное неизменно?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The demand curve shifts left, lowering both P* and Q*",
+        "translationRu": "Кривая спроса сдвигается влево, снижая и P*, и Q*",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "The demand curve shifts right, raising both P* and Q*",
+        "translationRu": "Кривая спроса сдвигается вправо, повышая и P*, и Q*",
+        "isCorrect": false,
+        "whyWrong": "Higher income shifts demand right for normal goods, whereas buyers switch away from inferior goods."
+      },
+      {
+        "id": "c",
+        "text": "Buyers move up along a fixed demand curve without shifting",
+        "translationRu": "Покупатели движутся вверх вдоль неизменной кривой спроса",
+        "isCorrect": false,
+        "whyWrong": "Consumer income is a non-price factor, so it shifts the demand curve rather than moving along it."
+      },
+      {
+        "id": "d",
+        "text": "The supply curve shifts left while demand stays unchanged",
+        "translationRu": "Кривая предложения сдвигается влево при неизменном спросе",
+        "isCorrect": false,
+        "whyWrong": "Household income changes consumer demand, not producer supply."
+      }
+    ],
+    "explanation": "For an inferior good, higher consumer income makes people switch to higher-quality alternatives. The demand curve shifts left, reducing both equilibrium price P* and equilibrium quantity Q*.",
+    "svgDiagram": {
+      "type": "sd-shift",
+      "title": "Market for an Inferior Good",
+      "curveShift": "demand-left",
+      "caption": "Rising household income shifts demand for an inferior good left (D1 → D2), lowering both P* and Q*."
+    },
+    "glossaryTerms": [
+      {
+        "term": "inferior goods",
+        "translationRu": "инфериорные (неполноценные) блага",
+        "note": "Категория товаров, спрос на которые зависит от уровня дохода особым образом."
+      },
+      {
+        "term": "demand curve",
+        "translationRu": "кривая спроса",
+        "note": "Отражает готовность покупателей приобретать товар при разных ценах."
+      }
+    ]
+  },
+  {
+    "id": "ec-023-v1",
+    "subject": "economics",
+    "topicNumber": 7,
+    "topic": "Market Equilibrium",
+    "conceptId": "ec-t7-consumer-producer-surplus",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-price-controls",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 231–233, 392; General_Equilibrium.pptx, Slide 22",
+    "stem": "In the market for cleaning services, inverse demand is P = 1,000 − 4Q and inverse supply is P = 100 + 2Q. What is the consumer surplus (CS) at market equilibrium?",
+    "stemTranslationRu": "На рынке уборки обратный спрос равен P = 1 000 − 4Q, а обратное предложение — P = 100 + 2Q. Чему равен излишек потребителя (CS) в рыночном равновесии?",
+    "options": [
+      {
+        "id": "a",
+        "text": "60,000 CZK",
+        "translationRu": "60 000 крон",
+        "isCorrect": false,
+        "whyWrong": "60,000 CZK (400 × 150) is total consumer spending P* × Q*, not consumer surplus."
+      },
+      {
+        "id": "b",
+        "text": "45,000 CZK",
+        "translationRu": "45 000 крон",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "90,000 CZK",
+        "translationRu": "90 000 крон",
+        "isCorrect": false,
+        "whyWrong": "90,000 CZK (600 × 150) forgets to multiply by 1/2 for the area of a triangle."
+      },
+      {
+        "id": "d",
+        "text": "22,500 CZK",
+        "translationRu": "22 500 крон",
+        "isCorrect": false,
+        "whyWrong": "22,500 CZK is the producer surplus (PS = 1/2 × 300 × 150), not consumer surplus."
+      }
+    ],
+    "explanation": "Equating 1,000 − 4Q = 100 + 2Q gives 6Q = 900 → Q* = 150 and P* = 400. Consumer surplus is the triangle below demand and above P*: CS = ½ × (1,000 − 400) × 150 = 45,000 CZK (while PS = 22,500 CZK).",
+    "numericAnswer": 45000,
+    "numericTolerance": 1,
+    "numericUnit": "CZK",
+    "inputPrompt": "Consumer surplus",
+    "workedSteps": [
+      {
+        "stepTitle": "Find equilibrium Q* and P*",
+        "prompt": "Solve 1,000 − 4Q = 100 + 2Q.",
+        "solution": "6Q = 900 → Q* = 150; P* = 1,000 − 4(150) = 400 CZK."
+      },
+      {
+        "stepTitle": "Compute the consumer surplus triangle",
+        "prompt": "Calculate ½ × (1,000 − P*) × Q*.",
+        "solution": "CS = ½ × 600 × 150 = 45,000 CZK."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "consumer surplus",
+        "translationRu": "излишек потребителя (CS)",
+        "note": "Разность между максимальной готовностью платить и рыночной ценой."
+      },
+      {
+        "term": "market equilibrium",
+        "translationRu": "рыночное равновесие",
+        "note": "Точка пересечения кривых спроса и предложения (Q_d = Q_s)."
+      }
+    ]
+  },
+  {
+    "id": "ec-024-v1",
+    "subject": "economics",
+    "topicNumber": 8,
+    "topic": "Production Function",
+    "conceptId": "ec-t8-sr-production-diminishing-mp",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 11 (Fig. 11.1–11.2); Production_function.pptx, Slides 5–6",
+    "stem": "In the short-run production function Q = f(L) with fixed capital and land, why does the curve get flatter as labour rises, and how does this affect marginal cost?",
+    "stemTranslationRu": "Почему в краткосрочной производственной функции Q = f(L) при фиксированных капитале и земле кривая становится более пологой с ростом труда, и как это влияет на предельные издержки?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Marginal product of labour rises, keeping marginal cost constant",
+        "translationRu": "Предельный продукт труда растёт, сохраняя предельные издержки постоянными",
+        "isCorrect": false,
+        "whyWrong": "A curve getting flatter has a falling slope (diminishing marginal product), not a rising slope."
+      },
+      {
+        "id": "b",
+        "text": "All three inputs vary together, making marginal cost decrease",
+        "translationRu": "Все три фактора меняются вместе, снижая предельные издержки",
+        "isCorrect": false,
+        "whyWrong": "Varying all inputs belongs to the long run; in the short run, capital and land are fixed."
+      },
+      {
+        "id": "c",
+        "text": "Diminishing marginal product of labour pushes marginal cost upward",
+        "translationRu": "Убывающий предельный продукт труда ведёт к росту предельных издержек",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "Newly hired workers are always lazier, driving marginal cost to zero",
+        "translationRu": "Новые работники всегда ленивее прежних, снижая предельные издержки до нуля",
+        "isCorrect": false,
+        "whyWrong": "Diminishing returns happen even with identical workers because fixed capital per worker shrinks, raising marginal cost."
+      }
+    ],
+    "explanation": "With capital and land fixed, each extra worker has less equipment and space, so marginal product of labour (MP_L = dQ/dL) diminishes. Because extra output requires more labour input, marginal cost rises.",
+    "svgDiagram": {
+      "type": "production",
+      "title": "Short-Run Production Function Q = f(L)",
+      "curveShift": "none",
+      "caption": "With fixed capital and land, the slope dQ/dL (MP_L) flattens as labour L increases."
+    },
+    "glossaryTerms": [
+      {
+        "term": "production function",
+        "translationRu": "производственная функция",
+        "note": "Зависимость максимального выпуска от количества используемых факторов."
+      },
+      {
+        "term": "Diminishing marginal product of labour",
+        "translationRu": "убывающий предельный продукт труда",
+        "note": "Свойство краткосрочного производства при неизменном капитале и земле."
+      },
+      {
+        "term": "marginal cost",
+        "translationRu": "предельные издержки (MC)",
+        "note": "Дополнительные затраты на выпуск ещё одной единицы продукции."
+      }
+    ]
+  },
+  {
+    "id": "ec-024-v2",
+    "subject": "economics",
+    "topicNumber": 8,
+    "topic": "Production Function",
+    "conceptId": "ec-t8-sr-production-diminishing-mp",
+    "variantIndex": 2,
+    "examTier": "foundational_support",
+    "format": "true_false_justify",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 1,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 243–247; BC-textbook.docx, Ch. 11",
+    "stem": "True or False: In the short run all factors of production (labour, capital, and land) are variable, whereas in the long run capital and land stay fixed.",
+    "stemTranslationRu": "Верно или неверно: в краткосрочном периоде все факторы производства (труд, капитал и земля) переменны, а в долгосрочном капитал и земля фиксированы.",
+    "options": [
+      {
+        "id": "a",
+        "text": "True — firms build new factories in the short run and lock capital in the long run",
+        "translationRu": "Верно — фирмы строят заводы в краткосрочном периоде и фиксируют капитал в долгосрочном",
+        "isCorrect": false,
+        "whyWrong": "Building plants or adding land takes months or years (long run); only labour adjusts quickly in the short run."
+      },
+      {
+        "id": "b",
+        "text": "False — only labour varies in the short run, while all factors vary in the long run",
+        "translationRu": "Неверно — в краткосрочном периоде меняется лишь труд, а в долгосрочном переменны все факторы",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "In microeconomics, the short run means capital and land are fixed while labour varies: Q = f(L). In the long run, firms can adjust all inputs, including capital and land: Q = f(K, L).",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "short run",
+        "translationRu": "краткосрочный период",
+        "note": "Временной горизонт анализа фирмы в теории производства."
+      },
+      {
+        "term": "long run",
+        "translationRu": "долгосрочный период",
+        "note": "Временной горизонт анализа расширения производственных мощностей."
+      }
+    ]
+  },
+  {
+    "id": "ec-025-v1",
+    "subject": "economics",
+    "topicNumber": 8,
+    "topic": "Production Function",
+    "conceptId": "ec-t8-isocost-isoquant-mrts",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 253–268 (Isocost, Isoquant, MRTS); BC-textbook.docx, Ch. 11",
+    "stem": "A firm faces P_L = 200 CZK, P_K = 800 CZK, and an isocost budget of 32,000 CZK. If its isoquant tangency optimum uses L = 20 units of labour, how many units of capital K does it employ?",
+    "stemTranslationRu": "Фирма сталкивается с P_L = 200 крон, P_K = 800 крон и бюджетом изокосты 32 000 крон. Если в точке касания с изоквантой используется L = 20 единиц труда, сколько единиц капитала K она применяет?",
+    "options": [
+      {
+        "id": "a",
+        "text": "30 units of capital",
+        "translationRu": "30 единиц капитала",
+        "isCorrect": false,
+        "whyWrong": "30 units of capital cost 24,000 CZK, which with 4,000 CZK of labour leaves 4,000 CZK unspent."
+      },
+      {
+        "id": "b",
+        "text": "40 units of capital",
+        "translationRu": "40 единиц капитала",
+        "isCorrect": false,
+        "whyWrong": "40 units (32,000 / 800) is the vertical intercept when L = 0, before paying 4,000 CZK for L = 20."
+      },
+      {
+        "id": "c",
+        "text": "20 units of capital",
+        "translationRu": "20 единиц капитала",
+        "isCorrect": false,
+        "whyWrong": "L = 20 and K = 20 cost only 20,000 CZK total, well below the 32,000 CZK isocost."
+      },
+      {
+        "id": "d",
+        "text": "35 units of capital",
+        "translationRu": "35 единиц капитала",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "On the isocost 200L + 800K = 32,000, setting L = 20 gives 4,000 + 800K = 32,000 → 800K = 28,000 → K = 35 units (and at tangency, MRTS = P_L / P_K = 200 / 800 = 0.25).",
+    "numericAnswer": 35,
+    "numericTolerance": 0.01,
+    "numericUnit": "units of capital",
+    "inputPrompt": "Capital K",
+    "workedSteps": [
+      {
+        "stepTitle": "Write the isocost equation",
+        "prompt": "Set P_L·L + P_K·K equal to 32,000 CZK.",
+        "solution": "200L + 800K = 32,000."
+      },
+      {
+        "stepTitle": "Substitute L = 20 and solve for K",
+        "prompt": "Subtract labour cost 200 × 20 from 32,000 and divide by 800.",
+        "solution": "800K = 32,000 − 4,000 = 28,000 → K = 35 units."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "isocost",
+        "translationRu": "изокоста (линия равных издержек)",
+        "note": "Прямая всех комбинаций труда и капитала с одинаковой общей стоимостью."
+      },
+      {
+        "term": "isoquant",
+        "translationRu": "изокванта (кривая равного выпуска)",
+        "note": "Кривая всех комбинаций труда и капитала, дающих одинаковый выпуск."
+      }
+    ]
+  },
+  {
+    "id": "ec-025-v2",
+    "subject": "economics",
+    "topicNumber": 8,
+    "topic": "Production Function",
+    "conceptId": "ec-t8-isocost-isoquant-mrts",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 11 (Exercise p. 91); Production_function.pptx, Slide 14",
+    "stem": "With labour L on the horizontal axis and capital K on the vertical axis, a firm faces P_L = 1,500 CZK and P_K = 5,000 CZK. What is the Marginal Rate of Technical Substitution (MRTS) at its optimum?",
+    "stemTranslationRu": "Труд L отложен по горизонтали, а капитал K — по вертикали; цены факторов равны P_L = 1 500 крон и P_K = 5 000 крон. Чему равна предельная норма технологического замещения (MRTS) в оптимуме фирмы?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0.30",
+        "translationRu": "0,30",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "0.20",
+        "translationRu": "0,20",
+        "isCorrect": false,
+        "whyWrong": "0.20 would hold only if P_L were 1,000 CZK; at P_L = 1,500 CZK, 1,500 / 5,000 = 0.30."
+      },
+      {
+        "id": "c",
+        "text": "3.33",
+        "translationRu": "3,33",
+        "isCorrect": false,
+        "whyWrong": "3.33 (5,000 / 1,500) inverts the slope; with L on the horizontal axis, the slope magnitude is P_L / P_K."
+      },
+      {
+        "id": "d",
+        "text": "1.50",
+        "translationRu": "1,50",
+        "isCorrect": false,
+        "whyWrong": "You must divide P_L = 1,500 by P_K = 5,000 (= 0.30), not by 1,000."
+      }
+    ],
+    "explanation": "At the tangency of the isocost and isoquant, the slope of the isoquant (MRTS = |ΔK / ΔL|) equals the input price ratio P_L / P_K = 1,500 / 5,000 = 0.30.",
+    "numericAnswer": 0.3,
+    "numericTolerance": 0.01,
+    "numericUnit": "MRTS",
+    "inputPrompt": "Optimal MRTS",
+    "workedSteps": [
+      {
+        "stepTitle": "Use the producer optimum tangency condition",
+        "prompt": "Relate MRTS = |ΔK / ΔL| to input prices P_L and P_K.",
+        "solution": "At tangency, MRTS = P_L / P_K."
+      },
+      {
+        "stepTitle": "Divide P_L by P_K",
+        "prompt": "Calculate 1,500 / 5,000.",
+        "solution": "MRTS = 1,500 / 5,000 = 0.30."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "Marginal Rate of Technical Substitution",
+        "translationRu": "предельная норма технологического замещения (MRTS)",
+        "note": "Крутизна изокванты (|ΔK/ΔL|), показывающая пропорцию замены труда капиталом."
+      },
+      {
+        "term": "optimum",
+        "translationRu": "оптимум (производителя)",
+        "note": "Точка касания изокосты и наивысшей доступной изокванты."
+      }
+    ]
+  },
+  {
+    "id": "ec-026-v1",
+    "subject": "economics",
+    "topicNumber": 8,
+    "topic": "Production Function",
+    "conceptId": "ec-t8-capital-accumulation-robinson",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "mcq",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 1,
+    "sourceRef": "BC-textbook.docx, Ch. 11 (Robinson Crusoe); VSFS-micro-BC.pptx, Slides 24, 245–246",
+    "stem": "In the Robinson Crusoe example of capital accumulation, what distinguishes capital from labour and land, and how is capital accumulated?",
+    "stemTranslationRu": "В примере с Робинзоном Крузо о накоплении капитала, что отличает капитал от труда и земли, и как накапливается капитал?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Capital lowers living standards permanently because saving cuts spending",
+        "translationRu": "Капитал навсегда снижает уровень жизни из-за сокращения расходов",
+        "isCorrect": false,
+        "whyWrong": "Saving reduces consumption only temporarily so that tools boost future productivity and living standards."
+      },
+      {
+        "id": "b",
+        "text": "Capital can grow without a natural limit through saving and investment",
+        "translationRu": "Капитал может расти без природного предела за счёт сбережений и инвестиций",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "Capital is a free gift of nature requiring zero sacrifice today",
+        "translationRu": "Капитал — бесплатный дар природы, не требующий жертв сегодня",
+        "isCorrect": false,
+        "whyWrong": "Gifts of nature belong to land; weaving a fishing net requires giving up present consumption."
+      },
+      {
+        "id": "d",
+        "text": "Capital goods are made strictly for immediate personal consumption",
+        "translationRu": "Капитальные блага создаются строго для немедленного личного потребления",
+        "isCorrect": false,
+        "whyWrong": "Capital goods (tools, machines, nets) are used to produce other goods, not consumed directly."
+      }
+    ],
+    "explanation": "Unlike bounded land and population, capital goods (tools, machines, buildings) can be accumulated step by step. Doing so requires saving — temporarily deferring present consumption to raise future output.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "capital accumulation",
+        "translationRu": "накопление капитала",
+        "note": "Рост запаса средств производства за счёт сбережений и инвестиций."
+      },
+      {
+        "term": "Capital goods",
+        "translationRu": "капитальные блага (средства производства)",
+        "note": "Инструменты, машины и здания, служащие для выпуска других благ."
+      }
+    ]
+  },
+  {
+    "id": "ec-027-v1",
+    "subject": "economics",
+    "topicNumber": 9,
+    "topic": "Factor Markets / Loans Market",
+    "conceptId": "ec-t9-real-interest-wage",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 3,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 295–297; BC-textbook.docx, Ch. 8 (Real Interest Rate)",
+    "stem": "The nominal interest rate is i = 21% per year and annual inflation is π = 10%. Using the exact Fisher formula, what is the exact real interest rate r (in %)?",
+    "stemTranslationRu": "Номинальная процентная ставка равна i = 21% годовых, а годовая инфляция — π = 10%. Чему равна точная реальная процентная ставка r (в %) по точной формуле Фишера?",
+    "options": [
+      {
+        "id": "a",
+        "text": "31.0%",
+        "translationRu": "31,0%",
+        "isCorrect": false,
+        "whyWrong": "Inflation reduces purchasing power, so you divide by (1 + π) instead of adding 21% + 10%."
+      },
+      {
+        "id": "b",
+        "text": "9.1%",
+        "translationRu": "9,1%",
+        "isCorrect": false,
+        "whyWrong": "1.21 / 1.10 equals 1.10 exactly, giving r = 10.0%, not 9.1%."
+      },
+      {
+        "id": "c",
+        "text": "10.0%",
+        "translationRu": "10,0%",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "11.0%",
+        "translationRu": "11,0%",
+        "isCorrect": false,
+        "whyWrong": "11.0% (21% − 10%) is only the rough approximation; the exact formula gives (1.21 / 1.10) − 1 = 10.0%."
+      }
+    ],
+    "explanation": "The exact formula is r = (1 + i) / (1 + π) − 1 = 1.21 / 1.10 − 1 = 1.10 − 1 = 0.10 = 10.0%.",
+    "numericAnswer": 10,
+    "numericTolerance": 0.05,
+    "numericUnit": "%",
+    "inputPrompt": "Real interest rate",
+    "workedSteps": [
+      {
+        "stepTitle": "Apply the exact real interest rate formula",
+        "prompt": "Substitute i = 0.21 and π = 0.10 into r = (1 + i) / (1 + π) − 1.",
+        "solution": "r = 1.21 / 1.10 − 1 = 1.10 − 1 = 0.10 = 10.0%."
+      },
+      {
+        "stepTitle": "Check against the linear approximation trap",
+        "prompt": "Note why 21% − 10% = 11% is only approximate.",
+        "solution": "Because prices also rise on the interest earned, dividing by 1.10 yields exactly 10.0%."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "nominal interest rate",
+        "translationRu": "номинальная процентная ставка (i)",
+        "note": "Процентный прирост денежной суммы без поправки на инфляцию."
+      },
+      {
+        "term": "real interest rate",
+        "translationRu": "реальная процентная ставка (r)",
+        "note": "Прирост реальной покупательной способности сбережений с учётом инфляции."
+      }
+    ]
+  },
+  {
+    "id": "ec-027-v2",
+    "subject": "economics",
+    "topicNumber": 9,
+    "topic": "Factor Markets / Loans Market",
+    "conceptId": "ec-t9-real-interest-wage",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 3,
+    "sourceRef": "BC-textbook.docx, Ch. 8 (Real Wage Exercise); LOANS_MARKET.pptx, Slide 24",
+    "stem": "Your nominal wage rises by 2% over the year while annual inflation is 3%. What is the exact percentage change in your real wage? (Round to 2 decimal places.)",
+    "stemTranslationRu": "Ваша номинальная зарплата выросла за год на 2%, а годовая инфляция составила 3%. Каково точное процентное изменение вашей реальной зарплаты? (Округлите до сотых.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "+5.00%",
+        "translationRu": "+5,00%",
+        "isCorrect": false,
+        "whyWrong": "Inflation erodes purchasing power, so you divide 1.02 by 1.03 rather than adding 2% + 3%."
+      },
+      {
+        "id": "b",
+        "text": "+0.97%",
+        "translationRu": "+0,97%",
+        "isCorrect": false,
+        "whyWrong": "Prices grew faster (3%) than your nominal pay (2%), so your real wage fell (−0.97%)."
+      },
+      {
+        "id": "c",
+        "text": "−1.00%",
+        "translationRu": "−1,00%",
+        "isCorrect": false,
+        "whyWrong": "−1.00% (2% − 3%) is the rough linear approximation; the exact formula gives 1.02 / 1.03 − 1 ≈ −0.97%."
+      },
+      {
+        "id": "d",
+        "text": "−0.97%",
+        "translationRu": "−0,97%",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Exact real wage growth is (1 + 0.02) / (1 + 0.03) − 1 = 1.02 / 1.03 − 1 = −0.009709 ≈ −0.97%.",
+    "numericAnswer": -0.97,
+    "numericTolerance": 0.02,
+    "numericUnit": "%",
+    "inputPrompt": "Real wage change",
+    "workedSteps": [
+      {
+        "stepTitle": "Use the exact real wage growth formula",
+        "prompt": "Divide (1 + nominal growth) by (1 + inflation) and subtract 1.",
+        "solution": "g_real = (1.02 / 1.03) − 1."
+      },
+      {
+        "stepTitle": "Convert to percentage",
+        "prompt": "Evaluate 0.99029 − 1 in percent.",
+        "solution": "−0.00971 ≈ −0.97%."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "nominal wage",
+        "translationRu": "номинальная заработная плата",
+        "note": "Заработная плата, выраженная в текущих денежных единицах."
+      },
+      {
+        "term": "real wage",
+        "translationRu": "реальная заработная плата",
+        "note": "Покупательная способность зарплаты в реальных товарах и услугах."
+      }
+    ]
+  },
+  {
+    "id": "ec-028-v1",
+    "subject": "economics",
+    "topicNumber": 9,
+    "topic": "Factor Markets / Loans Market",
+    "conceptId": "ec-t9-compound-interest-ytm",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 3,
+    "sourceRef": "BC-textbook.docx, Ch. 8 (David & Joseph 6-Month Loan); LOANS_MARKET.pptx, Slide 13",
+    "stem": "David borrows 100 CZK and repays 110 CZK in six months (n = 0.5 year). Using the compound formula FV = PV(1 + i)^n, what is the annual interest rate i (in % p.a.)?",
+    "stemTranslationRu": "Дэвид занимает 100 крон и возвращает 110 крон через полгода (n = 0,5 года). Чему равна годовая сложная процентная ставка i (в % годовых) по формуле FV = PV(1 + i)^n?",
+    "options": [
+      {
+        "id": "a",
+        "text": "21.0% p.a.",
+        "translationRu": "21,0% годовых",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "20.0% p.a.",
+        "translationRu": "20,0% годовых",
+        "isCorrect": false,
+        "whyWrong": "20% simply doubles 10% without compounding; squaring 1.10 gives 1.21, or 21.0% p.a."
+      },
+      {
+        "id": "c",
+        "text": "10.0% p.a.",
+        "translationRu": "10,0% годовых",
+        "isCorrect": false,
+        "whyWrong": "10% is the 6-month return, not the annualized rate per annum."
+      },
+      {
+        "id": "d",
+        "text": "5.0% p.a.",
+        "translationRu": "5,0% годовых",
+        "isCorrect": false,
+        "whyWrong": "Earning 10% in just half a year implies a higher annual rate (21%), not half of 10%."
+      }
+    ],
+    "explanation": "From 110 = 100(1 + i)^0.5, we get (1 + i)^0.5 = 1.10. Squaring both sides gives 1 + i = 1.10² = 1.21, so i = 21.0% p.a.",
+    "numericAnswer": 21,
+    "numericTolerance": 0.05,
+    "numericUnit": "% p.a.",
+    "inputPrompt": "Annual interest rate",
+    "workedSteps": [
+      {
+        "stepTitle": "Substitute FV = 110, PV = 100, and n = 0.5",
+        "prompt": "Write 110 = 100(1 + i)^0.5 and divide by 100.",
+        "solution": "(1 + i)^0.5 = 1.10."
+      },
+      {
+        "stepTitle": "Square both sides to annualize",
+        "prompt": "Compute 1.10² − 1.",
+        "solution": "1 + i = 1.21 → i = 21.0% p.a."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "annual interest rate",
+        "translationRu": "годовая процентная ставка (p.a.)",
+        "note": "Процентная ставка в пересчёте на полный год с учётом сложного процента."
+      },
+      {
+        "term": "compound formula",
+        "translationRu": "формула сложного процента",
+        "note": "Зависимость будущей стоимости от текущей: FV = PV(1 + i)^n."
+      }
+    ]
+  },
+  {
+    "id": "ec-028-v2",
+    "subject": "economics",
+    "topicNumber": 9,
+    "topic": "Factor Markets / Loans Market",
+    "conceptId": "ec-t9-compound-interest-ytm",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 3,
+    "sourceRef": "LOANS_MARKET.pptx, Slide 7 (Bond YTM Exercise); VSFS-micro-BC.pptx, Slides 282–288",
+    "stem": "You buy a two-year zero-coupon bond today for 800 CZK, and it pays 1,000 CZK at maturity in 2 years. What is its annual yield to maturity (YTM), rounded to 1 decimal place?",
+    "stemTranslationRu": "Вы покупаете двухлетнюю бескупонную облигацию за 800 крон с погашением по номиналу 1 000 крон через 2 года. Чему равна её годовая доходность к погашению (YTM) с точностью до десятых?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10.0% p.a.",
+        "translationRu": "10,0% годовых",
+        "isCorrect": false,
+        "whyWrong": "10% divides the 200 CZK gain by 1,000 instead of the 800 CZK purchase price."
+      },
+      {
+        "id": "b",
+        "text": "11.8% p.a.",
+        "translationRu": "11,8% годовых",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "25.0% p.a.",
+        "translationRu": "25,0% годовых",
+        "isCorrect": false,
+        "whyWrong": "25% (200 / 800) is the total two-year return before taking the square root to annualize."
+      },
+      {
+        "id": "d",
+        "text": "12.5% p.a.",
+        "translationRu": "12,5% годовых",
+        "isCorrect": false,
+        "whyWrong": "12.5% divides 25% by 2 (simple interest); compound YTM is √1.25 − 1 ≈ 11.8% p.a."
+      }
+    ],
+    "explanation": "Solving 800(1 + YTM)² = 1,000 gives (1 + YTM)² = 1.25 → 1 + YTM = √1.25 ≈ 1.11803 → YTM ≈ 11.8% p.a.",
+    "numericAnswer": 11.8,
+    "numericTolerance": 0.1,
+    "numericUnit": "% p.a.",
+    "inputPrompt": "Yield to maturity",
+    "workedSteps": [
+      {
+        "stepTitle": "Set up PV(1 + YTM)² = FV",
+        "prompt": "Divide FV = 1,000 by PV = 800.",
+        "solution": "(1 + YTM)² = 1,000 / 800 = 1.25."
+      },
+      {
+        "stepTitle": "Take the square root and subtract 1",
+        "prompt": "Compute √1.25 − 1.",
+        "solution": "YTM = 1.11803 − 1 ≈ 11.8% p.a."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "yield to maturity",
+        "translationRu": "доходность к погашению (YTM)",
+        "note": "Годовая сложная ставка доходности облигации при удержании до погашения."
+      },
+      {
+        "term": "bond",
+        "translationRu": "облигация",
+        "note": "Долговая ценная бумага с обязательством выплаты номинала в установленный срок."
+      }
+    ]
+  },
+  {
+    "id": "ec-029-v1",
+    "subject": "economics",
+    "topicNumber": 9,
+    "topic": "Factor Markets / Loans Market",
+    "conceptId": "ec-t9-labour-demand-mrpl",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "mcq",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 8 (Labour Market & MRPL); VSFS-micro-BC.pptx, Slides 305–309",
+    "stem": "Competitive firms hire labour up to MRP_L = W. What happens in a city's labour market when many foreign workers move in, if everything else stays the same?",
+    "stemTranslationRu": "Конкурентные фирмы нанимают труд до равенства MRP_L = W. Что произойдёт на рынке труда города при большом притоке иностранных работников, если всё остальное неизменно?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Labour supply shifts left, raising W* and lowering L*",
+        "translationRu": "Предложение труда сдвигается влево, повышая W* и снижая L*",
+        "isCorrect": false,
+        "whyWrong": "More workers increase labour supply (shifting it right), not decrease it."
+      },
+      {
+        "id": "b",
+        "text": "Firms hire where MRP_L < W, keeping W* and L* unchanged",
+        "translationRu": "Фирмы нанимают при MRP_L < W, не меняя W* и L*",
+        "isCorrect": false,
+        "whyWrong": "Profit-maximizing firms never hire workers whose MRP_L is below the wage W."
+      },
+      {
+        "id": "c",
+        "text": "Labour supply shifts right, lowering W* and raising L*",
+        "translationRu": "Предложение труда сдвигается вправо, снижая W* и повышая L*",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "Labour demand shifts right, raising both W* and L*",
+        "translationRu": "Спрос на труд сдвигается вправо, повышая и W*, и L*",
+        "isCorrect": false,
+        "whyWrong": "Workers supply labour, whereas firms demand labour."
+      }
+    ],
+    "explanation": "Workers supply labour and firms demand labour (along their downward-sloping MRP_L curve). An inflow of workers shifts labour supply right, lowering the equilibrium wage W* and expanding employment L*.",
+    "svgDiagram": {
+      "type": "sd-shift",
+      "title": "Competitive Labour Market",
+      "curveShift": "supply-right",
+      "caption": "An inflow of workers shifts labour supply right (S1 → S2), lowering equilibrium wage W* and raising employment L*."
+    },
+    "glossaryTerms": [
+      {
+        "term": "Labour supply",
+        "translationRu": "предложение труда",
+        "note": "Количество труда, предлагаемое работниками при разных ставках зарплаты."
+      },
+      {
+        "term": "MRP_L",
+        "translationRu": "предельная доходность продукта труда (MRP_L)",
+        "note": "Дополнительная выручка фирмы от найма ещё одного работника (MR × MP_L)."
+      }
+    ]
+  },
+  {
+    "id": "ec-030-v1",
+    "subject": "economics",
+    "topicNumber": 10,
+    "topic": "Profit Maximisation",
+    "conceptId": "ec-t10-mr-mc-profit-max",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 2,
+    "sourceRef": "notes/PROFIT.xlsx (sheet1); BC-textbook.docx, Ch. 9 (Matchbox Girl); PROFIT_MAXIMISATION.pptx, Slide 13",
+    "stem": "A street vendor sells matchboxes facing demand P = 5 − 0.1Q. She has zero fixed costs and constant marginal cost MC = 1 CZK per box. What is her maximum profit?",
+    "stemTranslationRu": "Продавщица спичек сталкивается со спросом P = 5 − 0,1Q. Её постоянные издержки равны нулю, а предельные постоянны: MC = 1 крона за коробок. Какова её максимальная прибыль?",
+    "options": [
+      {
+        "id": "a",
+        "text": "37.50 CZK",
+        "translationRu": "37,50 кроны",
+        "isCorrect": false,
+        "whyWrong": "37.50 CZK comes from maximizing total revenue (MR = 0 → Q = 25, P = 2.50) instead of setting MR = MC."
+      },
+      {
+        "id": "b",
+        "text": "0 CZK",
+        "translationRu": "0 крон",
+        "isCorrect": false,
+        "whyWrong": "0 CZK comes from setting P = MC (Q = 40, P = 1) rather than MR = MC."
+      },
+      {
+        "id": "c",
+        "text": "20 CZK",
+        "translationRu": "20 крон",
+        "isCorrect": false,
+        "whyWrong": "20 is the optimal quantity Q* = 20 boxes; at P* = 3 CZK, profit is (3 − 1) × 20 = 40 CZK."
+      },
+      {
+        "id": "d",
+        "text": "40 CZK",
+        "translationRu": "40 крон",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "From TR = 5Q − 0.1Q², marginal revenue is MR = 5 − 0.2Q. Setting MR = MC gives 5 − 0.2Q = 1 → Q* = 20 boxes, and P* = 5 − 0.1(20) = 3 CZK. Maximum profit = TR − TC = 60 − 20 = 40 CZK.",
+    "numericAnswer": 40,
+    "numericTolerance": 0.01,
+    "numericUnit": "CZK",
+    "inputPrompt": "Maximum profit",
+    "workedSteps": [
+      {
+        "stepTitle": "Find MR and set MR = MC",
+        "prompt": "Differentiate TR = 5Q − 0.1Q² and set equal to MC = 1.",
+        "solution": "MR = 5 − 0.2Q = 1 → Q* = 20 boxes."
+      },
+      {
+        "stepTitle": "Find P* from demand and calculate profit",
+        "prompt": "Evaluate P* = 5 − 0.1(20) and compute TR − TC.",
+        "solution": "P* = 3 CZK → Profit = (3 × 20) − (1 × 20) = 40 CZK."
+      }
+    ],
+    "svgDiagram": {
+      "type": "monopoly",
+      "title": "Matchbox Vendor Cost and Revenue Curves",
+      "curveShift": "none",
+      "caption": "Profit peaks at Q* = 20 where MR = MC = 1, with price P* = 3 read off the demand curve."
+    },
+    "glossaryTerms": [
+      {
+        "term": "fixed costs",
+        "translationRu": "постоянные издержки (FC)",
+        "note": "Издержки, которые не меняются при изменении объёма выпуска Q."
+      },
+      {
+        "term": "marginal cost",
+        "translationRu": "предельные издержки (MC)",
+        "note": "Прирост общих издержек на одну дополнительную единицу выпуска."
+      }
+    ]
+  },
+  {
+    "id": "ec-030-v2",
+    "subject": "economics",
+    "topicNumber": 10,
+    "topic": "Profit Maximisation",
+    "conceptId": "ec-t10-mr-mc-profit-max",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 2,
+    "sourceRef": "notes/PROFIT.xlsx (sheet2); BC-textbook.docx, Ch. 9 (Vending Machine Coke); VSFS-micro-BC.pptx, Slide 335",
+    "stem": "A vending machine operator has daily fixed costs FC = 100 CZK, marginal cost MC = 12 CZK per bottle, and daily demand P = 50 − 0.5Q. What is his maximum daily profit?",
+    "stemTranslationRu": "У оператора торгового автомата дневные постоянные издержки FC = 100 крон, предельные издержки MC = 12 крон за бутылку, а спрос P = 50 − 0,5Q. Какова его максимальная дневная прибыль?",
+    "options": [
+      {
+        "id": "a",
+        "text": "622 CZK",
+        "translationRu": "622 кроны",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "722 CZK",
+        "translationRu": "722 кроны",
+        "isCorrect": false,
+        "whyWrong": "722 CZK forgets to subtract the 100 CZK daily fixed cost from TR − VC."
+      },
+      {
+        "id": "c",
+        "text": "550 CZK",
+        "translationRu": "550 крон",
+        "isCorrect": false,
+        "whyWrong": "550 CZK comes from maximizing total revenue at Q = 50 (MR = 0) instead of setting MR = MC = 12."
+      },
+      {
+        "id": "d",
+        "text": "−100 CZK",
+        "translationRu": "−100 крон",
+        "isCorrect": false,
+        "whyWrong": "−100 CZK comes from setting P = MC = 12 (Q = 76), leaving fixed costs uncovered."
+      }
+    ],
+    "explanation": "From TR = 50Q − 0.5Q², MR = 50 − Q. Setting 50 − Q = 12 gives Q* = 38 bottles and P* = 50 − 0.5(38) = 31 CZK. Profit = TR − TC = (31 × 38) − (100 + 12 × 38) = 1,178 − 556 = 622 CZK.",
+    "numericAnswer": 622,
+    "numericTolerance": 0.01,
+    "numericUnit": "CZK",
+    "inputPrompt": "Maximum daily profit",
+    "workedSteps": [
+      {
+        "stepTitle": "Solve MR = MC for Q* and find P*",
+        "prompt": "Set MR = 50 − Q equal to 12, then plug Q* into demand.",
+        "solution": "Q* = 38 bottles; P* = 50 − 19 = 31 CZK."
+      },
+      {
+        "stepTitle": "Subtract total cost (including FC = 100) from TR",
+        "prompt": "Compute 31 × 38 − (100 + 12 × 38).",
+        "solution": "Profit = 1,178 − 556 = 622 CZK."
+      }
+    ],
+    "svgDiagram": {
+      "type": "monopoly",
+      "title": "Vending Machine Cost and Revenue Curves",
+      "curveShift": "none",
+      "caption": "Fixed cost FC = 100 does not change Q* = 38, but reduces maximum daily profit from 722 to 622 CZK."
+    },
+    "glossaryTerms": [
+      {
+        "term": "fixed costs",
+        "translationRu": "постоянные издержки (FC)",
+        "note": "Не влияют на оптимальный выпуск Q*, но вычитаются при расчёте прибыли."
+      },
+      {
+        "term": "marginal cost",
+        "translationRu": "предельные издержки (MC)",
+        "note": "Затраты на закупку одной дополнительной бутылки для автомата."
+      }
+    ]
+  },
+  {
+    "id": "ec-031-v1",
+    "subject": "economics",
+    "topicNumber": 10,
+    "topic": "Profit Maximisation",
+    "conceptId": "ec-t10-fc-vc-mc-derivative",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "mcq",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 1,
+    "sourceRef": "BC-textbook.docx, Ch. 9 (TC and MC); VSFS-micro-BC.pptx, Slides 318–326",
+    "stem": "A firm's total cost is TC = 200 + 0.1Q². What is its marginal cost MC, and how does a rise in fixed cost from 200 to 350 affect Q* if the firm stays open?",
+    "stemTranslationRu": "Общие издержки фирмы равны TC = 200 + 0,1Q². Чему равны предельные издержки MC и как рост постоянных издержек с 200 до 350 повлияет на Q*, если фирма продолжает работу?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MC = 200/Q + 0.1Q; higher fixed cost raises MC at every Q",
+        "translationRu": "MC = 200/Q + 0,1Q; рост постоянных издержек повышает MC при любом Q",
+        "isCorrect": false,
+        "whyWrong": "200/Q + 0.1Q is average total cost (TC / Q), not marginal cost (dTC / dQ)."
+      },
+      {
+        "id": "b",
+        "text": "MC = 0.2Q; higher fixed cost does not change MC or Q*",
+        "translationRu": "MC = 0,2Q; рост постоянных издержек не меняет ни MC, ни Q*",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "MC = 200 + 0.2Q; higher fixed cost shifts MC up and cuts Q*",
+        "translationRu": "MC = 200 + 0,2Q; рост постоянных издержек сдвигает MC вверх и снижает Q*",
+        "isCorrect": false,
+        "whyWrong": "The derivative of the constant 200 is 0, so fixed costs never appear in MC."
+      },
+      {
+        "id": "d",
+        "text": "MC = 0.1Q; higher fixed cost forces the firm to raise Q*",
+        "translationRu": "MC = 0,1Q; рост постоянных издержек заставляет фирму увеличить Q*",
+        "isCorrect": false,
+        "whyWrong": "Differentiating 0.1Q² gives 0.2Q, and producing past MR = MC always reduces profit."
+      }
+    ],
+    "explanation": "Marginal cost is MC = dTC/dQ = 0.2Q. Because the derivative of fixed cost is zero, raising FC from 200 to 350 does not change MC or Q* — it only lowers profit by 150 CZK.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "total cost",
+        "translationRu": "общие издержки (TC)",
+        "note": "Сумма постоянных и переменных издержек фирмы (FC + VC)."
+      },
+      {
+        "term": "fixed cost",
+        "translationRu": "постоянные издержки (FC)",
+        "note": "Издержки при нулевом выпуске, производная которых по Q равна нулю."
+      }
+    ]
+  },
+  {
+    "id": "ec-032-v1",
+    "subject": "economics",
+    "topicNumber": 10,
+    "topic": "Profit Maximisation",
+    "conceptId": "ec-t10-tr-vs-profit-max",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-elasticity-revenue",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 336, 340–343; BC-textbook.docx, Ch. 9",
+    "stem": "An ice-cream seller faces linear demand P = 180 − 2Q and constant marginal cost MC = 20. How does her profit-maximizing output compare with her revenue-maximizing output?",
+    "stemTranslationRu": "Продавец мороженого сталкивается со спросом P = 180 − 2Q и постоянными предельными издержками MC = 20. Как соотносятся выпуски, максимизирующие прибыль и выручку?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Profit peaks on the inelastic segment of demand where output Q > 45",
+        "translationRu": "Прибыль максимальна на неэластичном участке спроса при выпуске Q > 45",
+        "isCorrect": false,
+        "whyWrong": "For Q > 45, MR is negative while MC = 20 > 0, so a price maker never operates on the inelastic segment."
+      },
+      {
+        "id": "b",
+        "text": "Profit peaks at Q = 80 (where P = MC), above Q = 45",
+        "translationRu": "Прибыль максимальна при Q = 80 (где P = MC), выше Q = 45",
+        "isCorrect": false,
+        "whyWrong": "At Q = 80, P = 20 = MC gives zero markup over variable cost rather than maximum profit."
+      },
+      {
+        "id": "c",
+        "text": "Revenue peaks at Q = 45; profit peaks at Q* = 40 (elastic segment)",
+        "translationRu": "Выручка максимальна при Q = 45, а прибыль — при Q* = 40 (эластичный участок)",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "Both total revenue and profit peak together at the midpoint Q = 45",
+        "translationRu": "И общая выручка, и прибыль максимальны в средней точке Q = 45",
+        "isCorrect": false,
+        "whyWrong": "Revenue and profit peak at the same Q only when MC = 0; here MC = 20 > 0."
+      }
+    ],
+    "explanation": "MR = 180 − 4Q. Total revenue peaks where MR = 0 (Q = 45, midpoint). Profit peaks where MR = MC: 180 − 4Q = 20 → Q* = 40 (P* = 100), which lies on the elastic portion of demand.",
+    "svgDiagram": {
+      "type": "elasticity",
+      "title": "Linear Demand and Marginal Revenue",
+      "curveShift": "none",
+      "caption": "Whenever MC > 0, MR = MC occurs to the left of MR = 0, on the elastic upper half of linear demand."
+    },
+    "glossaryTerms": [
+      {
+        "term": "elastic segment",
+        "translationRu": "эластичный участок спроса",
+        "note": "Верхняя половина линейной кривой спроса, где |E_d| > 1 и MR > 0."
+      },
+      {
+        "term": "inelastic segment",
+        "translationRu": "неэластичный участок спроса",
+        "note": "Нижняя половина линейной кривой спроса, где |E_d| < 1 и MR < 0."
+      }
+    ]
+  },
+  {
+    "id": "ec-033-v1",
+    "subject": "economics",
+    "topicNumber": 10,
+    "topic": "Profit Maximisation",
+    "conceptId": "ec-t10-loss-minimization-accounting-econ",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-cost-curves-profit",
+    "difficulty": 2,
+    "sourceRef": "PROFIT_MAXIMISATION.pptx, Slide 3; BC-textbook.docx, Ch. 1 & Ch. 9",
+    "stem": "A café owner earns 120,000 CZK in monthly revenue and pays 80,000 CZK in explicit costs. Running the café forces her to give up a 50,000 CZK monthly salary elsewhere. What is her monthly economic profit?",
+    "stemTranslationRu": "Владелица кафе получает 120 000 крон месячной выручки и платит 80 000 крон явных издержек. Ради кафе она отказалась от зарплаты 50 000 крон в другом месте. Какова её месячная экономическая прибыль?",
+    "options": [
+      {
+        "id": "a",
+        "text": "+40,000 CZK",
+        "translationRu": "+40 000 крон",
+        "isCorrect": false,
+        "whyWrong": "+40,000 CZK (120,000 − 80,000) is accounting profit, which ignores her 50,000 CZK implicit opportunity cost."
+      },
+      {
+        "id": "b",
+        "text": "+70,000 CZK",
+        "translationRu": "+70 000 крон",
+        "isCorrect": false,
+        "whyWrong": "+70,000 CZK subtracts only her foregone salary and forgets the 80,000 CZK of explicit costs."
+      },
+      {
+        "id": "c",
+        "text": "+10,000 CZK",
+        "translationRu": "+10 000 крон",
+        "isCorrect": false,
+        "whyWrong": "Total economic costs (130,000 CZK) exceed revenue (120,000 CZK), so economic profit is negative (−10,000 CZK)."
+      },
+      {
+        "id": "d",
+        "text": "−10,000 CZK",
+        "translationRu": "−10 000 крон",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Accounting profit is 120,000 − 80,000 = +40,000 CZK. Economic profit also subtracts implicit opportunity costs: 120,000 − (80,000 + 50,000) = −10,000 CZK.",
+    "numericAnswer": -10000,
+    "numericTolerance": 1,
+    "numericUnit": "CZK",
+    "inputPrompt": "Economic profit",
+    "workedSteps": [
+      {
+        "stepTitle": "Sum explicit and implicit opportunity costs",
+        "prompt": "Add 80,000 CZK explicit costs and 50,000 CZK foregone salary.",
+        "solution": "Total economic cost = 80,000 + 50,000 = 130,000 CZK."
+      },
+      {
+        "stepTitle": "Subtract total economic cost from revenue",
+        "prompt": "Compute 120,000 − 130,000.",
+        "solution": "Economic profit = −10,000 CZK."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "explicit costs",
+        "translationRu": "явные издержки",
+        "note": "Прямые денежные выплаты поставщикам, арендодателям и работникам."
+      },
+      {
+        "term": "economic profit",
+        "translationRu": "экономическая прибыль",
+        "note": "Выручка за вычетом как явных, так и неявных альтернативных издержек."
+      }
+    ]
+  },
+  {
+    "id": "ec-034-v1",
+    "subject": "economics",
+    "topicNumber": 11,
+    "topic": "Market Models",
+    "conceptId": "ec-t11-pc-vs-imperfect-revenues",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-market-structures",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slide 396 (Perfect Competition Rice Farmer); BC-textbook.docx, Ch. 10",
+    "stem": "A rice farmer in perfect competition faces a constant market price P = 10 CZK/kg and total cost TC = 10 + 0.1Q². What is the farmer's maximum profit?",
+    "stemTranslationRu": "Фермер на рынке совершенной конкуренции продаёт рис по рыночной цене P = 10 крон/кг при общих издержках TC = 10 + 0,1Q². Какова максимальная прибыль фермера?",
+    "options": [
+      {
+        "id": "a",
+        "text": "240 CZK",
+        "translationRu": "240 крон",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "−10 CZK",
+        "translationRu": "−10 крон",
+        "isCorrect": false,
+        "whyWrong": "−10 CZK comes from mis-differentiating 0.1Q² as 0.1Q (giving Q = 100 instead of Q* = 50)."
+      },
+      {
+        "id": "c",
+        "text": "250 CZK",
+        "translationRu": "250 крон",
+        "isCorrect": false,
+        "whyWrong": "250 CZK omits the fixed cost FC = 10; subtracting FC gives 500 − 260 = 240 CZK."
+      },
+      {
+        "id": "d",
+        "text": "50 CZK",
+        "translationRu": "50 крон",
+        "isCorrect": false,
+        "whyWrong": "50 is the profit-maximizing quantity Q* = 50 kg, whereas maximum profit is 240 CZK."
+      }
+    ],
+    "explanation": "In perfect competition, MR = P = 10. Differentiating TC gives MC = 0.2Q. Setting 0.2Q = 10 yields Q* = 50 kg. Maximum profit = TR − TC = (10 × 50) − (10 + 0.1 × 2,500) = 500 − 260 = 240 CZK.",
+    "numericAnswer": 240,
+    "numericTolerance": 0.01,
+    "numericUnit": "CZK",
+    "inputPrompt": "Maximum profit",
+    "workedSteps": [
+      {
+        "stepTitle": "Set P = MC to find Q*",
+        "prompt": "Differentiate TC = 10 + 0.1Q² and set equal to P = 10.",
+        "solution": "MC = 0.2Q = 10 → Q* = 50 kg."
+      },
+      {
+        "stepTitle": "Calculate Profit = TR − TC at Q* = 50",
+        "prompt": "Evaluate 10(50) − [10 + 0.1(50²)].",
+        "solution": "Profit = 500 − 260 = 240 CZK."
+      }
+    ],
+    "svgDiagram": {
+      "type": "perfect-competition",
+      "title": "Rice Farmer Cost and Demand Curves",
+      "curveShift": "none",
+      "caption": "With flat demand P = MR = 10, the price-taking farmer produces Q* = 50 kg where P = MC."
+    },
+    "glossaryTerms": [
+      {
+        "term": "perfect competition",
+        "translationRu": "совершенная конкуренция",
+        "note": "Рыночная структура, где отдельная фирма является ценополучателем (MR = P)."
+      },
+      {
+        "term": "market price",
+        "translationRu": "рыночная цена",
+        "note": "Заданная рынком цена, которую конкурентная фирма не может изменить."
+      }
+    ]
+  },
+  {
+    "id": "ec-034-v2",
+    "subject": "economics",
+    "topicNumber": 11,
+    "topic": "Market Models",
+    "conceptId": "ec-t11-pc-vs-imperfect-revenues",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-market-structures",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Annex 1 (Version A Q7 — Fast-Food Hamburgers); Ch. 10",
+    "stem": "A fast-food restaurant faces downward-sloping hamburger demand P = 30 − 0.1Q, marginal cost MC = 12 CZK, and fixed cost FC = 200 CZK. What quantity Q* maximizes its profit?",
+    "stemTranslationRu": "Ресторан быстрого питания сталкивается с нисходящим спросом P = 30 − 0,1Q, предельными издержками MC = 12 крон и постоянными FC = 200 крон. Какое количество Q* максимизирует прибыль?",
+    "options": [
+      {
+        "id": "a",
+        "text": "150 hamburgers",
+        "translationRu": "150 гамбургеров",
+        "isCorrect": false,
+        "whyWrong": "150 hamburgers sets MR = 0 (maximizing revenue, not profit)."
+      },
+      {
+        "id": "b",
+        "text": "90 hamburgers",
+        "translationRu": "90 гамбургеров",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "180 hamburgers",
+        "translationRu": "180 гамбургеров",
+        "isCorrect": false,
+        "whyWrong": "180 hamburgers sets P = MC = 12, which is the competitive rule rather than MR = MC."
+      },
+      {
+        "id": "d",
+        "text": "60 hamburgers",
+        "translationRu": "60 гамбургеров",
+        "isCorrect": false,
+        "whyWrong": "At Q = 60, MR = 30 − 12 = 18 > MC = 12, so selling more hamburgers raises profit."
+      }
+    ],
+    "explanation": "From TR = 30Q − 0.1Q², marginal revenue is MR = 30 − 0.2Q. Setting MR = MC gives 30 − 0.2Q = 12 → 0.2Q = 18 → Q* = 90 hamburgers (charged at P* = 21 CZK for a profit of 610 CZK).",
+    "numericAnswer": 90,
+    "numericTolerance": 0.01,
+    "numericUnit": "hamburgers",
+    "inputPrompt": "Optimal quantity Q*",
+    "workedSteps": [
+      {
+        "stepTitle": "Derive marginal revenue MR",
+        "prompt": "Differentiate TR = 30Q − 0.1Q².",
+        "solution": "MR = 30 − 0.2Q."
+      },
+      {
+        "stepTitle": "Equate MR = MC = 12",
+        "prompt": "Solve 30 − 0.2Q = 12 for Q*.",
+        "solution": "0.2Q = 18 → Q* = 90 hamburgers."
+      }
+    ],
+    "svgDiagram": {
+      "type": "monopoly",
+      "title": "Fast-Food Restaurant Cost and Revenue Curves",
+      "curveShift": "none",
+      "caption": "A price maker sets MR = MC at Q* = 90 and charges P* = 21 CZK > MC = 12 CZK."
+    },
+    "glossaryTerms": [
+      {
+        "term": "downward-sloping",
+        "translationRu": "нисходящий (с отрицательным наклоном)",
+        "note": "Признак несовершенной конкуренции: продать больше можно лишь снизив цену."
+      },
+      {
+        "term": "marginal cost",
+        "translationRu": "предельные издержки (MC)",
+        "note": "Уравниваются с предельной выручкой MR для максимизации прибыли."
+      }
+    ]
+  },
+  {
+    "id": "ec-035-v1",
+    "subject": "economics",
+    "topicNumber": 11,
+    "topic": "Market Models",
+    "conceptId": "ec-t11-market-structures-compare",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-market-structures",
+    "difficulty": 2,
+    "sourceRef": "MARKET_MODELS.pptx, Slides 4, 8–9; VSFS-micro-BC.pptx, Slides 352, 356",
+    "stem": "Demand for an individual firm's product is a horizontal line P = 10. Which market model applies, and what is the shape of its total revenue (TR) curve?",
+    "stemTranslationRu": "Спрос на продукцию отдельной фирмы представляет собой горизонтальную линию P = 10. Какая это рыночная модель и какова форма кривой общей выручки (TR)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Monopolistic competition; TR is an upward-sloping straight line",
+        "translationRu": "Монополистическая конкуренция; TR — восходящая прямая линия",
+        "isCorrect": false,
+        "whyWrong": "Monopolistic competition has differentiated products, downward-sloping demand, and parabolic TR."
+      },
+      {
+        "id": "b",
+        "text": "Perfect competition; TR is a horizontal line at 10",
+        "translationRu": "Совершенная конкуренция; TR — горизонтальная прямая на уровне 10",
+        "isCorrect": false,
+        "whyWrong": "Price P = 10 is horizontal, whereas total revenue TR = 10Q rises linearly from the origin."
+      },
+      {
+        "id": "c",
+        "text": "Perfect competition; TR = 10Q is an upward-sloping straight line",
+        "translationRu": "Совершенная конкуренция; TR = 10Q — восходящая прямая из начала координат",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "Monopoly; TR is a downward-opening parabola",
+        "translationRu": "Монополия; TR — парабола ветвями вниз",
+        "isCorrect": false,
+        "whyWrong": "A monopoly faces downward-sloping market demand, never a horizontal line P = 10."
+      }
+    ],
+    "explanation": "A flat (perfectly elastic) firm demand curve P = 10 occurs only in perfect competition (many small sellers of a homogeneous product). Because P is constant, TR = 10Q is a straight line from the origin.",
+    "svgDiagram": {
+      "type": "perfect-competition",
+      "title": "Individual Firm Demand Curve (P = 10)",
+      "curveShift": "none",
+      "caption": "In perfect competition, firm demand is horizontal at P = MR = 10, so TR = 10Q grows linearly."
+    },
+    "glossaryTerms": [
+      {
+        "term": "Perfect competition",
+        "translationRu": "совершенная конкуренция",
+        "note": "Модель рынка с однородным продуктом и множеством мелких фирм."
+      },
+      {
+        "term": "total revenue",
+        "translationRu": "общая выручка (TR)",
+        "note": "Произведение цены товара на объём продаж (P × Q)."
+      }
+    ]
+  },
+  {
+    "id": "ec-035-v2",
+    "subject": "economics",
+    "topicNumber": 11,
+    "topic": "Market Models",
+    "conceptId": "ec-t11-market-structures-compare",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-market-structures",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 10 & Annex 1 (Version B Q8); VSFS-micro-BC.pptx, Slides 353–354",
+    "stem": "How does an oligopoly (like banks or mobile operators) mainly differ from monopolistic competition (like restaurants or cafés)?",
+    "stemTranslationRu": "Чем олигополия (например, банки или мобильные операторы) главным образом отличается от монополистической конкуренции (например, рестораны или кафе)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Oligopolies are price takers, while restaurants are price makers",
+        "translationRu": "Олигополии — ценополучатели, а рестораны — ценообразователи",
+        "isCorrect": false,
+        "whyWrong": "Firms in both models face downward-sloping demand curves and act as price makers."
+      },
+      {
+        "id": "b",
+        "text": "Oligopoly has one seller, while monopolistic competition has two",
+        "translationRu": "В олигополии один продавец, а в монополистической конкуренции — два",
+        "isCorrect": false,
+        "whyWrong": "One seller is a monopoly; oligopoly has a few firms and monopolistic competition has many."
+      },
+      {
+        "id": "c",
+        "text": "Monopolistic competition sells identical goods with zero switching costs",
+        "translationRu": "В монополистической конкуренции товары идентичны без издержек переключения",
+        "isCorrect": false,
+        "whyWrong": "Restaurants differentiate by location and quality, unlike perfect competition."
+      },
+      {
+        "id": "d",
+        "text": "Oligopoly has few firms behind high barriers to entry, not many",
+        "translationRu": "В олигополии мало фирм за высокими барьерами входа, а не много",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Both structures feature differentiated products and downward-sloping firm demand. However, monopolistic competition has many firms and easy entry, whereas oligopoly has only a few firms protected by high capital or legal barriers to entry.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "oligopoly",
+        "translationRu": "олигополия",
+        "note": "Рыночная структура с несколькими крупными взаимозависимыми фирмами."
+      },
+      {
+        "term": "monopolistic competition",
+        "translationRu": "монополистическая конкуренция",
+        "note": "Рынок со множеством продавцов дифференцированного продукта."
+      },
+      {
+        "term": "barriers to entry",
+        "translationRu": "барьеры входа на рынок",
+        "note": "Высокие капитальные или лицензионные препятствия для новых конкурентов."
+      }
+    ]
+  },
+  {
+    "id": "ec-036-v1",
+    "subject": "economics",
+    "topicNumber": 11,
+    "topic": "Market Models",
+    "conceptId": "ec-t11-monopoly-causes-dwl",
+    "variantIndex": 1,
+    "examTier": "foundational_support",
+    "format": "mcq",
+    "confusionGroup": "ec-market-structures",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slides 355, 359–360; MARKET_MODELS.pptx, Slide 7",
+    "stem": "What are the four main causes of monopoly, and why does a single-price monopoly create a deadweight loss (DWL)?",
+    "stemTranslationRu": "Каковы четыре основные причины монополии и почему монополия с единой ценой создаёт безвозвратные потери (DWL)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Unique input, innovation, natural monopoly, or legal monopoly; P* > MC",
+        "translationRu": "Уникальный ресурс, инновация, естественная или законная монополия; P* > MC",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "Only natural monopoly causes monopoly, and DWL comes from P* < MC",
+        "translationRu": "Только естественная монополия создаёт монополию, а DWL от P* < MC",
+        "isCorrect": false,
+        "whyWrong": "There are four causes, and a monopolist restricts output below the competitive level rather than overproducing."
+      },
+      {
+        "id": "c",
+        "text": "Free entry and flat demand cause monopoly; DWL equals producer surplus",
+        "translationRu": "Свободный вход и плоский спрос создают монополию; DWL равна излишку производителя",
+        "isCorrect": false,
+        "whyWrong": "Free entry describes perfect competition, and DWL is the lost surplus triangle on unproduced units."
+      },
+      {
+        "id": "d",
+        "text": "High consumer incomes cause monopoly, and DWL appears only during losses",
+        "translationRu": "Высокие доходы создают монополию, а DWL возникает только при убытках",
+        "isCorrect": false,
+        "whyWrong": "Monopolies create DWL while earning positive profits because MR = MC leads to P* > MC."
+      }
+    ],
+    "explanation": "Monopoly arises from a unique resource, unique innovation, natural monopoly (network utilities), or legislative monopoly. Setting MR = MC restricts output below the competitive level so P* > MC, creating a deadweight loss.",
+    "svgDiagram": {
+      "type": "monopoly",
+      "title": "Monopoly Cost and Revenue Curves",
+      "curveShift": "none",
+      "caption": "Cutting output below the competitive level keeps P* > MC and creates a deadweight loss (DWL) triangle."
+    },
+    "glossaryTerms": [
+      {
+        "term": "natural monopoly",
+        "translationRu": "естественная монополия",
+        "note": "Отрасль (например, электросети или водопровод), где один поставщик эффективнее нескольких."
+      },
+      {
+        "term": "deadweight loss",
+        "translationRu": "безвозвратные потери общества (DWL)",
+        "note": "Потерянный суммарный излишек из-за несостоявшихся взаимовыгодных сделок."
+      }
+    ]
+  },
+  {
+    "id": "ec-037-v1",
+    "subject": "economics",
+    "topicNumber": 12,
+    "topic": "General Equilibrium Theory",
+    "conceptId": "ec-t12-edgeworth-contract-curve",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 12 (Contract Curve); General_Equilibrium.pptx, Slides 12–15",
+    "stem": "In the Edgeworth box allocating fixed labour and land between cotton and rice, what defines the contract curve?",
+    "stemTranslationRu": "Что определяет контрактную кривую в ящике Эджуорта при распределении фиксированных труда и земли между хлопком и рисом?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The outer edges of the box where at least one input stays idle",
+        "translationRu": "Внешние границы ящика, где хотя бы один фактор простаивает",
+        "isCorrect": false,
+        "whyWrong": "Every point in the Edgeworth box represents full use of both total factor stocks."
+      },
+      {
+        "id": "b",
+        "text": "Tangency points of cotton and rice isoquants (Pareto-efficient)",
+        "translationRu": "Точки касания изоквант хлопка и риса (Парето-эффективные точки)",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "text": "All interior points where cotton and rice isoquants cross cleanly",
+        "translationRu": "Все внутренние точки пересечения изоквант хлопка и риса",
+        "isCorrect": false,
+        "whyWrong": "Crossing isoquants leave a lens of Pareto improvements; efficiency requires tangency."
+      },
+      {
+        "id": "d",
+        "text": "Only the exact midpoint splitting labour and land 50/50",
+        "translationRu": "Только центральная точка, делящая труд и землю ровно 50/50",
+        "isCorrect": false,
+        "whyWrong": "The contract curve is an entire curve of efficient points running from corner to corner."
+      }
+    ],
+    "explanation": "The contract curve connects all points inside the Edgeworth box where cotton and rice isoquants are tangent (equal MRTS). Every point on it is Pareto-efficient.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "Edgeworth box",
+        "translationRu": "ящик Эджуорта",
+        "note": "Диаграмма распределения фиксированных запасов двух ресурсов между двумя отраслями."
+      },
+      {
+        "term": "contract curve",
+        "translationRu": "контрактная (договорная) кривая",
+        "note": "Геометрическое место точек общего равновесия в ящике Эджуорта."
+      }
+    ]
+  },
+  {
+    "id": "ec-037-v2",
+    "subject": "economics",
+    "topicNumber": 12,
+    "topic": "General Equilibrium Theory",
+    "conceptId": "ec-t12-edgeworth-contract-curve",
+    "variantIndex": 2,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 12 (Contract Curve); General_Equilibrium.pptx, Slides 13, 16",
+    "stem": "Why is the curve of Pareto-efficient points in the Edgeworth box called the 'contract curve'?",
+    "stemTranslationRu": "Почему кривая Парето-эффективных точек в ящике Эджуорта называется «контрактной кривой»?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Moving onto the curve always lowers output in one industry",
+        "translationRu": "Переход на эту кривую всегда снижает выпуск одной из отраслей",
+        "isCorrect": false,
+        "whyWrong": "Moving from an off-curve point onto the contract curve can raise output of one or both goods."
+      },
+      {
+        "id": "b",
+        "text": "Off-curve points have smaller total stocks of labour and land",
+        "translationRu": "Точки вне кривой располагают меньшим запасом труда и земли",
+        "isCorrect": false,
+        "whyWrong": "Total stocks are identical throughout the box; off-curve points simply misallocate inputs."
+      },
+      {
+        "id": "c",
+        "text": "Voluntary contracts move producers from inefficient points onto it",
+        "translationRu": "Добровольные договоры перемещают производителей из неэффективных точек на неё",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "text": "Government planning contracts freeze all inputs at their initial split",
+        "translationRu": "Государственные плановые контракты замораживают ресурсы в исходной пропорции",
+        "isCorrect": false,
+        "whyWrong": "Market labour and land contracts move resources away from inefficient points toward tangency."
+      }
+    ],
+    "explanation": "Starting from any inefficient off-curve point where isoquants cross, voluntary labour and land contracts reallocate inputs until isoquants are tangent along the contract curve.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "contract curve",
+        "translationRu": "контрактная кривая",
+        "note": "Кривая эффективных распределений факторов производства между двумя благами."
+      },
+      {
+        "term": "Pareto-efficient",
+        "translationRu": "Парето-эффективный",
+        "note": "Исключающий увеличение выпуска одного товара без сокращения другого."
+      }
+    ]
+  },
+  {
+    "id": "ec-038-v1",
+    "subject": "economics",
+    "topicNumber": 12,
+    "topic": "General Equilibrium Theory",
+    "conceptId": "ec-t12-ppf-idle-resources",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "mcq",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "BC-textbook.docx, Ch. 12; VSFS-micro-BC.pptx, Slides 380, 386; General_Equilibrium.pptx, Slide 17",
+    "stem": "Mapping the contract curve into output space gives the Production Possibility Frontier (PPF). In which two cases does an economy produce strictly inside its PPF?",
+    "stemTranslationRu": "Перенос контрактной кривой в пространство выпусков даёт кривую производственных возможностей (PPF). В каких двух случаях экономика производит строго внутри своей PPF?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only when unemployment exists, since full employment guarantees PPF",
+        "translationRu": "Только при безработице, так как полная занятость гарантирует выход на PPF",
+        "isCorrect": false,
+        "whyWrong": "Full employment is not sufficient if inputs are misallocated off the contract curve."
+      },
+      {
+        "id": "b",
+        "text": "When the economy accumulates capital or adopts better technology",
+        "translationRu": "Когда экономика накапливает капитал или внедряет новые технологии",
+        "isCorrect": false,
+        "whyWrong": "More capital or better technology shifts the entire PPF outward."
+      },
+      {
+        "id": "c",
+        "text": "Whenever society trades off houses for more roads along the PPF",
+        "translationRu": "Когда общество меняет выпуск домов на дороги вдоль самой PPF",
+        "isCorrect": false,
+        "whyWrong": "Moving along the PPF stays fully efficient."
+      },
+      {
+        "id": "d",
+        "text": "When some inputs are idle or misallocated off the contract curve",
+        "translationRu": "Когда часть ресурсов простаивает или распределена вне контрактной кривой",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Operating on the PPF requires both full employment of inputs AND efficient allocation on the contract curve. Either idle resources or misallocated inputs leave output strictly inside the PPF.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "Production Possibility Frontier",
+        "translationRu": "кривая производственных возможностей (PPF)",
+        "note": "Граница максимальных комбинаций выпуска двух благ при данных ресурсах."
+      },
+      {
+        "term": "idle",
+        "translationRu": "простаивающие (незадействованные)",
+        "note": "Безработный труд или пустующая земля."
+      }
+    ]
+  },
+  {
+    "id": "ec-038-v2",
+    "subject": "economics",
+    "topicNumber": 12,
+    "topic": "General Equilibrium Theory",
+    "conceptId": "ec-t12-ppf-idle-resources",
+    "variantIndex": 2,
+    "examTier": "foundational_support",
+    "format": "true_false_justify",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slide 386; BC-textbook.docx, Ch. 12",
+    "stem": "True or False: Full employment of all workers and full use of all land is a sufficient condition for an economy to operate on its Production Possibility Frontier (PPF).",
+    "stemTranslationRu": "Верно или неверно: полная занятость работников и полное использование земли являются достаточным условием работы экономики на кривой производственных возможностей (PPF).",
+    "options": [
+      {
+        "id": "a",
+        "text": "False — full employment is necessary, not sufficient, if inputs are misallocated",
+        "translationRu": "Неверно — полная занятость необходима, но не достаточна при неэффективном распределении",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "True — zero idle labour and land automatically puts output on the PPF",
+        "translationRu": "Верно — отсутствие простоя труда и земли автоматически выводит выпуск на PPF",
+        "isCorrect": false,
+        "whyWrong": "Even with zero idle inputs, an allocation off the contract curve produces inside the PPF."
+      }
+    ],
+    "explanation": "Full employment is necessary but NOT sufficient for maximum production. To reach the PPF, resources must also be allocated efficiently along the contract curve.",
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "Full employment",
+        "translationRu": "полная занятость",
+        "note": "Полное вовлечение наличных трудовых и земельных ресурсов в производство."
+      },
+      {
+        "term": "Production Possibility Frontier",
+        "translationRu": "кривая производственных возможностей (PPF)",
+        "note": "Отображение контрактной кривой в координатах двух конечных продуктов."
+      }
+    ]
+  },
+  {
+    "id": "ec-039-v1",
+    "subject": "economics",
+    "topicNumber": 12,
+    "topic": "General Equilibrium Theory",
+    "conceptId": "ec-t12-edgeworth-box-allocation",
+    "variantIndex": 1,
+    "examTier": "exam_direct",
+    "format": "case_or_calc",
+    "confusionGroup": "ec-utility-choice",
+    "difficulty": 2,
+    "sourceRef": "VSFS-micro-BC.pptx, Slide 381; General_Equilibrium.pptx, Slide 18 (Farm Box Exercise)",
+    "stem": "A farm has 5 workers working 8 hours per day and 60 km² of land to grow corn and potatoes. Under full employment in an Edgeworth box, if corn uses 15 labour-hours, how many labour-hours remain for potatoes?",
+    "stemTranslationRu": "На ферме 5 работников работают по 8 часов в день на 60 км² земли, выращивая кукурузу и картофель. При полной занятости в ящике Эджуорта, если кукуруза занимает 15 человеко-часов, сколько человеко-часов остаётся на картофель?",
+    "options": [
+      {
+        "id": "a",
+        "text": "25 labour-hours",
+        "translationRu": "25 человеко-часов",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "text": "45 labour-hours",
+        "translationRu": "45 человеко-часов",
+        "isCorrect": false,
+        "whyWrong": "45 subtracts 15 from 60 km² of land instead of subtracting from 40 total labour-hours."
+      },
+      {
+        "id": "c",
+        "text": "40 labour-hours",
+        "translationRu": "40 человеко-часов",
+        "isCorrect": false,
+        "whyWrong": "40 labour-hours (5 × 8) is the total width of the Edgeworth box before subtracting corn's 15 hours."
+      },
+      {
+        "id": "d",
+        "text": "15 labour-hours",
+        "translationRu": "15 человеко-часов",
+        "isCorrect": false,
+        "whyWrong": "15 labour-hours are used on corn, leaving 40 − 15 = 25 labour-hours for potatoes."
+      }
+    ],
+    "explanation": "Total daily labour (the width of the Edgeworth box) is 5 × 8 = 40 labour-hours (and height is 60 km² of land). With 15 labour-hours in corn, full employment leaves 40 − 15 = 25 labour-hours for potatoes.",
+    "numericAnswer": 25,
+    "numericTolerance": 0.01,
+    "numericUnit": "labour-hours",
+    "inputPrompt": "Labour-hours for potatoes",
+    "workedSteps": [
+      {
+        "stepTitle": "Compute total daily labour-hours (box width)",
+        "prompt": "Multiply 5 workers by 8 hours per day.",
+        "solution": "Total labour = 5 × 8 = 40 labour-hours."
+      },
+      {
+        "stepTitle": "Subtract corn's labour-hours",
+        "prompt": "Compute 40 − 15.",
+        "solution": "Potatoes receive 40 − 15 = 25 labour-hours."
+      }
+    ],
+    "svgDiagram": null,
+    "glossaryTerms": [
+      {
+        "term": "Edgeworth box",
+        "translationRu": "ящик Эджуорта",
+        "note": "Ширина и высота ящика равны общим запасам двух факторов производства."
+      },
+      {
+        "term": "labour-hours",
+        "translationRu": "человеко-часы",
+        "note": "Произведение численности работников на число рабочих часов."
+      }
+    ]
+  }
+]
