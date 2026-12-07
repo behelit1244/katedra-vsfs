@@ -10,8 +10,10 @@ import {
   Flame,
   Play,
   RefreshCw,
+  RotateCcw,
   Sparkles,
   Target,
+  X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getGradeBadgeStyle, getGradeVerdict, SUBJECT_LIST, SUBJECTS } from '../data/subjects';
@@ -27,6 +29,9 @@ export const DashboardScreen: React.FC = () => {
     streak,
     setScreen,
     startSession,
+    savedSession,
+    resumeSavedSession,
+    discardSavedSession,
     updateExamDate,
     syncStatus,
     user,
@@ -127,6 +132,49 @@ export const DashboardScreen: React.FC = () => {
           )}
         </button>
       </header>
+
+      {/* Unfinished Session Auto-Resume Banner (appears ONLY when a session was interrupted) */}
+      {savedSession && savedSession.questionIds.length > 0 && (
+        <section className="rounded-2xl border border-amber-500/40 bg-amber-500/[0.07] p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-fade-scale">
+          <div className="flex items-start sm:items-center gap-3 min-w-0">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-300">
+              <RotateCcw className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                Continue Where You Left Off
+              </div>
+              <div className="text-sm font-medium text-ink truncate">
+                {savedSession.config.title} ·{' '}
+                <span className="font-mono text-xs text-ink-muted">
+                  Question {Math.min(savedSession.currentIndex + 1, savedSession.questionIds.length)}/
+                  {savedSession.questionIds.length}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={resumeSavedSession}
+              className="inline-flex min-h-[40px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-paper hover:opacity-90"
+            >
+              <Play className="h-3.5 w-3.5 fill-current" />
+              <span>Resume</span>
+            </button>
+            <button
+              type="button"
+              onClick={discardSavedSession}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-paper-border bg-paper-card text-ink-muted hover:text-ink"
+              title="Discard saved session"
+              aria-label="Discard saved session"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* Today's Plan + Mistakes Pool Hero Strip */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -306,22 +354,35 @@ export const DashboardScreen: React.FC = () => {
                       <div className="text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
                         If Exam Tomorrow
                       </div>
-                      <div className="mt-1 flex items-center gap-1.5">
-                        <span
-                          className={`inline-flex h-6 min-w-[26px] shrink-0 items-center justify-center rounded-md border px-1.5 font-mono text-xs font-bold ${getGradeBadgeStyle(
-                            stats.predictedGrade
-                          )}`}
-                        >
-                          {stats.predictedGrade}
-                        </span>
-                        <span className="text-[11px] font-medium text-ink truncate">
-                          {verdict.shortLabel}
-                        </span>
-                      </div>
-                      {stats.accuracyRatio !== null && (
-                        <div className="mt-0.5 font-mono text-[10px] text-ink-faint tabular-nums">
-                          Accuracy {Math.round(stats.accuracyRatio * 100)}%
-                        </div>
+                      {stats.isCalibrated ? (
+                        <>
+                          <div className="mt-1 flex items-center gap-1.5">
+                            <span
+                              className={`inline-flex h-6 min-w-[26px] shrink-0 items-center justify-center rounded-md border px-1.5 font-mono text-xs font-bold ${getGradeBadgeStyle(
+                                stats.predictedGrade
+                              )}`}
+                            >
+                              {stats.predictedGrade}
+                            </span>
+                            <span className="text-[11px] font-medium text-ink truncate">
+                              {verdict.shortLabel}
+                            </span>
+                          </div>
+                          {stats.accuracyRatio !== null && (
+                            <div className="mt-0.5 font-mono text-[10px] text-ink-faint tabular-nums">
+                              Current form {Math.round(stats.accuracyRatio * 100)}%
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <div className="mt-1 font-mono text-xs font-semibold text-ink tabular-nums">
+                            Calibrating ({stats.answeredQuestionsCount}/{stats.calibrationTarget})
+                          </div>
+                          <div className="mt-0.5 text-[10px] text-ink-faint truncate">
+                            Answer {stats.calibrationTarget - stats.answeredQuestionsCount} more Q
+                          </div>
+                        </>
                       )}
                     </div>
 

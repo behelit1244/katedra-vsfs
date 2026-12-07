@@ -6,9 +6,11 @@ import {
   BookOpen,
   Calculator,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Eye,
   EyeOff,
+  Flag,
   Keyboard,
   Languages,
   Layers,
@@ -20,12 +22,20 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { QUESTION_MAP } from '../data';
 import { getGradeBadgeStyle, getGradeVerdict, predictVsfsGrade, SUBJECTS } from '../data/subjects';
 import { buildSessionQueue, shuffleOptions } from '../lib/engine';
+import { CalcScratchpadPopover } from '../components/CalcScratchpadPopover';
 import { InlineTranslatableText } from '../components/InlineTranslatableText';
 import { EconomicsDiagram } from '../components/EconomicsDiagram';
 import { WorkedStepsCard } from '../components/WorkedStepsCard';
-import { ConfidenceLevel, Question, QuestionOption, VsfsGrade } from '../types';
+import {
+  ConfidenceLevel,
+  ExamQuestionDraft,
+  Question,
+  QuestionOption,
+  VsfsGrade,
+} from '../types';
 
 interface AnsweredEntry {
   question: Question;
@@ -56,8 +66,12 @@ function parseNumericAnswer(raw: string): number {
   return parseFloat(cleaned);
 }
 
+function hasNumericAnswer(question?: Question): question is Question & { numericAnswer: number } {
+  return typeof question?.numericAnswer === 'number' && Number.isFinite(question.numericAnswer);
+}
+
 function formatExpectedNumeric(question: Question): string {
-  if (question.numericAnswer === undefined) return '';
+  if (!hasNumericAnswer(question)) return '';
   return question.numericUnit
     ? `${question.numericAnswer} ${question.numericUnit}`
     : String(question.numericAnswer);
@@ -66,6 +80,8 @@ function formatExpectedNumeric(question: Question): string {
 export const StudyCockpitScreen: React.FC = () => {
   const {
     activeSession,
+    resumingSession,
+    saveActiveSessionSnapshot,
     startSession,
     exitSession,
     progressMap,
@@ -75,41 +91,6 @@ export const StudyCockpitScreen: React.FC = () => {
     recordCompletedSession,
   } = useApp();
 
-  // Build initial queue once when entering session
-  const [queue, setQueue] = useState<Question[]>(() => {
-    if (!activeSession) return [];
-    return buildSessionQueue(activeSession, progressMap, settings.swapThreshold);
-  });
-
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
-  const [numericInput, setNumericInput] = useState('');
-  const [submittedNumericText, setSubmittedNumericText] = useState('');
-  const [submittedNumericCorrect, setSubmittedNumericCorrect] = useState(false);
-  const [fallbackToMcq, setFallbackToMcq] = useState(false);
-  const [confidence, setConfidence] = useState<ConfidenceLevel | undefined>(undefined);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  // Toggles for inline partial translation, Recall-First veil, and Worked Steps (strictly optional -> false by default!)
-  const [highlightTerms, setHighlightTerms] = useState(settings.highlightTermsDefault);
-  const [showStemRu, setShowStemRu] = useState(false);
-  const [revealedOptionRu, setRevealedOptionRu] = useState<Record<string, boolean>>({});
-  const [recallVeilActive, setRecallVeilActive] = useState(
-    activeSession?.mode === 'smart' && settings.recallFirstDefault
-  );
-  const [recallScratchpad, setRecallScratchpad] = useState('');
-  const [recallRubricRevealed, setRecallRubricRevealed] = useState(false);
-  const [showWorkedSteps, setShowWorkedSteps] = useState(false);
-
-  // Re-queued notification for Successive Relearning
-  const [requeuedNotice, setRequeuedNotice] = useState(false);
-
-  // Track answered entries for end-of-session summary & Exam Mock delayed review
-  const [answersLog, setAnswersLog] = useState<AnsweredEntry[]>([]);
-  const [sessionFinished, setSessionFinished] = useState(false);
-
-  // Timer (counts down in Exam Mock, tracks duration in all modes)
-  const startedAtRef = useRef<number>(Date.now());
   const examLimitSeconds = useMemo(() => {
     if (!activeSession || activeSession.mode !== 'exam') return 0;
     if (activeSession.subject === 'economics') {
@@ -120,22 +101,130 @@ export const StudyCockpitScreen: React.FC = () => {
     return 30 * 60;
   }, [activeSession]);
 
-  const [secondsLeft, setSecondsLeft] = useState(examLimitSeconds);
+  // Build initial queue once when entering session (or restore from resumingSession!)
+  const [queue, setQueue] = useState<Question[]>(() => {
+    if (!activeSession) return [];
+    if (resumingSession && resumingSession.questionIds.length > 0) {
+      const restored = resumingSession.questionIds
+        .map((id) => QUESTION_MAP[id])
+        .filter((q): q is Question => Boolean(q));
+      if (restored.length > 0) return restored;
+    }
+    return buildSessionQueue(activeSession, progressMap, settings.swapThreshold);
+  });
+
+  const [currentIndex, setCurrentIndex] = useState<number>(() => {
+    if (resumingSession && resumingSession.questionIds.length > 0) {
+      return Math.min(resumingSession.currentIndex, resumingSession.questionIds.length - 1);
+    }
+    return 0;
+  });
+
+  const [examDrafts, setExamDrafts] = useState<Record<string, ExamQuestionDraft>>(
+    () => resumingSession?.examDrafts ?? {}
+  );
+  const [examGridOpen, setExamGridOpen] = useState(false);
+
+  const initialQ = queue[currentIndex];
+  const initialDraft = initialQ ? resumingSession?.examDrafts?.[initialQ.id] : undefined;
+
+  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(
+    initialDraft?.selectedOptionId ?? null
+  );
+  const [numericInput, setNumericInput] = useState(initialDraft?.numericInput ?? '');
+  const [submittedNumericText, setSubmittedNumericText] = useState('');
+  const [submittedNumericCorrect, setSubmittedNumericCorrect] = useState(false);
+  const [fallbackToMcq, setFallbackToMcq] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // Invisible distractor strikethrough (right-click or long-press — zero extra UI buttons)
+  const [eliminatedOptions, setEliminatedOptions] = useState<Record<string, boolean>>({});
+  const longPressTimerRef = useRef<number | null>(null);
+
+  // Toggles for inline partial translation, Recall-First veil, Worked Steps, and contextual Calculator
+  const [highlightTerms, setHighlightTerms] = useState(settings.highlightTermsDefault);
+  const [showStemRu, setShowStemRu] = useState(false);
+  const [revealedOptionRu, setRevealedOptionRu] = useState<Record<string, boolean>>({});
+  const [recallVeilActive, setRecallVeilActive] = useState(
+    activeSession?.mode === 'smart' && settings.recallFirstDefault
+  );
+  const [recallScratchpad, setRecallScratchpad] = useState('');
+  const [recallRubricRevealed, setRecallRubricRevealed] = useState(false);
+  const [showWorkedSteps, setShowWorkedSteps] = useState(false);
+  const [showCalc, setShowCalc] = useState(false);
+
+  // Re-queued notification for Successive Relearning
+  const [requeuedNotice, setRequeuedNotice] = useState(false);
+
+  // Track answered entries for end-of-session summary & Exam Mock delayed review
+  const [answersLog, setAnswersLog] = useState<AnsweredEntry[]>([]);
+  const [sessionFinished, setSessionFinished] = useState(false);
+
+  const startedAtRef = useRef<number>(resumingSession?.startedAtMs ?? Date.now());
+  const [secondsLeft, setSecondsLeft] = useState<number>(() =>
+    resumingSession && resumingSession.secondsLeft > 0
+      ? resumingSession.secondsLeft
+      : examLimitSeconds
+  );
 
   const isExamMode = activeSession?.mode === 'exam';
   const currentQuestion: Question | undefined = queue[currentIndex];
 
-  const isNumericQuestion = currentQuestion?.numericAnswer !== undefined;
+  const isNumericQuestion = hasNumericAnswer(currentQuestion);
   const useNumericCard = isNumericQuestion && !fallbackToMcq;
   const parsedNumeric = useMemo(() => parseNumericAnswer(numericInput), [numericInput]);
   const hasValidNumeric = Number.isFinite(parsedNumeric);
   const canConfirmCurrent = useNumericCard ? hasValidNumeric : Boolean(selectedOptionId);
 
-  // Fisher-Yates shuffle options fresh on every question index
+  // Fisher-Yates shuffle options fresh per question index
   const shuffledOptions: QuestionOption[] = useMemo(() => {
     if (!currentQuestion) return [];
     return shuffleOptions(currentQuestion.options);
   }, [currentQuestion, currentIndex]);
+
+  // Keep examDrafts synced when answering in Exam Mode
+  useEffect(() => {
+    if (!isExamMode || !currentQuestion) return;
+    setExamDrafts((prev) => {
+      const cur = prev[currentQuestion.id] ?? {};
+      const nextSel = selectedOptionId ?? undefined;
+      const nextNum = numericInput || undefined;
+      if (cur.selectedOptionId === nextSel && cur.numericInput === nextNum) return prev;
+      return {
+        ...prev,
+        [currentQuestion.id]: {
+          ...cur,
+          selectedOptionId: nextSel,
+          numericInput: nextNum,
+        },
+      };
+    });
+  }, [isExamMode, currentQuestion, selectedOptionId, numericInput]);
+
+  // Auto-save unfinished session to localStorage so accidental tab reloads never lose your spot
+  const secondsRef = useRef(secondsLeft);
+  secondsRef.current = secondsLeft;
+
+  useEffect(() => {
+    if (!activeSession || sessionFinished || queue.length === 0) return;
+    saveActiveSessionSnapshot({
+      config: activeSession,
+      questionIds: queue.map((q) => q.id),
+      currentIndex,
+      secondsLeft: secondsRef.current,
+      startedAtMs: startedAtRef.current,
+      savedAtIso: new Date().toISOString(),
+      examDrafts: isExamMode ? examDrafts : undefined,
+    });
+  }, [
+    activeSession,
+    sessionFinished,
+    queue,
+    currentIndex,
+    isExamMode,
+    examDrafts,
+    saveActiveSessionSnapshot,
+  ]);
 
   // Finish session helper
   const finishSession = useCallback(
@@ -166,6 +255,61 @@ export const StudyCockpitScreen: React.FC = () => {
     [activeSession, recordCompletedSession]
   );
 
+  // Grade entire Exam Simulator paper at once on Submit or Timer=0 (supports skipping & jumping back)
+  const submitExamPaper = useCallback(() => {
+    if (!activeSession || sessionFinished) return;
+    const finalLog: AnsweredEntry[] = queue.map((q) => {
+      const draft = examDrafts[q.id];
+      const qIsNumeric = hasNumericAnswer(q);
+
+      if (qIsNumeric && draft?.numericInput) {
+        const parsed = parseNumericAnswer(draft.numericInput);
+        const tolerance = q.numericTolerance ?? 0.02;
+        const ok =
+          Number.isFinite(parsed) &&
+          Math.abs(parsed - q.numericAnswer) <= tolerance;
+        const outcome = recordAnswer(q, ok, undefined);
+        return {
+          question: q,
+          selectedOptionId: 'numeric-input',
+          typedNumericValue: draft.numericInput.trim(),
+          isCorrect: ok,
+          isHypercorrectionError: outcome.isHypercorrectionError,
+          justRetired: outcome.justRetired,
+        };
+      }
+
+      if (draft?.selectedOptionId) {
+        const chosen = q.options.find((o) => o.id === draft.selectedOptionId);
+        const ok = Boolean(chosen?.isCorrect);
+        const outcome = recordAnswer(q, ok, undefined);
+        return {
+          question: q,
+          selectedOptionId: draft.selectedOptionId,
+          isCorrect: ok,
+          isHypercorrectionError: outcome.isHypercorrectionError,
+          justRetired: outcome.justRetired,
+        };
+      }
+
+      // Unanswered exam question counts as missed
+      const outcome = recordAnswer(q, false, undefined);
+      return {
+        question: q,
+        selectedOptionId: 'unanswered',
+        typedNumericValue: qIsNumeric ? 'Unanswered' : undefined,
+        isCorrect: false,
+        isHypercorrectionError: outcome.isHypercorrectionError,
+        justRetired: outcome.justRetired,
+      };
+    });
+
+    finishSession(finalLog);
+  }, [activeSession, sessionFinished, queue, examDrafts, recordAnswer, finishSession]);
+
+  const submitExamRef = useRef(submitExamPaper);
+  submitExamRef.current = submitExamPaper;
+
   // Exam countdown timer
   useEffect(() => {
     if (!isExamMode || sessionFinished || queue.length === 0) return;
@@ -173,25 +317,27 @@ export const StudyCockpitScreen: React.FC = () => {
       setSecondsLeft((prev) => {
         if (prev <= 1) {
           window.clearInterval(id);
-          finishSession(answersLog);
+          submitExamRef.current();
           return 0;
         }
         return prev - 1;
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [isExamMode, sessionFinished, queue.length, finishSession, answersLog]);
+  }, [isExamMode, sessionFinished, queue.length]);
 
-  // Reset per-question UI state when advancing (hints ALWAYS false by default!)
-  const resetQuestionUi = useCallback(
-    (nextMode?: string) => {
-      setSelectedOptionId(null);
-      setNumericInput('');
+  // Reset or restore per-question UI state when changing question index
+  const prepareQuestionUi = useCallback(
+    (targetIdx: number, nextMode?: string) => {
+      const nextQ = queue[targetIdx];
+      const draft = isExamMode && nextQ ? examDrafts[nextQ.id] : undefined;
+      setSelectedOptionId(draft?.selectedOptionId ?? null);
+      setNumericInput(draft?.numericInput ?? '');
       setSubmittedNumericText('');
       setSubmittedNumericCorrect(false);
       setFallbackToMcq(false);
-      setConfidence(undefined);
       setIsSubmitted(false);
+      setEliminatedOptions({});
       setShowStemRu(false);
       setRevealedOptionRu({});
       setRecallScratchpad('');
@@ -199,86 +345,105 @@ export const StudyCockpitScreen: React.FC = () => {
       setRequeuedNotice(false);
       setRecallVeilActive(nextMode === 'smart' && settings.recallFirstDefault);
       setShowWorkedSteps(false);
+      setShowCalc(false);
     },
-    [settings.recallFirstDefault]
+    [queue, isExamMode, examDrafts, settings.recallFirstDefault]
   );
 
-  // Confirm / Submit single answer (supports both Direct Numeric Input and MCQ) — IMMEDIATELY PERSISTS!
-  const handleConfirmAnswer = useCallback(() => {
-    if (!currentQuestion || !activeSession) return;
+  const jumpToExamQuestion = useCallback(
+    (targetIdx: number) => {
+      if (targetIdx < 0 || targetIdx >= queue.length) return;
+      setCurrentIndex(targetIdx);
+      prepareQuestionUi(targetIdx, activeSession?.mode);
+      setExamGridOpen(false);
+    },
+    [queue.length, prepareQuestionUi, activeSession?.mode]
+  );
 
-    let isCorrect = false;
-    let entrySelectedId = '';
-    let entryTypedNumeric: string | undefined = undefined;
+  const toggleExamFlag = useCallback(() => {
+    if (!currentQuestion) return;
+    setExamDrafts((prev) => {
+      const cur = prev[currentQuestion.id] ?? {};
+      return {
+        ...prev,
+        [currentQuestion.id]: { ...cur, flagged: !cur.flagged },
+      };
+    });
+  }, [currentQuestion]);
 
-    if (useNumericCard) {
-      if (!hasValidNumeric || currentQuestion.numericAnswer === undefined) return;
-      const tolerance = currentQuestion.numericTolerance ?? 0.02;
-      isCorrect = Math.abs(parsedNumeric - currentQuestion.numericAnswer) <= tolerance;
-      entrySelectedId = 'numeric-input';
-      entryTypedNumeric = numericInput.trim();
-      setSubmittedNumericText(entryTypedNumeric);
-      setSubmittedNumericCorrect(isCorrect);
-    } else {
-      if (!selectedOptionId) return;
-      const chosenOpt = shuffledOptions.find((o) => o.id === selectedOptionId);
-      isCorrect = Boolean(chosenOpt?.isCorrect);
-      entrySelectedId = selectedOptionId;
-    }
+  // Confirm / Submit single answer in Practice Modes (1-tap confidence: 'sure' or 'unsure')
+  const handleConfirmAnswer = useCallback(
+    (chosenConfidence: ConfidenceLevel = 'sure') => {
+      if (!currentQuestion || !activeSession) return;
 
-    // IMMEDIATE PER-ANSWER PERSISTENCE (even if user exits on Q1!)
-    const outcome = recordAnswer(currentQuestion, isCorrect, confidence);
-
-    const entry: AnsweredEntry = {
-      question: currentQuestion,
-      selectedOptionId: entrySelectedId,
-      typedNumericValue: entryTypedNumeric,
-      isCorrect,
-      confidence,
-      isHypercorrectionError: outcome.isHypercorrectionError,
-      justRetired: outcome.justRetired,
-    };
-
-    const updatedLog = [...answersLog, entry];
-    setAnswersLog(updatedLog);
-
-    // In Exam Mock: delayed feedback -> advance right away without revealing answer yet
-    if (isExamMode) {
-      if (currentIndex + 1 >= queue.length) {
-        finishSession(updatedLog);
-      } else {
-        setCurrentIndex((idx) => idx + 1);
-        resetQuestionUi(activeSession.mode);
+      if (isExamMode) {
+        if (currentIndex + 1 >= queue.length) {
+          submitExamPaper();
+        } else {
+          jumpToExamQuestion(currentIndex + 1);
+        }
+        return;
       }
-      return;
-    }
 
-    // In Practice / Mistakes / Interleaved: immediate high-info review
-    setIsSubmitted(true);
+      let isCorrect = false;
+      let entrySelectedId = '';
+      let entryTypedNumeric: string | undefined = undefined;
 
-    // Successive Relearning: if answered wrong, re-append card to end of current session (cap +6 re-queues)
-    if (!isCorrect && queue.length < 24) {
-      setQueue((prev) => [...prev, currentQuestion]);
-      setRequeuedNotice(true);
-    }
-  }, [
-    currentQuestion,
-    activeSession,
-    isExamMode,
-    confidence,
-    useNumericCard,
-    hasValidNumeric,
-    parsedNumeric,
-    numericInput,
-    selectedOptionId,
-    shuffledOptions,
-    recordAnswer,
-    answersLog,
-    currentIndex,
-    queue.length,
-    finishSession,
-    resetQuestionUi,
-  ]);
+      if (useNumericCard) {
+        if (!hasValidNumeric || !hasNumericAnswer(currentQuestion)) return;
+        const tolerance = currentQuestion.numericTolerance ?? 0.02;
+        isCorrect = Math.abs(parsedNumeric - currentQuestion.numericAnswer) <= tolerance;
+        entrySelectedId = 'numeric-input';
+        entryTypedNumeric = numericInput.trim();
+        setSubmittedNumericText(entryTypedNumeric);
+        setSubmittedNumericCorrect(isCorrect);
+      } else {
+        if (!selectedOptionId) return;
+        const chosenOpt = shuffledOptions.find((o) => o.id === selectedOptionId);
+        isCorrect = Boolean(chosenOpt?.isCorrect);
+        entrySelectedId = selectedOptionId;
+      }
+
+      // IMMEDIATE PER-ANSWER PERSISTENCE
+      const outcome = recordAnswer(currentQuestion, isCorrect, chosenConfidence);
+
+      const entry: AnsweredEntry = {
+        question: currentQuestion,
+        selectedOptionId: entrySelectedId,
+        typedNumericValue: entryTypedNumeric,
+        isCorrect,
+        confidence: chosenConfidence,
+        isHypercorrectionError: outcome.isHypercorrectionError,
+        justRetired: outcome.justRetired,
+      };
+
+      setAnswersLog((prev) => [...prev, entry]);
+      setIsSubmitted(true);
+      setShowCalc(false);
+
+      // Successive Relearning: if answered wrong, re-append card to end of current session (cap +6)
+      if (!isCorrect && queue.length < (activeSession.sessionSize ?? 12) + 6) {
+        setQueue((prev) => [...prev, currentQuestion]);
+        setRequeuedNotice(true);
+      }
+    },
+    [
+      currentQuestion,
+      activeSession,
+      isExamMode,
+      currentIndex,
+      queue.length,
+      submitExamPaper,
+      jumpToExamQuestion,
+      useNumericCard,
+      hasValidNumeric,
+      parsedNumeric,
+      numericInput,
+      selectedOptionId,
+      shuffledOptions,
+      recordAnswer,
+    ]
+  );
 
   const handleRecallSelfGrade = useCallback(
     (verdict: 'matched' | 'partial' | 'missed') => {
@@ -291,22 +456,19 @@ export const StudyCockpitScreen: React.FC = () => {
         verdict === 'matched' ? 'sure' : 'unsure'
       );
 
-      const expectedNumText =
-        currentQuestion.numericAnswer !== undefined
-          ? String(currentQuestion.numericAnswer)
-          : undefined;
+      const qHasNum = hasNumericAnswer(currentQuestion);
+      const expectedNumText = qHasNum ? String(currentQuestion.numericAnswer) : undefined;
 
       setAnswersLog((prev) => [
         ...prev,
         {
           question: currentQuestion,
           selectedOptionId: isCorrect ? correctOpt?.id ?? 'a' : 'recall-miss',
-          typedNumericValue:
-            currentQuestion.numericAnswer !== undefined
-              ? isCorrect
-                ? expectedNumText
-                : 'Recall miss'
-              : undefined,
+          typedNumericValue: qHasNum
+            ? isCorrect
+              ? expectedNumText
+              : 'Recall miss'
+            : undefined,
           isCorrect,
           confidence: verdict === 'matched' ? 'sure' : 'unsure',
           isHypercorrectionError: outcome.isHypercorrectionError,
@@ -317,13 +479,13 @@ export const StudyCockpitScreen: React.FC = () => {
       setRecallVeilActive(false);
       setRecallRubricRevealed(false);
       setIsSubmitted(true);
-      if (currentQuestion.numericAnswer !== undefined) {
+      if (qHasNum) {
         setSubmittedNumericText(isCorrect ? expectedNumText ?? '' : 'Recall miss');
         setSubmittedNumericCorrect(isCorrect);
       } else if (isCorrect && correctOpt) {
         setSelectedOptionId(correctOpt.id);
       }
-      if (!isCorrect && queue.length < 24) {
+      if (!isCorrect && queue.length < (activeSession.sessionSize ?? 12) + 6) {
         setQueue((prev) => [...prev, currentQuestion]);
         setRequeuedNotice(true);
       }
@@ -336,12 +498,13 @@ export const StudyCockpitScreen: React.FC = () => {
     if (currentIndex + 1 >= queue.length) {
       finishSession(answersLog);
     } else {
-      setCurrentIndex((idx) => idx + 1);
-      resetQuestionUi(activeSession.mode);
+      const nextIdx = currentIndex + 1;
+      setCurrentIndex(nextIdx);
+      prepareQuestionUi(nextIdx, activeSession.mode);
     }
-  }, [activeSession, currentIndex, queue.length, finishSession, answersLog, resetQuestionUi]);
+  }, [activeSession, currentIndex, queue.length, finishSession, answersLog, prepareQuestionUi]);
 
-  // Desktop keyboard shortcuts: 1-4 select option, Space/Enter confirm or next, T toggle term highlights
+  // Desktop keyboard shortcuts: 1-4 select, Enter/Space confirm (Sure), Shift+Enter confirm (Unsure), T toggle terms
   useEffect(() => {
     if (sessionFinished || !currentQuestion) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -353,7 +516,6 @@ export const StudyCockpitScreen: React.FC = () => {
           target.isContentEditable);
 
       if (isTypingField) {
-        // Allow Enter when already submitted (e.g., if focus lingered on disabled input)
         if (isSubmitted && target.tagName === 'INPUT' && e.key === 'Enter') {
           e.preventDefault();
           handleNextQuestion();
@@ -380,13 +542,15 @@ export const StudyCockpitScreen: React.FC = () => {
           const num = Number(e.key);
           if (num >= 1 && num <= shuffledOptions.length) {
             e.preventDefault();
-            setSelectedOptionId(shuffledOptions[num - 1].id);
+            const optId = shuffledOptions[num - 1].id;
+            setEliminatedOptions((prev) => ({ ...prev, [optId]: false }));
+            setSelectedOptionId(optId);
             return;
           }
         }
         if ((e.key === 'Enter' || e.key === ' ') && canConfirmCurrent) {
           e.preventDefault();
-          handleConfirmAnswer();
+          handleConfirmAnswer(e.shiftKey ? 'unsure' : 'sure');
         }
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -444,12 +608,11 @@ export const StudyCockpitScreen: React.FC = () => {
     const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
     const hcCount = answersLog.filter((a) => a.isHypercorrectionError).length;
     const grade: VsfsGrade =
-      activeSession.subject !== 'all' && total > 0
+      activeSession.subject !== 'all' && total > 0 && (isExamMode || total >= 5)
         ? predictVsfsGrade(activeSession.subject, correct / total)
         : '—';
     const verdict = getGradeVerdict(grade);
 
-    // Weakest 1-2 topics from this session (topics with at least 1 wrong answer)
     const topicMissMap = new Map<
       number,
       { topicNumber: number; title: string; wrong: number; total: number }
@@ -472,7 +635,6 @@ export const StudyCockpitScreen: React.FC = () => {
       .slice(0, 2);
     const weakSessionTopicNums = weakSessionTopics.map((t) => t.topicNumber);
 
-    // Sort review items: High-Confidence Mistakes -> Other Mistakes -> Correct
     const sortedReview = [...answersLog].sort((a, b) => {
       const score = (x: AnsweredEntry) =>
         x.isHypercorrectionError ? 3 : !x.isCorrect ? 2 : 1;
@@ -499,7 +661,7 @@ export const StudyCockpitScreen: React.FC = () => {
             {grade !== '—' && (
               <div className="text-center">
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
-                  VŠFS Forecast
+                  {isExamMode ? 'Mock Grade' : 'Session Score'}
                 </div>
                 <div
                   className={`mt-1 inline-flex h-12 w-12 items-center justify-center rounded-xl border font-mono text-xl font-bold ${getGradeBadgeStyle(
@@ -533,7 +695,6 @@ export const StudyCockpitScreen: React.FC = () => {
             </div>
           </div>
 
-          {/* Weak Topics Debrief + 1-Click Gap Closer */}
           {weakSessionTopics.length > 0 && (
             <div className="mt-5 rounded-xl border border-amber-500/35 bg-amber-500/[0.06] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -593,7 +754,6 @@ export const StudyCockpitScreen: React.FC = () => {
           </div>
         </div>
 
-        {/* Detailed Review List (Hypercorrection sorted first!) */}
         <div className="space-y-3">
           <h2 className="font-editorial text-xl font-medium text-ink">
             Answer Debrief {hcCount > 0 ? '(High-Confidence Mistakes first!)' : ''}
@@ -728,14 +888,31 @@ export const StudyCockpitScreen: React.FC = () => {
   const subjectMeta = SUBJECTS[currentQuestion.subject];
   const currentProg = progressMap[currentQuestion.id];
   const currentCorrectCount = currentProg?.correctCount ?? 0;
+  const alreadyInMistakes = Boolean(currentProg?.inMistakePool);
   const swapMax = settings.swapThreshold;
-  const progressPct = Math.round(((currentIndex + (isSubmitted ? 1 : 0)) / queue.length) * 100);
+
+  const examAnsweredCount = isExamMode
+    ? queue.filter((q) => {
+        const d = examDrafts[q.id];
+        return Boolean(d?.selectedOptionId || (d?.numericInput && d.numericInput.trim()));
+      }).length
+    : 0;
+  const currentExamFlagged = Boolean(isExamMode && examDrafts[currentQuestion.id]?.flagged);
+
+  const progressPct = isExamMode
+    ? Math.round((examAnsweredCount / queue.length) * 100)
+    : Math.round(((currentIndex + (isSubmitted ? 1 : 0)) / queue.length) * 100);
   const wrongTrapOptions = currentQuestion.options.filter((o) => !o.isCorrect && o.whyWrong);
 
   const formatTimer = (sec: number) => {
     const m = Math.floor(sec / 60);
     const s = sec % 60;
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  const toggleOptionEliminated = (optId: string) => {
+    if (isSubmitted) return;
+    setEliminatedOptions((prev) => ({ ...prev, [optId]: !prev[optId] }));
   };
 
   return (
@@ -752,12 +929,26 @@ export const StudyCockpitScreen: React.FC = () => {
             <span>Exit</span>
           </button>
 
-          <div className="flex-1 max-w-xs sm:max-w-sm">
+          <div className="min-w-0 flex-1 max-w-xs sm:max-w-sm">
             <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted mb-1 tabular-nums">
               <span className="truncate">{activeSession.title}</span>
-              <span>
-                {currentIndex + 1}/{queue.length}
-              </span>
+              {isExamMode ? (
+                <button
+                  type="button"
+                  onClick={() => setExamGridOpen((v) => !v)}
+                  className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 font-semibold text-ink hover:bg-paper-subtle transition-colors"
+                  title="Jump to any exam question"
+                >
+                  <span>
+                    {currentIndex + 1}/{queue.length}
+                  </span>
+                  <ChevronDown className="h-3 w-3" />
+                </button>
+              ) : (
+                <span>
+                  {currentIndex + 1}/{queue.length}
+                </span>
+              )}
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-paper-border">
               <div
@@ -796,6 +987,57 @@ export const StudyCockpitScreen: React.FC = () => {
             </button>
           </div>
         </div>
+
+        {/* Collapsible Exam Simulator Question Grid (ONLY opens on click in Exam Mode) */}
+        {isExamMode && examGridOpen && (
+          <div className="border-t border-paper-border bg-paper-card px-4 sm:px-6 py-3.5 animate-fade-scale">
+            <div className="mx-auto max-w-3xl space-y-3">
+              <div className="flex items-center justify-between text-xs text-ink-muted">
+                <span>
+                  Answered <strong className="font-mono text-ink">{examAnsweredCount}</strong> of{' '}
+                  <strong className="font-mono text-ink">{queue.length}</strong> · Jump to any item
+                </span>
+                <button
+                  type="button"
+                  onClick={submitExamPaper}
+                  className="rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-paper hover:opacity-90"
+                >
+                  Submit Exam Now
+                </button>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {queue.map((q, idx) => {
+                  const d = examDrafts[q.id];
+                  const answered = Boolean(
+                    d?.selectedOptionId || (d?.numericInput && d.numericInput.trim())
+                  );
+                  const flagged = Boolean(d?.flagged);
+                  const isCurrent = idx === currentIndex;
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => jumpToExamQuestion(idx)}
+                      className={`relative flex h-9 w-9 items-center justify-center rounded-lg border font-mono text-xs font-semibold transition-all ${
+                        isCurrent
+                          ? 'border-ink ring-2 ring-ink/20 bg-paper-subtle text-ink'
+                          : answered
+                          ? 'border-emerald-600/40 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200'
+                          : 'border-paper-border bg-paper text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {idx + 1}
+                      {flagged && (
+                        <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-amber-500" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Main Question Canvas */}
@@ -825,7 +1067,6 @@ export const StudyCockpitScreen: React.FC = () => {
             )}
           </div>
 
-          {/* Mastery Progress Dots (● ● ○ 2/3) */}
           <div
             className="inline-flex items-center gap-2 rounded-full border border-paper-border bg-paper-card px-3 py-1"
             title={`Answer correctly ${swapMax} times to master this question and unlock a fresh variation`}
@@ -853,7 +1094,6 @@ export const StudyCockpitScreen: React.FC = () => {
           <div className="flex items-start justify-between gap-3">
             <div className="text-xs font-medium text-ink-faint">{currentQuestion.topic}</div>
             <div className="flex items-center gap-1.5 shrink-0">
-              {/* Toggle partial RU translation of ONLY the question stem */}
               <button
                 type="button"
                 onClick={() => setShowStemRu((v) => !v)}
@@ -889,7 +1129,7 @@ export const StudyCockpitScreen: React.FC = () => {
             </div>
           </div>
 
-          {/* Stem with LingQ/Kindle Inline Partial Translation */}
+          {/* Stem with Inline Partial Translation */}
           <h2 className="mt-3 font-editorial text-xl sm:text-[23px] font-normal leading-[1.48] text-ink">
             <InlineTranslatableText
               text={currentQuestion.stem}
@@ -899,14 +1139,12 @@ export const StudyCockpitScreen: React.FC = () => {
             />
           </h2>
 
-          {/* Fragment-only RU translation of stem */}
           {showStemRu && (
             <p className="mt-3 rounded-xl border border-paper-border bg-paper-subtle/70 px-3.5 py-2.5 text-sm leading-relaxed text-ink-muted animate-fade-scale">
               {currentQuestion.stemTranslationRu}
             </p>
           )}
 
-          {/* Subtle hint for tap-to-translate */}
           {highlightTerms && currentQuestion.glossaryTerms.length > 0 && (
             <p className="mt-2.5 text-[11px] text-ink-faint">
               Tap any underlined term for domain translation ·{' '}
@@ -914,12 +1152,10 @@ export const StudyCockpitScreen: React.FC = () => {
             </p>
           )}
 
-          {/* Responsive Inline Economics SVG Diagram (spoilers & caption hidden until isSubmitted!) */}
           {currentQuestion.svgDiagram && (
             <EconomicsDiagram spec={currentQuestion.svgDiagram} revealed={isSubmitted} />
           )}
 
-          {/* Strictly Optional Step-by-Step Hint (hidden completely in Exam Simulator!) */}
           {!isExamMode &&
             currentQuestion.workedSteps &&
             currentQuestion.workedSteps.length > 0 && (
@@ -944,7 +1180,7 @@ export const StudyCockpitScreen: React.FC = () => {
               </div>
             )}
 
-          {/* Recall-First Veil (Optional open scratchpad — NEVER graded by exact string!) */}
+          {/* Recall-First Veil */}
           {recallVeilActive && !isSubmitted ? (
             <div className="mt-6 rounded-xl border border-dashed border-paper-border bg-paper-subtle/60 p-5 space-y-3.5">
               <div className="flex items-center gap-2 text-xs font-semibold text-ink">
@@ -987,7 +1223,7 @@ export const StudyCockpitScreen: React.FC = () => {
                     Model Answer &amp; Key Points
                   </div>
                   <p className="text-sm font-semibold text-ink">
-                    {currentQuestion.numericAnswer !== undefined
+                    {hasNumericAnswer(currentQuestion)
                       ? formatExpectedNumeric(currentQuestion)
                       : currentQuestion.options.find((o) => o.isCorrect)?.text}
                   </p>
@@ -1029,7 +1265,7 @@ export const StudyCockpitScreen: React.FC = () => {
               )}
             </div>
           ) : useNumericCard ? (
-            /* Direct Numeric Solution Card for Calculation Questions */
+            /* Direct Numeric Solution Card + Contextual Calculator / T-Account */
             <div
               className={`mt-6 rounded-xl border p-4 sm:p-5 transition-all ${
                 !isSubmitted
@@ -1047,7 +1283,7 @@ export const StudyCockpitScreen: React.FC = () => {
                 <span>{currentQuestion.inputPrompt || 'Your calculated answer'}</span>
               </label>
 
-              <div className="mt-2.5 flex items-center gap-2.5">
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <input
                   id="numeric-calc-input"
                   type="text"
@@ -1059,18 +1295,40 @@ export const StudyCockpitScreen: React.FC = () => {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !isSubmitted && hasValidNumeric) {
                       e.preventDefault();
-                      handleConfirmAnswer();
+                      handleConfirmAnswer(e.shiftKey ? 'unsure' : 'sure');
                     }
                   }}
                   placeholder="Type number (e.g. 25 or -1.5)..."
-                  className="min-h-[48px] w-full flex-1 rounded-xl border border-paper-border bg-paper-card px-4 py-2.5 font-mono text-base sm:text-lg font-semibold text-ink placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:text-ink-faint focus:border-ink focus:outline-none disabled:opacity-80"
+                  className="min-h-[48px] min-w-[170px] flex-1 rounded-xl border border-paper-border bg-paper-card px-4 py-2.5 font-mono text-base sm:text-lg font-semibold text-ink placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:text-ink-faint focus:border-ink focus:outline-none disabled:opacity-80"
                 />
                 {currentQuestion.numericUnit && (
-                  <span className="inline-flex min-h-[48px] shrink-0 items-center rounded-xl border border-paper-border bg-paper-card px-3.5 py-2 font-mono text-xs sm:text-sm font-semibold text-ink-muted">
+                  <span className="inline-flex min-h-[48px] shrink-0 items-center rounded-xl border border-paper-border bg-paper-card px-3 py-2 font-mono text-xs sm:text-sm font-semibold text-ink-muted">
                     {currentQuestion.numericUnit}
                   </span>
                 )}
+                {!isSubmitted && (
+                  <button
+                    type="button"
+                    onClick={() => setShowCalc((v) => !v)}
+                    className={`inline-flex min-h-[48px] shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                      showCalc
+                        ? 'border-ink bg-ink text-paper'
+                        : 'border-paper-border bg-paper-card text-ink hover:bg-paper-subtle'
+                    }`}
+                    title="Open built-in Calculator & T-Account scratchpad"
+                  >
+                    <Calculator className="h-4 w-4" />
+                    <span className="hidden sm:inline">Calc</span>
+                  </button>
+                )}
               </div>
+
+              {!isSubmitted && showCalc && (
+                <CalcScratchpadPopover
+                  onInsertResult={(val) => setNumericInput(val)}
+                  onClose={() => setShowCalc(false)}
+                />
+              )}
 
               {!isSubmitted && !isExamMode && (
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
@@ -1106,10 +1364,11 @@ export const StudyCockpitScreen: React.FC = () => {
               )}
             </div>
           ) : (
-            /* Answer Options (Fisher-Yates Shuffled) */
+            /* Answer Options (Right-click or long-press to strike out distractors — 0 extra buttons!) */
             <div className="mt-6 space-y-2.5">
               {shuffledOptions.map((opt, idx) => {
                 const isSelected = selectedOptionId === opt.id;
+                const isEliminated = Boolean(eliminatedOptions[opt.id]) && !isSelected && !isSubmitted;
                 const optRuVisible = Boolean(revealedOptionRu[opt.id]);
 
                 let cardStyle =
@@ -1131,19 +1390,47 @@ export const StudyCockpitScreen: React.FC = () => {
                   <div
                     key={opt.id}
                     onClick={() => {
-                      if (!isSubmitted) setSelectedOptionId(opt.id);
+                      if (!isSubmitted) {
+                        setEliminatedOptions((prev) => ({ ...prev, [opt.id]: false }));
+                        setSelectedOptionId(opt.id);
+                      }
+                    }}
+                    onContextMenu={(e) => {
+                      if (!isSubmitted) {
+                        e.preventDefault();
+                        toggleOptionEliminated(opt.id);
+                      }
+                    }}
+                    onTouchStart={() => {
+                      if (isSubmitted) return;
+                      longPressTimerRef.current = window.setTimeout(() => {
+                        toggleOptionEliminated(opt.id);
+                      }, 440);
+                    }}
+                    onTouchEnd={() => {
+                      if (longPressTimerRef.current) {
+                        window.clearTimeout(longPressTimerRef.current);
+                        longPressTimerRef.current = null;
+                      }
+                    }}
+                    onTouchMove={() => {
+                      if (longPressTimerRef.current) {
+                        window.clearTimeout(longPressTimerRef.current);
+                        longPressTimerRef.current = null;
+                      }
                     }}
                     role="button"
                     tabIndex={isSubmitted ? -1 : 0}
                     onKeyDown={(e) => {
                       if (!isSubmitted && (e.key === 'Enter' || e.key === ' ')) {
                         e.preventDefault();
+                        setEliminatedOptions((prev) => ({ ...prev, [opt.id]: false }));
                         setSelectedOptionId(opt.id);
                       }
                     }}
                     className={`rounded-xl border p-4 transition-all ${
                       isSubmitted ? 'cursor-default' : 'cursor-pointer active:scale-[0.995]'
-                    } ${cardStyle}`}
+                    } ${cardStyle} ${isEliminated ? 'opacity-45' : ''}`}
                   >
                     <div className="flex items-start gap-3">
                       <span
@@ -1161,7 +1448,11 @@ export const StudyCockpitScreen: React.FC = () => {
                       </span>
 
                       <div className="min-w-0 flex-1">
-                        <div className="text-sm sm:text-[15px] leading-relaxed text-ink">
+                        <div
+                          className={`text-sm sm:text-[15px] leading-relaxed text-ink ${
+                            isEliminated ? 'line-through' : ''
+                          }`}
+                        >
                           <InlineTranslatableText
                             text={opt.text}
                             glossaryTerms={currentQuestion.glossaryTerms}
@@ -1171,14 +1462,12 @@ export const StudyCockpitScreen: React.FC = () => {
                           />
                         </div>
 
-                        {/* Partial RU translation of ONLY this option */}
                         {optRuVisible && (
                           <p className="mt-2 rounded-lg bg-paper-card/80 border border-paper-border/80 px-2.5 py-1.5 text-xs leading-relaxed text-ink-muted animate-fade-scale">
                             {opt.translationRu}
                           </p>
                         )}
 
-                        {/* High-info whyWrong rationale under EVERY incorrect option after submit */}
                         {isSubmitted && !opt.isCorrect && opt.whyWrong && (
                           <div className="mt-2.5 rounded-lg bg-paper-card/90 border border-paper-border px-3 py-2 text-xs leading-relaxed text-ink-muted">
                             <span className="font-semibold text-rose-700 dark:text-rose-300">
@@ -1189,7 +1478,6 @@ export const StudyCockpitScreen: React.FC = () => {
                         )}
                       </div>
 
-                      {/* Per-option RU toggle button */}
                       <button
                         type="button"
                         onClick={(e) => {
@@ -1215,41 +1503,7 @@ export const StudyCockpitScreen: React.FC = () => {
             </div>
           )}
 
-          {/* 1-Tap Optional Confidence Rating (Practice modes only; hidden in Exam Simulator for clean realism) */}
-          {!isExamMode && !recallVeilActive && !isSubmitted && canConfirmCurrent && (
-            <div className="mt-5 pt-4 border-t border-paper-border animate-fade-scale">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <span className="text-xs font-medium text-ink-muted">
-                  How confident are you?{' '}
-                  <span className="text-ink-faint">(optional · Hypercorrection tracking)</span>
-                </span>
-                <div className="grid grid-cols-3 gap-2">
-                  {(
-                    [
-                      { id: 'guess', label: 'Guessed' },
-                      { id: 'unsure', label: 'Unsure' },
-                      { id: 'sure', label: 'Confident' },
-                    ] as const
-                  ).map((lvl) => (
-                    <button
-                      key={lvl.id}
-                      type="button"
-                      onClick={() => setConfidence(lvl.id)}
-                      className={`min-h-[40px] rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
-                        confidence === lvl.id
-                          ? 'border-ink bg-ink text-paper'
-                          : 'border-paper-border bg-paper text-ink hover:bg-paper-subtle'
-                      }`}
-                    >
-                      {lvl.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* High-Information Post-Answer Rationale */}
+          {/* High-Information Post-Answer Rationale + Quiet Post-Answer Flag to Mistakes */}
           {isSubmitted && (
             <div className="mt-6 rounded-xl border border-paper-border bg-paper-subtle/75 p-4 sm:p-5 space-y-3 animate-fade-scale">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1261,14 +1515,13 @@ export const StudyCockpitScreen: React.FC = () => {
                 {requeuedNotice && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
                     <RotateCcw className="h-3 w-3" />
-                    Re-queued for end of session &amp; saved to Mistakes Pool
+                    Re-queued &amp; saved to Mistakes Pool
                   </span>
                 )}
               </div>
 
               <p className="text-sm leading-relaxed text-ink">{currentQuestion.explanation}</p>
 
-              {/* Common calculation traps breakdown when answered via Direct Numeric Input */}
               {useNumericCard && wrongTrapOptions.length > 0 && (
                 <div className="rounded-xl border border-paper-border bg-paper-card p-3.5 space-y-2">
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-300">
@@ -1285,9 +1538,28 @@ export const StudyCockpitScreen: React.FC = () => {
                 </div>
               )}
 
-              <div className="pt-2 border-t border-paper-border/80 flex items-center gap-1.5 text-xs text-ink-muted">
-                <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                <span>Source: {currentQuestion.sourceRef}</span>
+              <div className="pt-2.5 border-t border-paper-border/80 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Source: {currentQuestion.sourceRef}</span>
+                </div>
+
+                {alreadyInMistakes ? (
+                  <span className="inline-flex items-center gap-1 font-medium text-rose-700 dark:text-rose-300">
+                    <Flag className="h-3 w-3 fill-current" />
+                    <span>In Mistakes Pool</span>
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => flagQuestionForMistakes(currentQuestion)}
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-medium text-ink-muted hover:bg-paper-card hover:text-rose-700 dark:hover:text-rose-300 transition-colors"
+                    title="Guessed by luck? Send this question to your Mistakes Pool for review"
+                  >
+                    <Flag className="h-3 w-3" />
+                    <span>Flag to Mistakes</span>
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -1304,15 +1576,23 @@ export const StudyCockpitScreen: React.FC = () => {
               <kbd className="rounded border border-paper-border bg-paper-card px-1.5 py-0.5 font-mono">
                 1–4
               </kbd>{' '}
-              select
+              select · right-click strike
             </span>
           )}
           <span>
             <kbd className="rounded border border-paper-border bg-paper-card px-1.5 py-0.5 font-mono">
               Enter
             </kbd>{' '}
-            continue
+            check / next
           </span>
+          {!isExamMode && (
+            <span>
+              <kbd className="rounded border border-paper-border bg-paper-card px-1.5 py-0.5 font-mono">
+                Shift+Enter
+              </kbd>{' '}
+              unsure
+            </span>
+          )}
           <span>
             <kbd className="rounded border border-paper-border bg-paper-card px-1.5 py-0.5 font-mono">
               T
@@ -1322,43 +1602,95 @@ export const StudyCockpitScreen: React.FC = () => {
         </div>
       </div>
 
-      {/* Thumb-Zone Sticky Bottom Action Bar */}
+      {/* Thumb-Zone Sticky Bottom Action Bar (1-Tap Split Confidence in Practice; Prev/Flag/Next in Exam) */}
       {!recallVeilActive && (
         <div className="fixed bottom-0 inset-x-0 z-20 border-t border-paper-border bg-paper-card/95 backdrop-blur-md pb-safe">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-            {!isSubmitted ? (
-              <button
-                type="button"
-                disabled={!canConfirmCurrent}
-                onClick={handleConfirmAnswer}
-                style={
-                  canConfirmCurrent
-                    ? { backgroundColor: subjectMeta.accent }
-                    : undefined
-                }
-                className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all ${
-                  canConfirmCurrent
-                    ? 'text-white hover:opacity-90 active:scale-[0.99]'
-                    : 'bg-paper-subtle text-ink-faint cursor-not-allowed'
-                }`}
-              >
-                <span>
-                  {isExamMode
-                    ? !canConfirmCurrent
-                      ? useNumericCard
-                        ? 'Enter your numeric answer'
-                        : 'Select an answer'
-                      : currentIndex + 1 === queue.length
-                      ? 'Finish Exam & Open Debrief'
-                      : 'Next Question'
-                    : canConfirmCurrent
-                    ? 'Check Answer'
-                    : useNumericCard
-                    ? 'Enter your numeric answer'
-                    : 'Select an answer'}
-                </span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 py-3 flex items-center justify-between gap-2.5">
+            {isExamMode ? (
+              <>
+                <button
+                  type="button"
+                  disabled={currentIndex === 0}
+                  onClick={() => jumpToExamQuestion(currentIndex - 1)}
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-paper-border bg-paper px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ink disabled:opacity-40"
+                  aria-label="Previous question"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleExamFlag}
+                  className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition-colors ${
+                    currentExamFlagged
+                      ? 'border-amber-500/50 bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                      : 'border-paper-border bg-paper text-ink-muted hover:text-ink'
+                  }`}
+                  title="Flag question to review before submitting exam"
+                >
+                  <Flag className={`h-4 w-4 ${currentExamFlagged ? 'fill-current' : ''}`} />
+                  <span className="hidden sm:inline">
+                    {currentExamFlagged ? 'Flagged' : 'Flag'}
+                  </span>
+                </button>
+
+                {currentIndex + 1 < queue.length ? (
+                  <button
+                    type="button"
+                    onClick={() => jumpToExamQuestion(currentIndex + 1)}
+                    style={{ backgroundColor: subjectMeta.accent }}
+                    className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white hover:opacity-90 active:scale-[0.99] transition-all"
+                  >
+                    <span>Next ({currentIndex + 2}/{queue.length})</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={submitExamPaper}
+                    className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-paper hover:opacity-90 active:scale-[0.99] transition-all"
+                  >
+                    <span>
+                      Submit Exam ({examAnsweredCount}/{queue.length})
+                    </span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
+              </>
+            ) : !isSubmitted ? (
+              !canConfirmCurrent ? (
+                <button
+                  type="button"
+                  disabled
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-paper-subtle px-5 py-3 text-sm font-semibold text-ink-faint cursor-not-allowed"
+                >
+                  <span>
+                    {useNumericCard ? 'Enter your numeric answer' : 'Select an answer'}
+                  </span>
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleConfirmAnswer('unsure')}
+                    className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-paper-border bg-paper px-4 py-3 text-xs sm:text-sm font-semibold text-ink hover:bg-paper-subtle active:scale-[0.99] transition-all"
+                    title="Check answer without high confidence (Shortcut: Shift+Enter)"
+                  >
+                    <span>Check · Unsure</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleConfirmAnswer('sure')}
+                    style={{ backgroundColor: subjectMeta.accent }}
+                    className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white hover:opacity-90 active:scale-[0.99] transition-all"
+                    title="Check answer with confidence — tracks Hypercorrection if wrong (Shortcut: Enter)"
+                  >
+                    <span>Check · Confident</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </>
+              )
             ) : (
               <button
                 type="button"

@@ -160,6 +160,13 @@ export function buildSessionQueue(
   const poolBase: Question[] =
     config.subject === 'all' ? ALL_QUESTIONS : QUESTIONS_BY_SUBJECT[config.subject];
 
+  // Direct targeted question drill (e.g. clicking a specific card in Mistakes Pool)
+  if (config.specificQuestionIds && config.specificQuestionIds.length > 0) {
+    const idSet = new Set(config.specificQuestionIds);
+    const exact = ALL_QUESTIONS.filter((q) => idSet.has(q.id));
+    if (exact.length > 0) return exact;
+  }
+
   // Filter by selected topics (if user checked specific lectures in the 12-topic tree)
   let topicFiltered = poolBase;
   if (config.selectedTopics.length > 0) {
@@ -169,10 +176,11 @@ export function buildSessionQueue(
     }
   }
 
-  // Special Economics Midterm rule: topics 1..6
-  if (config.mode === 'exam' && config.subject === 'economics' && config.examVariant === 'midterm') {
-    const mid = topicFiltered.filter((q) => q.topicNumber <= 6);
-    if (mid.length > 0) topicFiltered = mid;
+  // Official VŠFS Economics Exam rules (Petr Mach): Midterm = Topics 1..6, Final = Topics 1..11 (excludes Topic 12)
+  if (config.mode === 'exam' && config.subject === 'economics' && config.selectedTopics.length === 0) {
+    const maxTopic = config.examVariant === 'midterm' ? 6 : 11;
+    const scoped = topicFiltered.filter((q) => q.topicNumber >= 1 && q.topicNumber <= maxTopic);
+    if (scoped.length > 0) topicFiltered = scoped;
   }
 
   // Mode 2: Mistakes Lab (Hypercorrection prioritized)
@@ -238,10 +246,10 @@ export function buildSessionQueue(
         }
       }
     }
-    return interleaved.slice(0, 15);
+    return interleaved.slice(0, config.sessionSize ?? 15);
   }
 
-  // Mode 3: Exam Simulator (VŠFS exact target length)
+  // Mode 3: Exam Simulator (VŠFS exact target length + stratified lecture coverage)
   if (config.mode === 'exam') {
     let targetCount = 15;
     if (config.subject === 'private-law') targetCount = 20;
@@ -250,12 +258,42 @@ export function buildSessionQueue(
       targetCount = config.examVariant === 'midterm' ? 8 : 11;
     }
 
-    // Prefer exam_direct in Exam Simulator, supplement if pool is currently small (starter pack)
+    // Prefer exam_direct in Exam Simulator, supplement if needed
     const directFirst = [
       ...shuffleArray(tierFiltered.filter((q) => q.examTier === 'exam_direct')),
       ...shuffleArray(tierFiltered.filter((q) => q.examTier !== 'exam_direct')),
     ];
-    return directFirst.slice(0, Math.min(targetCount, directFirst.length));
+
+    // Stratified sampling: pick 1 question per available lecture first (e.g. 1 per Topic 1..11 in Economics Final)
+    const byTopic = new Map<number, Question[]>();
+    for (const q of directFirst) {
+      const list = byTopic.get(q.topicNumber) ?? [];
+      list.push(q);
+      byTopic.set(q.topicNumber, list);
+    }
+
+    const picked: Question[] = [];
+    const pickedIds = new Set<string>();
+    const topicKeys = shuffleArray(Array.from(byTopic.keys()));
+
+    for (const tKey of topicKeys) {
+      if (picked.length >= targetCount) break;
+      const candidate = byTopic.get(tKey)?.[0];
+      if (candidate) {
+        picked.push(candidate);
+        pickedIds.add(candidate.id);
+      }
+    }
+
+    for (const q of directFirst) {
+      if (picked.length >= targetCount) break;
+      if (!pickedIds.has(q.id)) {
+        picked.push(q);
+        pickedIds.add(q.id);
+      }
+    }
+
+    return shuffleArray(picked);
   }
 
   // Mode 1: Smart Study — ALWAYS prioritize fresh unseen questions first, avoid repeating just-seen items,
@@ -301,7 +339,7 @@ export function buildSessionQueue(
     ...recentlySeenOrRetired,
   ];
 
-  return sessionQueue.slice(0, 12);
+  return sessionQueue.slice(0, config.sessionSize ?? 12);
 }
 
 /**
@@ -390,11 +428,16 @@ export interface TopicReadiness {
   retiredCount: number;
 }
 
+export const MIN_CALIBRATION_QUESTIONS = 15;
+
 export interface SubjectReadiness {
   subject: SubjectId;
   totalQuestions: number;
   totalConcepts: number;
   answeredConcepts: number;
+  answeredQuestionsCount: number;
+  isCalibrated: boolean;
+  calibrationTarget: number;
   masteryPct: number;
   accuracyRatio: number | null;
   predictedGrade: VsfsGrade;
@@ -420,24 +463,43 @@ export function computeSubjectReadiness(
     concepts.set(q.conceptId, arr);
   }
 
-  let totalCorrect = 0;
-  let totalAttempts = 0;
+  let answeredQuestionsCount = 0;
+  let currentFormSum = 0;
   let mistakeCount = 0;
   let highConfidenceMistakeCount = 0;
   let retiredVariantsCount = 0;
+  const touchedTopics = new Set<number>();
 
   for (const q of questions) {
     const p = progressMap[q.id];
     if (!p) continue;
-    totalCorrect += p.correctCount;
-    totalAttempts += p.correctCount + p.wrongCount;
+    answeredQuestionsCount++;
+    touchedTopics.add(q.topicNumber);
+
     if (p.inMistakePool) {
       mistakeCount++;
       if (p.highConfidenceError) highConfidenceMistakeCount++;
     }
-    if (p.isRetired || p.correctCount >= swapThreshold) {
+    const retired = p.isRetired || p.correctCount >= swapThreshold;
+    if (retired) {
       retiredVariantsCount++;
     }
+
+    // Current-form question readiness (does NOT permanently punish Day-1 learning errors once cleared)
+    let qForm = 0.5;
+    if (p.inMistakePool) {
+      qForm = p.highConfidenceError ? 0.15 : 0.3;
+    } else if (retired) {
+      qForm = 1.0;
+    } else if (p.consecutiveCorrect >= 2) {
+      qForm = 0.93;
+    } else if (p.consecutiveCorrect === 1) {
+      qForm = p.wrongCount > 0 ? 0.8 : 0.88;
+    } else {
+      const att = p.correctCount + p.wrongCount;
+      qForm = att > 0 ? p.correctCount / att : 0.5;
+    }
+    currentFormSum += qForm;
   }
 
   let answeredConcepts = 0;
@@ -469,8 +531,15 @@ export function computeSubjectReadiness(
 
   const totalConcepts = concepts.size;
   const masteryPct = totalConcepts > 0 ? Math.round((conceptMasterySum / totalConcepts) * 100) : 0;
-  const accuracyRatio = totalAttempts > 0 ? totalCorrect / totalAttempts : null;
-  const predictedGrade = predictVsfsGrade(subject, accuracyRatio);
+  const rawFormRatio =
+    answeredQuestionsCount > 0 ? currentFormSum / answeredQuestionsCount : null;
+  // Require at least MIN_CALIBRATION_QUESTIONS before predicting a letter grade on dashboards
+  const isCalibrated = answeredQuestionsCount >= MIN_CALIBRATION_QUESTIONS;
+  // Soft breadth factor if fewer than 4 lectures have been touched yet
+  const breadthFactor = touchedTopics.size >= 4 ? 1.0 : 0.88;
+  const calibratedRatio =
+    isCalibrated && rawFormRatio !== null ? Math.min(1, rawFormRatio * breadthFactor) : null;
+  const predictedGrade = predictVsfsGrade(subject, calibratedRatio);
 
   const topicStats: TopicReadiness[] = meta.topics.map((t) => {
     const tQuestions = questions.filter((q) => q.topicNumber === t.number);
@@ -508,8 +577,11 @@ export function computeSubjectReadiness(
     totalQuestions: questions.length,
     totalConcepts,
     answeredConcepts,
+    answeredQuestionsCount,
+    isCalibrated,
+    calibrationTarget: MIN_CALIBRATION_QUESTIONS,
     masteryPct,
-    accuracyRatio,
+    accuracyRatio: rawFormRatio,
     predictedGrade,
     mistakeCount,
     highConfidenceMistakeCount,

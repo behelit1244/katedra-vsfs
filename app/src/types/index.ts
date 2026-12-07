@@ -116,9 +116,12 @@ export interface SavedTerm {
   savedAt: string;
 }
 
+export type SessionSize = 5 | 12 | 25;
+
 export interface UserSettings {
   theme: 'light' | 'dark';
   swapThreshold: number;
+  defaultSessionSize: SessionSize;
   examDates: Record<SubjectId, string>;
   recallFirstDefault: boolean;
   highlightTermsDefault: boolean;
@@ -136,7 +139,25 @@ export interface ActiveSessionConfig {
   examTierFilter: ExamTierFilter;
   selectedTopics: number[];
   examVariant?: 'standard' | 'midterm' | 'final';
+  sessionSize?: SessionSize;
+  specificQuestionIds?: string[];
   title: string;
+}
+
+export interface ExamQuestionDraft {
+  selectedOptionId?: string;
+  numericInput?: string;
+  flagged?: boolean;
+}
+
+export interface SavedActiveSession {
+  config: ActiveSessionConfig;
+  questionIds: string[];
+  currentIndex: number;
+  secondsLeft: number;
+  startedAtMs: number;
+  savedAtIso: string;
+  examDrafts?: Record<string, ExamQuestionDraft>;
 }
 
 export interface TopicInfo {

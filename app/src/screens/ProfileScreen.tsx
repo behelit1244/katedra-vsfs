@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   Calendar,
   CheckCircle2,
   Cloud,
   CloudOff,
+  Download,
   Flame,
   HardDrive,
   LogIn,
@@ -13,11 +14,13 @@ import {
   Settings2,
   Sun,
   Trash2,
+  Upload,
   UserPlus,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getGradeBadgeStyle, SUBJECT_LIST } from '../data/subjects';
 import { computeSubjectReadiness, daysUntilExam } from '../lib/engine';
+import { SubjectId } from '../types';
 
 export const ProfileScreen: React.FC = () => {
   const {
@@ -28,6 +31,9 @@ export const ProfileScreen: React.FC = () => {
     updateExamDate,
     toggleTheme,
     resetLocalProgress,
+    resetSubjectProgress,
+    exportBackupJson,
+    importBackupJson,
     user,
     syncStatus,
     supabaseConfigured,
@@ -43,7 +49,32 @@ export const ProfileScreen: React.FC = () => {
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
 
-  const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmReset, setConfirmReset] = useState<SubjectId | 'all' | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleDownloadBackup = () => {
+    const json = exportBackupJson();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `katedra-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        importBackupJson(reader.result);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
 
   const readinessList = useMemo(
     () =>
@@ -112,13 +143,19 @@ export const ProfileScreen: React.FC = () => {
               >
                 {meta.shortName}
               </span>
-              <span
-                className={`inline-flex h-8 min-w-[32px] items-center justify-center rounded-lg border px-2 font-mono text-sm font-bold ${getGradeBadgeStyle(
-                  stats.predictedGrade
-                )}`}
-              >
-                {stats.predictedGrade}
-              </span>
+              {stats.isCalibrated ? (
+                <span
+                  className={`inline-flex h-8 min-w-[32px] items-center justify-center rounded-lg border px-2 font-mono text-sm font-bold ${getGradeBadgeStyle(
+                    stats.predictedGrade
+                  )}`}
+                >
+                  {stats.predictedGrade}
+                </span>
+              ) : (
+                <span className="rounded-lg border border-paper-border bg-paper-subtle px-2 py-1 font-mono text-[11px] font-semibold text-ink-muted tabular-nums">
+                  {stats.answeredQuestionsCount}/{stats.calibrationTarget} Q
+                </span>
+              )}
             </div>
 
             <div className="mt-3 flex items-baseline justify-between text-xs text-ink-muted">
@@ -126,7 +163,7 @@ export const ProfileScreen: React.FC = () => {
                 Mastery: <strong className="font-mono text-ink">{stats.masteryPct}%</strong>
               </span>
               <span>
-                Accuracy:{' '}
+                Current form:{' '}
                 <strong className="font-mono text-ink">
                   {stats.accuracyRatio !== null
                     ? `${Math.round(stats.accuracyRatio * 100)}%`
@@ -428,45 +465,100 @@ export const ProfileScreen: React.FC = () => {
           </div>
         </div>
 
-        {/* Danger Zone: Reset Local Progress */}
-        <div className="pt-4 border-t border-paper-border flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="text-xs font-semibold text-ink">Reset Local Progress</div>
-            <div className="text-xs text-ink-faint">
-              Clears answer history, streaks, and Mistakes Pool in this browser
+        {/* Backup & Restore + Per-Course Reset */}
+        <div className="pt-4 border-t border-paper-border space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-semibold text-ink">Progress Backup (.json)</div>
+              <div className="text-xs text-ink-faint">
+                Save or restore your progress, Mistakes Pool, and glossary across browsers offline
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleDownloadBackup}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-paper-border bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-paper-subtle"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Download Backup</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-paper-border bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-paper-subtle"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                <span>Restore Backup</span>
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json,application/json"
+                onChange={handleImportFile}
+                className="hidden"
+              />
             </div>
           </div>
 
-          {!confirmReset ? (
-            <button
-              type="button"
-              onClick={() => setConfirmReset(true)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-rose-500/35 px-3.5 py-2 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-500/10"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-              <span>Reset Progress</span>
-            </button>
-          ) : (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  resetLocalProgress();
-                  setConfirmReset(false);
-                }}
-                className="min-h-[40px] rounded-xl bg-rose-700 px-3.5 py-2 text-xs font-semibold text-white"
-              >
-                Yes, Reset
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmReset(false)}
-                className="min-h-[40px] rounded-xl border border-paper-border px-3 py-2 text-xs text-ink-muted"
-              >
-                Cancel
-              </button>
+          <div className="pt-3 border-t border-paper-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-semibold text-ink">Reset Progress (Per Course or All)</div>
+              <div className="text-xs text-ink-faint">
+                Restart a single course fresh before an exam without losing your other two courses
+              </div>
             </div>
-          )}
+
+            {confirmReset === null ? (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {SUBJECT_LIST.map((subj) => (
+                  <button
+                    key={subj.id}
+                    type="button"
+                    onClick={() => setConfirmReset(subj.id)}
+                    className="min-h-[36px] rounded-xl border border-paper-border bg-paper px-2.5 py-1.5 text-xs font-medium text-ink-muted hover:border-rose-500/40 hover:text-rose-700 dark:hover:text-rose-300"
+                  >
+                    Reset {subj.shortName}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset('all')}
+                  className="inline-flex min-h-[36px] items-center gap-1 rounded-xl border border-rose-500/35 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-500/10"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span>Reset All</span>
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-medium text-rose-700 dark:text-rose-300">
+                  Reset {confirmReset === 'all' ? 'ALL 3 courses' : SUBJECT_LIST.find((s) => s.id === confirmReset)?.shortName}?
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (confirmReset === 'all') {
+                      resetLocalProgress();
+                    } else {
+                      resetSubjectProgress(confirmReset);
+                    }
+                    setConfirmReset(null);
+                  }}
+                  className="min-h-[36px] rounded-xl bg-rose-700 px-3 py-1.5 text-xs font-semibold text-white"
+                >
+                  Confirm
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(null)}
+                  className="min-h-[36px] rounded-xl border border-paper-border px-3 py-1.5 text-xs text-ink-muted"
+                >
+                  Cancel
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </section>
     </div>

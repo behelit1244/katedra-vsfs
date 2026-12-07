@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
   BookmarkCheck,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   FlipHorizontal,
@@ -15,16 +16,42 @@ import { getCourseGlossary } from '../data';
 import { SUBJECT_LIST, SUBJECTS } from '../data/subjects';
 import { SubjectId } from '../types';
 
+const MASTERED_TERMS_KEY = 'katedra_mastered_terms_v1';
+
 export const GlossaryScreen: React.FC = () => {
   const { savedTerms, toggleSaveTerm, isTermSaved } = useApp();
 
   const [tab, setTab] = useState<'saved' | 'all'>('all');
   const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>('all');
   const [query, setQuery] = useState('');
+  const [hideMastered, setHideMastered] = useState(false);
+  const [masteredKeys, setMasteredKeys] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(MASTERED_TERMS_KEY);
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const [flashcardMode, setFlashcardMode] = useState(false);
   const [cardIndex, setCardIndex] = useState(0);
   const [cardFlipped, setCardFlipped] = useState(false);
   const [cheatSheetOpen, setCheatSheetOpen] = useState(false);
+  const [renderLimit, setRenderLimit] = useState(80);
+
+  const toggleMasteredTerm = (termKey: string) => {
+    setMasteredKeys((prev) => {
+      const next = prev.includes(termKey)
+        ? prev.filter((k) => k !== termKey)
+        : [...prev, termKey];
+      try {
+        localStorage.setItem(MASTERED_TERMS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
 
   const courseGlossary = useMemo(() => getCourseGlossary(), []);
 
@@ -48,6 +75,7 @@ export const GlossaryScreen: React.FC = () => {
 
     const q = query.trim().toLowerCase();
     return base.filter((item) => {
+      if (hideMastered && masteredKeys.includes(item.termKey)) return false;
       if (subjectFilter !== 'all' && item.subject !== subjectFilter) return false;
       if (!q) return true;
       return (
@@ -56,11 +84,47 @@ export const GlossaryScreen: React.FC = () => {
         (item.note && item.note.toLowerCase().includes(q))
       );
     });
-  }, [tab, savedTerms, courseGlossary, subjectFilter, query]);
+  }, [tab, savedTerms, courseGlossary, subjectFilter, query, hideMastered, masteredKeys]);
+
+  useEffect(() => {
+    setRenderLimit(80);
+  }, [tab, subjectFilter, query, hideMastered]);
+
+  const savedKeySet = useMemo(() => new Set(savedTerms.map((t) => t.termKey)), [savedTerms]);
+  const displayedTerms = useMemo(
+    () => visibleTerms.slice(0, renderLimit),
+    [visibleTerms, renderLimit]
+  );
 
   const safeCardIdx =
     visibleTerms.length > 0 ? Math.min(cardIndex, visibleTerms.length - 1) : 0;
   const currentCard = visibleTerms[safeCardIdx];
+
+  // Keyboard shortcuts for Flashcard Mode: Space = flip, Left/Right = prev/next, M = mark known
+  useEffect(() => {
+    if (!flashcardMode || visibleTerms.length === 0) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      if (e.key === ' ') {
+        e.preventDefault();
+        setCardFlipped((f) => !f);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setCardIndex((i) => (i + 1) % visibleTerms.length);
+        setCardFlipped(false);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setCardIndex((i) => (i - 1 + visibleTerms.length) % visibleTerms.length);
+        setCardFlipped(false);
+      } else if ((e.key === 'm' || e.key === 'M') && currentCard) {
+        e.preventDefault();
+        toggleMasteredTerm(currentCard.termKey);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [flashcardMode, visibleTerms.length, currentCard]);
 
   return (
     <div className="space-y-6">
@@ -195,6 +259,22 @@ export const GlossaryScreen: React.FC = () => {
               {subj.shortName}
             </button>
           ))}
+
+          <button
+            type="button"
+            onClick={() => {
+              setHideMastered((v) => !v);
+              setCardIndex(0);
+            }}
+            className={`sm:ml-auto inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-medium transition-colors ${
+              hideMastered
+                ? 'border-emerald-600/50 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
+                : 'border-paper-border bg-paper text-ink-muted hover:text-ink'
+            }`}
+          >
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            <span>Hide Known ({masteredKeys.length})</span>
+          </button>
         </div>
       </section>
 
@@ -265,11 +345,16 @@ export const GlossaryScreen: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => setCardFlipped((f) => !f)}
-              className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-paper-subtle px-4 py-2.5 text-sm font-medium text-ink"
+              onClick={() => toggleMasteredTerm(currentCard.termKey)}
+              className={`flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                masteredKeys.includes(currentCard.termKey)
+                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                  : 'border-paper-border bg-paper-subtle text-ink hover:bg-paper-border/60'
+              }`}
+              title="Shortcut: M"
             >
-              <FlipHorizontal className="h-4 w-4" />
-              <span>Flip</span>
+              <CheckCircle2 className="h-4 w-4" />
+              <span>{masteredKeys.includes(currentCard.termKey) ? 'Known' : 'Know it'}</span>
             </button>
 
             <button
@@ -298,57 +383,78 @@ export const GlossaryScreen: React.FC = () => {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {visibleTerms.map((entry) => {
-            const saved = isTermSaved(entry.term, entry.subject);
-            const subj = SUBJECTS[entry.subject];
-            return (
-              <article
-                key={entry.termKey}
-                className="rounded-2xl border border-paper-border bg-paper-card p-5 shadow-editorial flex flex-col justify-between gap-3"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <span
-                      className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold ${subj.badgeClass}`}
-                    >
-                      {subj.shortName}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => toggleSaveTerm(entry, entry.subject)}
-                      className={`inline-flex min-h-[34px] items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
-                        saved
-                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                          : 'bg-paper-subtle text-ink-muted hover:text-ink'
-                      }`}
-                    >
-                      {saved ? (
-                        <>
-                          <BookmarkCheck className="h-3.5 w-3.5" />
-                          <span>Saved</span>
-                        </>
-                      ) : (
-                        <>
-                          <Bookmark className="h-3.5 w-3.5" />
-                          <span>Save</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {displayedTerms.map((entry) => {
+              const saved = savedKeySet.has(entry.termKey) || isTermSaved(entry.term, entry.subject);
+              const subj = SUBJECTS[entry.subject];
+              return (
+                <article
+                  key={entry.termKey}
+                  className="rounded-2xl border border-paper-border bg-paper-card p-5 shadow-editorial flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <span
+                        className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold ${subj.badgeClass}`}
+                      >
+                        {subj.shortName}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => toggleSaveTerm(entry, entry.subject)}
+                        className={`inline-flex min-h-[34px] items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                          saved
+                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                            : 'bg-paper-subtle text-ink-muted hover:text-ink'
+                        }`}
+                      >
+                        {saved ? (
+                          <>
+                            <BookmarkCheck className="h-3.5 w-3.5" />
+                            <span>Saved</span>
+                          </>
+                        ) : (
+                          <>
+                            <Bookmark className="h-3.5 w-3.5" />
+                            <span>Save</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
 
-                  <h3 className="mt-2 font-editorial text-xl font-semibold text-ink">
-                    {entry.term}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-ink">{entry.translationRu}</p>
-                  {entry.note && (
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{entry.note}</p>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                    <h3 className="mt-2 font-editorial text-xl font-semibold text-ink">
+                      {entry.term}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-ink">{entry.translationRu}</p>
+                    {entry.note && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{entry.note}</p>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {visibleTerms.length > renderLimit && (
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setRenderLimit((n) => n + 120)}
+                className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-paper-border bg-paper-card px-5 py-2 text-xs sm:text-sm font-semibold text-ink hover:bg-paper-subtle transition-colors"
+              >
+                Show 120 More ({visibleTerms.length - renderLimit} remaining)
+              </button>
+              <button
+                type="button"
+                onClick={() => setRenderLimit(visibleTerms.length)}
+                className="inline-flex min-h-[42px] items-center justify-center rounded-xl px-4 py-2 text-xs font-medium text-ink-muted hover:text-ink transition-colors"
+              >
+                Show All ({visibleTerms.length})
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       <CheatSheetModal

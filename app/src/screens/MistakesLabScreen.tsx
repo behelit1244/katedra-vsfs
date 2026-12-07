@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Play,
   Printer,
+  Search,
   ShieldAlert,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -16,18 +17,29 @@ import { SubjectId } from '../types';
 export const MistakesLabScreen: React.FC = () => {
   const { progressMap, startSession } = useApp();
   const [filterSubject, setFilterSubject] = useState<SubjectId | 'all'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [cheatSheetOpen, setCheatSheetOpen] = useState(false);
 
   const mistakes = useMemo(() => {
+    const qLower = searchQuery.trim().toLowerCase();
     return Object.values(progressMap)
       .filter((p) => p.inMistakePool && QUESTION_MAP[p.questionId])
       .filter((p) => filterSubject === 'all' || p.subject === filterSubject)
+      .filter((p) => {
+        if (!qLower) return true;
+        const q = QUESTION_MAP[p.questionId];
+        return (
+          q.stem.toLowerCase().includes(qLower) ||
+          q.topic.toLowerCase().includes(qLower) ||
+          q.explanation.toLowerCase().includes(qLower)
+        );
+      })
       .sort((a, b) => {
         const hcDiff = Number(b.highConfidenceError) - Number(a.highConfidenceError);
         if (hcDiff !== 0) return hcDiff;
         return b.wrongCount - a.wrongCount;
       });
-  }, [progressMap, filterSubject]);
+  }, [progressMap, filterSubject, searchQuery]);
 
   const hypercorrectionCount = useMemo(
     () => mistakes.filter((m) => m.highConfidenceError).length,
@@ -89,43 +101,56 @@ export const MistakesLabScreen: React.FC = () => {
         </div>
       </header>
 
-      {/* Subject Filter Chips */}
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setFilterSubject('all')}
-          className={`min-h-[38px] rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-            filterSubject === 'all'
-              ? 'border-ink bg-ink text-paper'
-              : 'border-paper-border bg-paper-card text-ink-muted hover:text-ink'
-          }`}
-        >
-          All Courses
-        </button>
-        {SUBJECT_LIST.map((subj) => {
-          const count = Object.values(progressMap).filter(
-            (p) => p.inMistakePool && p.subject === subj.id && QUESTION_MAP[p.questionId]
-          ).length;
-          return (
-            <button
-              key={subj.id}
-              type="button"
-              onClick={() => setFilterSubject(subj.id)}
-              className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                filterSubject === subj.id
-                  ? 'border-ink bg-ink text-paper'
-                  : 'border-paper-border bg-paper-card text-ink-muted hover:text-ink'
-              }`}
-            >
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: subj.accent }}
-              />
-              <span>{subj.shortName}</span>
-              <span className="font-mono text-[11px] opacity-80">{count}</span>
-            </button>
-          );
-        })}
+      {/* Subject Filter Chips + Quick Search */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setFilterSubject('all')}
+            className={`min-h-[38px] rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              filterSubject === 'all'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-paper-border bg-paper-card text-ink-muted hover:text-ink'
+            }`}
+          >
+            All Courses
+          </button>
+          {SUBJECT_LIST.map((subj) => {
+            const count = Object.values(progressMap).filter(
+              (p) => p.inMistakePool && p.subject === subj.id && QUESTION_MAP[p.questionId]
+            ).length;
+            return (
+              <button
+                key={subj.id}
+                type="button"
+                onClick={() => setFilterSubject(subj.id)}
+                className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  filterSubject === subj.id
+                    ? 'border-ink bg-ink text-paper'
+                    : 'border-paper-border bg-paper-card text-ink-muted hover:text-ink'
+                }`}
+              >
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: subj.accent }}
+                />
+                <span>{subj.shortName}</span>
+                <span className="font-mono text-[11px] opacity-80">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative sm:w-64">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Filter mistakes..."
+            className="w-full min-h-[38px] rounded-xl border border-paper-border bg-paper-card pl-8 pr-3 py-1.5 text-xs text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none"
+          />
+        </div>
       </div>
 
       {/* Hypercorrection Summary Banner */}
@@ -206,9 +231,28 @@ export const MistakesLabScreen: React.FC = () => {
                   </p>
                 )}
 
-                <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-ink-faint">
-                  <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                  <span>{q.sourceRef}</span>
+                <div className="mt-2.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-1.5 text-[11px] text-ink-faint min-w-0">
+                    <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">{q.sourceRef}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      startSession({
+                        subject: q.subject,
+                        mode: 'mistakes',
+                        examTierFilter: 'balanced',
+                        selectedTopics: [],
+                        specificQuestionIds: [q.id],
+                        title: `Targeted Review · ${meta.shortName} L${q.topicNumber}`,
+                      })
+                    }
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-paper-border bg-paper px-2.5 py-1 text-xs font-semibold text-ink hover:bg-paper-subtle transition-colors"
+                  >
+                    <Play className="h-3 w-3 fill-current" />
+                    <span>Practice now</span>
+                  </button>
                 </div>
               </article>
             );

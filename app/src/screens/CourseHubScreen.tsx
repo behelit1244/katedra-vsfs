@@ -15,19 +15,20 @@ import { useApp } from '../context/AppContext';
 import { getGradeBadgeStyle, SUBJECTS } from '../data/subjects';
 import { computeSubjectReadiness, daysUntilExam } from '../lib/engine';
 import { ProgressRing } from '../components/ProgressRing';
-import { ExamTierFilter, StudyMode, SubjectId } from '../types';
+import { ExamTierFilter, SessionSize, StudyMode, SubjectId } from '../types';
 
 interface CourseHubScreenProps {
   subject: SubjectId;
 }
 
 export const CourseHubScreen: React.FC<CourseHubScreenProps> = ({ subject }) => {
-  const { progressMap, settings, startSession } = useApp();
+  const { progressMap, settings, updateSettings, startSession } = useApp();
   const meta = SUBJECTS[subject];
 
   const [examTierFilter, setExamTierFilter] = useState<ExamTierFilter>('balanced');
   const [selectedTopics, setSelectedTopics] = useState<number[]>([]);
   const [econExamVariant, setEconExamVariant] = useState<'midterm' | 'final'>('final');
+  const sessionSize: SessionSize = settings.defaultSessionSize ?? 12;
 
   const readiness = useMemo(
     () => computeSubjectReadiness(subject, progressMap, settings.swapThreshold),
@@ -60,6 +61,7 @@ export const CourseHubScreen: React.FC<CourseHubScreenProps> = ({ subject }) => 
       examTierFilter,
       selectedTopics: topicsToUse,
       examVariant: subject === 'economics' ? econExamVariant : 'standard',
+      sessionSize,
       title: modeTitles[mode],
     });
   };
@@ -94,13 +96,19 @@ export const CourseHubScreen: React.FC<CourseHubScreenProps> = ({ subject }) => 
             <div className="space-y-1 text-right sm:text-left">
               <div className="flex items-center gap-2">
                 <span className="text-xs text-ink-faint">Predicted:</span>
-                <span
-                  className={`inline-flex h-6 min-w-[26px] items-center justify-center rounded-md border px-1.5 font-mono text-xs font-bold ${getGradeBadgeStyle(
-                    readiness.predictedGrade
-                  )}`}
-                >
-                  {readiness.predictedGrade}
-                </span>
+                {readiness.isCalibrated ? (
+                  <span
+                    className={`inline-flex h-6 min-w-[26px] items-center justify-center rounded-md border px-1.5 font-mono text-xs font-bold ${getGradeBadgeStyle(
+                      readiness.predictedGrade
+                    )}`}
+                  >
+                    {readiness.predictedGrade}
+                  </span>
+                ) : (
+                  <span className="rounded-md border border-paper-border bg-paper-subtle px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-muted tabular-nums">
+                    {readiness.answeredQuestionsCount}/{readiness.calibrationTarget} Q
+                  </span>
+                )}
               </div>
               <div className="font-mono text-xs text-ink-muted tabular-nums">
                 Exam in: <strong className="text-ink">{daysLeft}d</strong>
@@ -113,41 +121,66 @@ export const CourseHubScreen: React.FC<CourseHubScreenProps> = ({ subject }) => 
         </div>
       </header>
 
-      {/* Exam Tier Filter Control */}
-      <section className="rounded-2xl border border-paper-border bg-paper-card p-4 sm:p-5">
+      {/* Exam Tier & Session Pace Bar (single compact card, zero clutter) */}
+      <section className="rounded-2xl border border-paper-border bg-paper-card p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 text-ink-muted" />
             <div>
-              <h2 className="text-sm font-semibold text-ink">Question Pool Tier</h2>
+              <h2 className="text-sm font-semibold text-ink">Question Pool &amp; Session Pace</h2>
               <p className="text-xs text-ink-faint">
-                Balanced (~78% exam-direct + ~22% foundational) builds deep exam readiness
+                Balanced (~78% exam-direct + ~22% foundational) · pick length for commute or deep study
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 rounded-xl bg-paper-subtle p-1 border border-paper-border">
-            {(
-              [
-                { id: 'balanced', label: 'Balanced (~78/22)' },
-                { id: 'exam_direct', label: 'Exam-Direct Only' },
-                { id: 'foundational_support', label: 'Foundational Check' },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setExamTierFilter(opt.id)}
-                className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
-                  examTierFilter === opt.id
-                    ? 'bg-paper-card text-ink shadow-xs border border-paper-border'
-                    : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-xl bg-paper-subtle p-1 border border-paper-border">
+              {(
+                [
+                  { size: 5 as SessionSize, label: 'Quick 5' },
+                  { size: 12 as SessionSize, label: '12 Q' },
+                  { size: 25 as SessionSize, label: 'Deep 25' },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.size}
+                  type="button"
+                  onClick={() => updateSettings({ defaultSessionSize: item.size })}
+                  className={`min-h-[34px] rounded-lg px-2.5 py-1 font-mono text-xs font-semibold transition-all ${
+                    sessionSize === item.size
+                      ? 'bg-paper-card text-ink shadow-xs border border-paper-border'
+                      : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 rounded-xl bg-paper-subtle p-1 border border-paper-border">
+          {(
+            [
+              { id: 'balanced', label: 'Balanced (~78/22)' },
+              { id: 'exam_direct', label: 'Exam-Direct Only' },
+              { id: 'foundational_support', label: 'Foundational Check' },
+            ] as const
+          ).map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => setExamTierFilter(opt.id)}
+              className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                examTierFilter === opt.id
+                  ? 'bg-paper-card text-ink shadow-xs border border-paper-border'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
         </div>
       </section>
 
@@ -253,11 +286,11 @@ export const CourseHubScreen: React.FC<CourseHubScreenProps> = ({ subject }) => 
               </p>
 
               {subject === 'economics' && (
-                <div className="mt-3 inline-flex rounded-lg border border-paper-border bg-paper-subtle p-0.5">
+                <div className="mt-3 grid grid-cols-1 sm:inline-flex rounded-lg border border-paper-border bg-paper-subtle p-0.5 gap-0.5">
                   <button
                     type="button"
                     onClick={() => setEconExamVariant('midterm')}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium ${
+                    className={`rounded-md px-2.5 py-1.5 text-xs font-medium ${
                       econExamVariant === 'midterm'
                         ? 'bg-paper-card text-ink shadow-xs'
                         : 'text-ink-muted'
@@ -268,13 +301,13 @@ export const CourseHubScreen: React.FC<CourseHubScreenProps> = ({ subject }) => 
                   <button
                     type="button"
                     onClick={() => setEconExamVariant('final')}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium ${
+                    className={`rounded-md px-2.5 py-1.5 text-xs font-medium ${
                       econExamVariant === 'final'
                         ? 'bg-paper-card text-ink shadow-xs'
                         : 'text-ink-muted'
                     }`}
                   >
-                    Final (11 Q · All Topics)
+                    Final (11 Q · Topics 1–11)
                   </button>
                 </div>
               )}

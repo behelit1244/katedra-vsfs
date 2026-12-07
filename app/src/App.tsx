@@ -9,10 +9,10 @@ import { GlossaryScreen } from './screens/GlossaryScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 
 const PortalRouter: React.FC = () => {
-  const { screen, activeSession } = useApp();
+  const { screen, activeSession, resumingSession } = useApp();
 
   if (activeSession) {
-    const sessionKey = `${activeSession.subject}-${activeSession.mode}-${activeSession.selectedTopics.join(',')}-${activeSession.title}`;
+    const sessionKey = `${activeSession.subject}-${activeSession.mode}-${activeSession.selectedTopics.join(',')}-${activeSession.title}-${resumingSession ? 'resume' : 'fresh'}`;
     return <StudyCockpitScreen key={sessionKey} />;
   }
 

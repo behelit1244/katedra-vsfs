@@ -115,30 +115,37 @@ export async function upsertQuestionProgressRemote(
   userId: string,
   progress: QuestionProgress
 ): Promise<void> {
+  await upsertQuestionProgressBatchRemote(userId, [progress]);
+}
+
+export async function upsertQuestionProgressBatchRemote(
+  userId: string,
+  items: QuestionProgress[]
+): Promise<void> {
+  if (items.length === 0) return;
   const client = getSupabaseClient();
   if (!client) return;
 
-  await client.from('question_progress').upsert(
-    {
-      user_id: userId,
-      question_id: progress.questionId,
-      concept_id: progress.conceptId,
-      subject: progress.subject,
-      topic_number: progress.topicNumber,
-      variant_index: progress.variantIndex,
-      correct_count: progress.correctCount,
-      wrong_count: progress.wrongCount,
-      consecutive_correct: progress.consecutiveCorrect,
-      in_mistake_pool: progress.inMistakePool,
-      mistake_clear_streak: progress.mistakeClearStreak,
-      last_confidence: progress.lastConfidence ?? null,
-      high_confidence_error: progress.highConfidenceError,
-      is_retired: progress.isRetired,
-      next_review_at: progress.nextReviewAt ?? null,
-      last_answered_at: progress.lastAnsweredAt,
-    },
-    { onConflict: 'user_id,question_id' }
-  );
+  const rows = items.map((progress) => ({
+    user_id: userId,
+    question_id: progress.questionId,
+    concept_id: progress.conceptId,
+    subject: progress.subject,
+    topic_number: progress.topicNumber,
+    variant_index: progress.variantIndex,
+    correct_count: progress.correctCount,
+    wrong_count: progress.wrongCount,
+    consecutive_correct: progress.consecutiveCorrect,
+    in_mistake_pool: progress.inMistakePool,
+    mistake_clear_streak: progress.mistakeClearStreak,
+    last_confidence: progress.lastConfidence ?? null,
+    high_confidence_error: progress.highConfidenceError,
+    is_retired: progress.isRetired,
+    next_review_at: progress.nextReviewAt ?? null,
+    last_answered_at: progress.lastAnsweredAt,
+  }));
+
+  await client.from('question_progress').upsert(rows, { onConflict: 'user_id,question_id' });
 }
 
 export async function upsertProfileRemote(

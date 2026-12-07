@@ -14,6 +14,7 @@ import {
   signOutUser,
   signUpWithEmail,
   upsertProfileRemote,
+  upsertQuestionProgressBatchRemote,
   upsertQuestionProgressRemote,
   upsertSavedTermRemote,
 } from '../lib/supabase';
@@ -24,6 +25,7 @@ import {
   GlossaryTerm,
   Question,
   QuestionProgress,
+  SavedActiveSession,
   SavedTerm,
   StudySessionRecord,
   StudyStreak,
@@ -37,12 +39,30 @@ const STORAGE_KEYS = {
   terms: 'katedra_saved_terms_v1',
   settings: 'katedra_settings_v1',
   streak: 'katedra_streak_v1',
+  activeSession: 'katedra_active_session_v1',
   theme: 'katedra_theme',
 };
+
+const VALID_SCREENS: AppScreen[] = [
+  'dashboard',
+  'course-private-law',
+  'course-accounting',
+  'course-economics',
+  'mistakes',
+  'glossary',
+  'profile',
+];
+
+function parseHashScreen(): AppScreen | null {
+  if (typeof window === 'undefined') return null;
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  return VALID_SCREENS.includes(raw as AppScreen) ? (raw as AppScreen) : null;
+}
 
 const DEFAULT_SETTINGS: UserSettings = {
   theme: 'light',
   swapThreshold: 3,
+  defaultSessionSize: 12,
   examDates: {
     'private-law': '2026-12-18',
     accounting: '2026-12-21',
@@ -65,7 +85,12 @@ interface AppContextValue {
   screen: AppScreen;
   setScreen: (screen: AppScreen) => void;
   activeSession: ActiveSessionConfig | null;
+  resumingSession: SavedActiveSession | null;
+  savedSession: SavedActiveSession | null;
   startSession: (config: ActiveSessionConfig) => void;
+  resumeSavedSession: () => void;
+  discardSavedSession: () => void;
+  saveActiveSessionSnapshot: (snapshot: SavedActiveSession | null) => void;
   exitSession: () => void;
 
   progressMap: Record<string, QuestionProgress>;
@@ -96,6 +121,9 @@ interface AppContextValue {
   updateExamDate: (subject: SubjectId, isoDate: string) => void;
   toggleTheme: () => void;
   resetLocalProgress: () => void;
+  resetSubjectProgress: (subject: SubjectId) => void;
+  exportBackupJson: () => string;
+  importBackupJson: (rawJson: string) => boolean;
 
   // Auth & Supabase
   user: User | null;
@@ -144,8 +172,12 @@ function getTodayIso(): string {
 }
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [screen, setScreen] = useState<AppScreen>('dashboard');
+  const [screen, setScreenRaw] = useState<AppScreen>(() => parseHashScreen() ?? 'dashboard');
   const [activeSession, setActiveSession] = useState<ActiveSessionConfig | null>(null);
+  const [resumingSession, setResumingSession] = useState<SavedActiveSession | null>(null);
+  const [savedSession, setSavedSession] = useState<SavedActiveSession | null>(() =>
+    readStorage<SavedActiveSession | null>(STORAGE_KEYS.activeSession, null)
+  );
 
   const [progressMap, setProgressMap] = useState<Record<string, QuestionProgress>>(() =>
     readStorage(STORAGE_KEYS.progress, {})
@@ -178,6 +210,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   // Refs to ensure synchronous persistence always sees the latest maps
+  const screenRef = useRef(screen);
+  screenRef.current = screen;
+  const activeSessionRef = useRef(activeSession);
+  activeSessionRef.current = activeSession;
   const progressRef = useRef(progressMap);
   progressRef.current = progressMap;
   const settingsRef = useRef(settings);
@@ -186,6 +222,49 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   streakRef.current = streak;
   const userRef = useRef(user);
   userRef.current = user;
+
+  // Sync browser Back / mobile edge-swipe with app screens & Study Cockpit
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!window.location.hash) {
+      window.history.replaceState({ screen: screenRef.current }, '', `#${screenRef.current}`);
+    }
+    const onPopState = () => {
+      if (activeSessionRef.current) {
+        setActiveSession(null);
+        setResumingSession(null);
+        const fallback = parseHashScreen() ?? screenRef.current;
+        setScreenRaw(fallback);
+        return;
+      }
+      const next = parseHashScreen();
+      if (next) {
+        setScreenRaw(next);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const setScreen = useCallback((nextScreen: AppScreen) => {
+    setScreenRaw(nextScreen);
+    if (typeof window !== 'undefined' && window.location.hash !== `#${nextScreen}`) {
+      window.history.pushState({ screen: nextScreen }, '', `#${nextScreen}`);
+    }
+  }, []);
+
+  const saveActiveSessionSnapshot = useCallback((snapshot: SavedActiveSession | null) => {
+    setSavedSession(snapshot);
+    try {
+      if (snapshot) {
+        localStorage.setItem(STORAGE_KEYS.activeSession, JSON.stringify(snapshot));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.activeSession);
+      }
+    } catch {
+      // ignore quota errors
+    }
+  }, []);
 
   const pushToast = useCallback((message: string, tone: ToastItem['tone'] = 'info') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -240,30 +319,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const remote = await fetchAllRemoteData(activeUser.id);
 
-        // Merge progress by most recent `lastAnsweredAt`
+        // Merge progress preserving max counts across offline devices + latest state
         const mergedProgress: Record<string, QuestionProgress> = { ...progressRef.current };
         for (const [qid, remoteProg] of Object.entries(remote.progressMap)) {
           const localProg = mergedProgress[qid];
-          if (
-            !localProg ||
-            Date.parse(remoteProg.lastAnsweredAt) > Date.parse(localProg.lastAnsweredAt)
-          ) {
+          if (!localProg) {
             mergedProgress[qid] = remoteProg;
+          } else {
+            const remoteNewer =
+              Date.parse(remoteProg.lastAnsweredAt) >= Date.parse(localProg.lastAnsweredAt);
+            const latest = remoteNewer ? remoteProg : localProg;
+            const maxCorrect = Math.max(localProg.correctCount, remoteProg.correctCount);
+            const maxWrong = Math.max(localProg.wrongCount, remoteProg.wrongCount);
+            mergedProgress[qid] = {
+              ...latest,
+              correctCount: maxCorrect,
+              wrongCount: maxWrong,
+              isRetired: Boolean(
+                localProg.isRetired ||
+                  remoteProg.isRetired ||
+                  maxCorrect >= settingsRef.current.swapThreshold
+              ),
+            };
           }
         }
         progressRef.current = mergedProgress;
         setProgressMap(mergedProgress);
         writeStorage(STORAGE_KEYS.progress, mergedProgress);
 
-        // Push any local-only progress back to cloud
+        // Push any local-only or newer progress back to cloud in a single batch upsert
+        const dirtyProgress: QuestionProgress[] = [];
         for (const [qid, localProg] of Object.entries(mergedProgress)) {
           const remoteProg = remote.progressMap[qid];
           if (
             !remoteProg ||
             Date.parse(localProg.lastAnsweredAt) > Date.parse(remoteProg.lastAnsweredAt)
           ) {
-            await upsertQuestionProgressRemote(activeUser.id, localProg);
+            dirtyProgress.push(localProg);
           }
+        }
+        if (dirtyProgress.length > 0) {
+          await upsertQuestionProgressBatchRemote(activeUser.id, dirtyProgress);
         }
 
         // Merge saved terms
@@ -454,16 +550,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [pushToast]
   );
 
-  const recordCompletedSession = useCallback((session: StudySessionRecord) => {
-    setSessions((prev) => {
-      const next = [session, ...prev].slice(0, 50);
-      writeStorage(STORAGE_KEYS.sessions, next);
-      return next;
-    });
-    if (userRef.current) {
-      insertStudySessionRemote(userRef.current.id, session).catch(() => {});
-    }
-  }, []);
+  const recordCompletedSession = useCallback(
+    (session: StudySessionRecord) => {
+      saveActiveSessionSnapshot(null);
+      setSessions((prev) => {
+        const next = [session, ...prev].slice(0, 50);
+        writeStorage(STORAGE_KEYS.sessions, next);
+        return next;
+      });
+      if (userRef.current) {
+        insertStudySessionRemote(userRef.current.id, session).catch(() => {});
+      }
+    },
+    [saveActiveSessionSnapshot]
+  );
 
   const isTermSaved = useCallback(
     (term: string, subject: SubjectId) => {
@@ -547,11 +647,101 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setProgressMap({});
     setSessions([]);
     setStreak({ days: 0, lastStudyDate: null });
+    saveActiveSessionSnapshot(null);
     writeStorage(STORAGE_KEYS.progress, {});
     writeStorage(STORAGE_KEYS.sessions, []);
     writeStorage(STORAGE_KEYS.streak, { days: 0, lastStudyDate: null });
-    pushToast('Local progress cleared.', 'info');
-  }, [pushToast]);
+    pushToast('All local progress cleared.', 'info');
+  }, [pushToast, saveActiveSessionSnapshot]);
+
+  const resetSubjectProgress = useCallback(
+    (subject: SubjectId) => {
+      const nextMap: Record<string, QuestionProgress> = {};
+      for (const [qid, prog] of Object.entries(progressRef.current)) {
+        if (prog.subject !== subject) {
+          nextMap[qid] = prog;
+        }
+      }
+      progressRef.current = nextMap;
+      setProgressMap(nextMap);
+      writeStorage(STORAGE_KEYS.progress, nextMap);
+
+      setSessions((prev) => {
+        const filtered = prev.filter((s) => s.subject !== subject);
+        writeStorage(STORAGE_KEYS.sessions, filtered);
+        return filtered;
+      });
+
+      if (savedSession?.config.subject === subject) {
+        saveActiveSessionSnapshot(null);
+      }
+      pushToast(`Local progress for ${subject} cleared.`, 'info');
+    },
+    [pushToast, saveActiveSessionSnapshot, savedSession]
+  );
+
+  const exportBackupJson = useCallback((): string => {
+    const payload = {
+      app: 'katedra-vsfs-prep',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      progressMap: progressRef.current,
+      sessions: readStorage<StudySessionRecord[]>(STORAGE_KEYS.sessions, []),
+      savedTerms: readStorage<SavedTerm[]>(STORAGE_KEYS.terms, []),
+      settings: settingsRef.current,
+      streak: streakRef.current,
+    };
+    return JSON.stringify(payload, null, 2);
+  }, []);
+
+  const importBackupJson = useCallback(
+    (rawJson: string): boolean => {
+      try {
+        const parsed = JSON.parse(rawJson);
+        if (!parsed || typeof parsed !== 'object' || !parsed.progressMap) {
+          pushToast('Invalid backup file format.', 'warning');
+          return false;
+        }
+        const importedProgress = parsed.progressMap as Record<string, QuestionProgress>;
+        progressRef.current = importedProgress;
+        setProgressMap(importedProgress);
+        writeStorage(STORAGE_KEYS.progress, importedProgress);
+
+        if (Array.isArray(parsed.sessions)) {
+          setSessions(parsed.sessions);
+          writeStorage(STORAGE_KEYS.sessions, parsed.sessions);
+        }
+        if (Array.isArray(parsed.savedTerms)) {
+          setSavedTerms(parsed.savedTerms);
+          writeStorage(STORAGE_KEYS.terms, parsed.savedTerms);
+        }
+        if (parsed.settings && typeof parsed.settings === 'object') {
+          const nextSettings: UserSettings = {
+            ...DEFAULT_SETTINGS,
+            ...parsed.settings,
+            examDates: {
+              ...DEFAULT_SETTINGS.examDates,
+              ...(parsed.settings.examDates || {}),
+            },
+          };
+          settingsRef.current = nextSettings;
+          setSettings(nextSettings);
+          writeStorage(STORAGE_KEYS.settings, nextSettings);
+        }
+        if (parsed.streak && typeof parsed.streak === 'object') {
+          streakRef.current = parsed.streak;
+          setStreak(parsed.streak);
+          writeStorage(STORAGE_KEYS.streak, parsed.streak);
+        }
+        pushToast('Backup restored successfully!', 'success');
+        return true;
+      } catch {
+        pushToast('Could not parse JSON backup file.', 'warning');
+        return false;
+      }
+    },
+    [pushToast]
+  );
 
   const signIn = useCallback(
     async (email: string, password: string) => {
@@ -618,11 +808,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [pushToast]);
 
   const startSession = useCallback((config: ActiveSessionConfig) => {
-    setActiveSession(config);
+    setResumingSession(null);
+    setActiveSession({
+      ...config,
+      sessionSize: config.sessionSize ?? settingsRef.current.defaultSessionSize,
+    });
+    if (typeof window !== 'undefined' && window.location.hash !== '#study') {
+      window.history.pushState({ screen: screenRef.current, study: true }, '', '#study');
+    }
   }, []);
+
+  const resumeSavedSession = useCallback(() => {
+    const snap = readStorage<SavedActiveSession | null>(STORAGE_KEYS.activeSession, null);
+    if (!snap) return;
+    setResumingSession(snap);
+    setActiveSession(snap.config);
+    if (typeof window !== 'undefined' && window.location.hash !== '#study') {
+      window.history.pushState({ screen: screenRef.current, study: true }, '', '#study');
+    }
+  }, []);
+
+  const discardSavedSession = useCallback(() => {
+    saveActiveSessionSnapshot(null);
+  }, [saveActiveSessionSnapshot]);
 
   const exitSession = useCallback(() => {
     setActiveSession(null);
+    setResumingSession(null);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({ screen: screenRef.current }, '', `#${screenRef.current}`);
+    }
   }, []);
 
   const creds = useMemo(() => getSupabaseCredentials(), [credRevision]);
@@ -631,7 +846,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     screen,
     setScreen,
     activeSession,
+    resumingSession,
+    savedSession,
     startSession,
+    resumeSavedSession,
+    discardSavedSession,
+    saveActiveSessionSnapshot,
     exitSession,
     progressMap,
     sessions,
@@ -647,6 +867,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     updateExamDate,
     toggleTheme,
     resetLocalProgress,
+    resetSubjectProgress,
+    exportBackupJson,
+    importBackupJson,
     user,
     syncStatus,
     supabaseConfigured: Boolean(creds.url && creds.anonKey),

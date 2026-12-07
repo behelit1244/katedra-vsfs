@@ -13,6 +13,7 @@ app/.env.*
 материалы/
 extracted/
 screenshots/
+scratch/
 
 # OS & editor files
 .DS_Store
